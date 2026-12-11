@@ -4,7 +4,7 @@ From each product page's schema.org spec sheet (data/tgdd_products_specs.jsonl):
   BATTERY      ← battery capacity (mAh)            Android only (iPhones list video-playback hours, not mAh)
   SCREEN       ← peak brightness (nits)            + refresh rate, OLED flag as covariates
   CAMERA       ← main camera MP                    weak proxy (MP ≠ quality) — reported but flagged
-  PERFORMANCE  ← chipset → AnTuTu (team fills data/chip_antutu.csv; template is generated)
+  PERFORMANCE  ← chipset → Notebookcheck smartphone-SoC performance rank (data/chip_perf_rank.csv; lower rank = faster)
 Feature phones are excluded (no Android/iOS).
 """
 import csv
@@ -63,10 +63,15 @@ def load(products):
 
 
 def chip_scores():
-    """Team-filled data/chip_antutu.csv (chip,antutu) → {chip: score}; writes a template listing chips if missing."""
+    """Chip → performance score (higher = faster). Uses data/chip_antutu.csv (chip,antutu) if the team filled it, else
+    data/chip_perf_rank.csv: Notebookcheck's smartphone-SoC benchmark list position, score = −rank (only the order matters
+    for Spearman)."""
     p = ROOT / "data" / "chip_antutu.csv"
     if p.exists():
         return {r["chip"]: float(r["antutu"]) for r in csv.DictReader(open(p)) if r.get("antutu")}
+    p = ROOT / "data" / "chip_perf_rank.csv"
+    if p.exists():
+        return {r["chip"]: -float(r["nbc_rank"]) for r in csv.DictReader(open(p)) if r.get("nbc_rank")}
     return {}
 
 

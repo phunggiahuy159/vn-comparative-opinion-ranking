@@ -107,12 +107,69 @@ def synthetic():
     return "\n".join(rows)
 
 
+def multisource():
+    """E4 table: Spearman ρ (mean ± sd, 10 seeds) for m ∈ {20, 300} comparisons × γ_b ∈ {0, .5, .8}; experts absolute (γ_x = 0),
+    plus a row where the expert anchor is wrong (γ_x = 0.3). Bold: best mean per column (misspecified row excluded)."""
+    r = load("synthetic/e4_multisource.json")
+    if not r:
+        return "% e4 missing"
+    G, Ms = ["0.0", "0.5", "0.8"], ["20", "300"]
+    rows_def = [("price only", "Price only"), ("buyer sentiment", "Buyer sentiment"), ("expert sentiment", "Expert sentiment"),
+                ("pooled sentiment", "Pooled sentiment (buyers + experts)"), ("pRank", "pRank"),
+                ("EDR, γ by held-out comparisons", "EDR, buyers only"), ("EDR-MS, γ averaged (BMA)", r"\textbf{EDR-MS} (ours)")]
+    abl = [("EDR-MS, γ joint MAP", r"\quad $-$ $\gamma$ joint MAP instead of averaging"), ("EDR-MS, γ = 0", r"\quad $-$ $\gamma$ fixed at 0"),
+           ("EDR-MS, relevance-gated", r"\quad $+$ relevance gate, per aspect")]
+    cell = lambda m, g, x="0.0": r["grid"][f"gb={g}|m={m}|gx={x}"]
+    abl = [(k, lab) for k, lab in abl if k in cell("20", "0.0")]
+    best = {(m, g): max(cell(m, g)[k][0] for k, _ in rows_def + abl) for m in Ms for g in G}
+
+    def fmt(m, g, k, x="0.0", bold=True):
+        mu, sd = cell(m, g, x)[k]
+        t = f(mu)
+        t = rf"\textbf{{{t}}}" if bold and abs(mu - best[(m, g)]) < 5e-4 else t
+        return t + rf"{{\scriptsize$\pm${f(sd, 2)}}}"
+    out = [r"\begin{tabular}{@{}lcccccc@{}}", r"\toprule",
+           r" & \multicolumn{3}{c}{20 comparisons / aspect} & \multicolumn{3}{c}{300 comparisons / aspect} \\",
+           r"\cmidrule(lr){2-4}\cmidrule(l){5-7}",
+           r"Ranker & $\gamma_b{=}0$ & $0.5$ & $0.8$ & $\gamma_b{=}0$ & $0.5$ & $0.8$ \\", r"\midrule"]
+    for k, lab in rows_def + abl:
+        out.append(f"{lab} & " + " & ".join(fmt(m, g, k) for m in Ms for g in G) + r" \\")
+    out.append(r"\quad expert anchor wrong ($\gamma_x{=}0.3$) & " +
+               " & ".join(fmt(m, g, "EDR-MS, γ averaged (BMA)", "0.3", bold=False) for m in Ms for g in G) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def multisource_inf():
+    """E4c: expert source informativeness α_x ∈ {0, .5, 1.5} at γ_b ∈ {0, .8}, 20 comparisons per aspect."""
+    r = (load("synthetic/e4_multisource.json") or {}).get("informativeness")
+    if not r:
+        return "% e4c missing"
+    cols = [("EDR, γ averaged (BMA)", "EDR, buyers"), ("pooled sentiment", "Pooled"), ("EDR-MS, γ averaged (BMA)", "EDR-MS"),
+            ("EDR-MS, relevance-gated", "EDR-MS + gate"), ("_w_rel", "gate weight $w$")]
+    out = [r"\begin{tabular}{@{}cc" + "c" * len(cols) + "@{}}", r"\toprule",
+           r"$\gamma_b$ & expert signal $\alpha_x$ & " + " & ".join(c for _, c in cols) + r" \\", r"\midrule"]
+    for gb in ("0.0", "0.8"):
+        for ax in ("0.0", "0.5", "1.5"):
+            c = r[f"gb={gb}|ax={ax}"]
+            best = max(c[k][0] for k, _ in cols[:-1])
+            cells = []
+            for k, _ in cols:
+                t = f(c[k][0], 2)
+                cells.append(rf"\textbf{{{t}}}" if k != "_w_rel" and abs(c[k][0] - best) < 5e-3 else t)
+            out.append(f"{f(float(gb), 1)} & {f(float(ax), 1)} {'(noise)' if ax == '0.0' else ''} & " + " & ".join(cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
 def real():
     ev = load("real_eval.json") or {}
-    proxy_name = {"BATTERY": "Battery & mAh", "SCREEN": "Screen & peak nits", "CAMERA": "Camera & main MP, weak",
-                  "PERFORMANCE": "Performance & AnTuTu"}
-    cols = [("price only", "Price only"), ("sentiment", "Sentiment"), ("pRank", "pRank"), ("EDR", "EDR")]
-    rows = [r"\begin{tabular}{@{}llcccc@{}}", r"\toprule", "Aspect & Proxy ($n$) & " + " & ".join(c for _, c in cols) + r" \\",
+    proxy_name = {"BATTERY": "Battery & mAh", "SCREEN": "Screen & peak nits", "CAMERA": "Camera & main MP",
+                  "PERFORMANCE": "Performance & chip rank"}
+    cols = [("price only", "Price only"), ("sentiment", "Sentiment"), ("pRank", "pRank"), ("pooled sentiment", "Pooled"),
+            ("EDR", "EDR"), ("EDR-MS", "EDR-MS")]
+    cols = [(k, c) for k, c in cols if any(k in ((ev.get(a) or {}).get("proxy") or {}) for a in ev)]
+    rows = [r"\begin{tabular}{@{}ll" + "c" * len(cols) + "@{}}", r"\toprule", "Aspect & Proxy ($n$) & " + " & ".join(c for _, c in cols) + r" \\",
             r"\midrule"]
     for a in ["BATTERY", "SCREEN", "CAMERA", "PERFORMANCE"]:
         p = (ev.get(a) or {}).get("proxy")
@@ -122,11 +179,77 @@ def real():
         for k, _ in cols:
             x = p.get(k) or {}
             lo, hi = (x.get("ci95") or [None, None])
-            cells.append(f"{f(x.get('spearman'), 2)} {{\\scriptsize[{f(lo, 2)}, {f(hi, 2)}]}}")
+            ci = k in ("price only", "sentiment", "EDR", "EDR-MS")
+            cells.append(f"{f(x.get('spearman'), 2)}" + (f" {{\\tiny[{f(lo, 2)}, {f(hi, 2)}]}}" if ci else ""))
         asp, prox = proxy_name[a].split(" & ")
         rows.append(f"{asp} & {prox} ({p['n']}) & " + " & ".join(cells) + r" \\")
+    ov = ev.get("_overall") or {}
+    if ov:   # mean over aspects; brackets: paired-bootstrap 95% CI of the difference to sentiment ranking
+        cells = []
+        for k, _ in cols:
+            x = ov.get(k)
+            if not x:
+                cells.append("--"); continue
+            d = "" if k == "sentiment" else f" {{\\tiny[{f(x['ci95'][0], 2)}, {f(x['ci95'][1], 2)}]}}"
+            cells.append(f"{f(x['mean_spearman'], 2)}{d}")
+        rows += [r"\midrule", r"\multicolumn{2}{@{}l}{Mean over aspects} & " + " & ".join(cells) + r" \\"]
     rows += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(rows)
+
+
+def extraction():
+    """Comparative extraction without gold labels: agreement with the Qwen2.5-14B reference (buyer / press sentences) and
+    Dawid–Skene direction-error ε (results/extractor_agreement.json, extractor_ds*.json)."""
+    ag, ds4, ds3 = load("extractor_agreement.json"), load("extractor_ds.json"), load("extractor_ds_no14b.json")
+    if not ag:
+        return "% extractor_agreement.json missing"
+    names = {"rules": "Rules", "3B": "Qwen2.5-3B", "7B": "Qwen2.5-7B", "14B": "Qwen2.5-14B"}
+    out = [r"\begin{tabular}{@{}lcccccccc@{}}", r"\toprule",
+           r" & \multicolumn{3}{c}{Buyer reviews (vs.\ 14B)} & \multicolumn{3}{c}{Press (vs.\ 14B)} & \multicolumn{2}{c}{Dawid--Skene $\varepsilon$} \\",
+           r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}",
+           r"Extractor & sent.\ F1 & pair F1 & $\varepsilon$ & sent.\ F1 & pair F1 & $\varepsilon$ & 3 extr. & 4 extr. \\", r"\midrule"]
+    for k in ["rules", "3B", "7B", "14B"]:
+        a = ag["systems"].get(k)
+        cells = [names[k]]
+        for part in ("buyer", "expert"):
+            x = (a or {}).get(part)
+            if k == "14B":
+                cells += ["\\textit{ref.}", "--", "--"]
+            elif x:
+                cells += [f(x["sentence_F1"], 2), f(x["pair_F1"], 2), f(x["epsilon"], 2) if x["epsilon"] is not None else "--"]
+            else:
+                cells += ["--"] * 3
+        cells.append(f((ds3 or {}).get("per_extractor", {}).get(k, {}).get("epsilon"), 2) if k in (ds3 or {}).get("per_extractor", {}) else "--")
+        cells.append(f((ds4 or {}).get("per_extractor", {}).get(k, {}).get("epsilon"), 2) if k in (ds4 or {}).get("per_extractor", {}) else "--")
+        out.append(" & ".join(cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def findings():
+    """Price-relativity GLM and buyer vs. press positivity (results/price_relativity.json)."""
+    r = load("price_relativity.json")
+    if not r:
+        return "% price_relativity.json missing"
+    names = {"BATTERY": "Battery", "CAMERA": "Camera", "PERFORMANCE": "Performance", "SCREEN": "Screen", "DESIGN": "Design", "POOLED": "Pooled"}
+    star = lambda p: "$^{**}$" if p < 0.01 else ("$^{*}$" if p < 0.05 else "")
+    L = [r"\begin{tabular}{lrrrrcc}", r"\toprule",
+         r" & \multicolumn{4}{c}{Buyer sentiment GLM} & \multicolumn{2}{c}{Positive share, same phones} \\",
+         r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}",
+         r"Aspect & phones & corr & spec & log price & buyers & press \\", r"\midrule"]
+    for a in ["BATTERY", "CAMERA", "PERFORMANCE", "SCREEN", "DESIGN", "POOLED"]:
+        g = r["glm"].get(a); po = r["positivity"].get(a) or {}
+        cells = [names[a]]
+        if g:
+            cells += [str(g["n_phones"]), f(g.get("corr_spec_price"), 2) if "corr_spec_price" in g else "--",
+                      f"{g['spec'][0]:+.2f}{star(g['spec'][2])}", f"{g['log_price'][0]:+.2f}{star(g['log_price'][2])}"]
+        else:
+            cells += ["--"] * 4
+        b, x = po.get("buyer_same_phones"), po.get("expert_same_phones")
+        cells += [f"{f(b['share'], 2)} ({b['phones']})" if b else "--", f(x["share"], 2) if x else "--"]
+        L.append(" & ".join(cells).replace("+", "$+$").replace("-0.", "$-$0.").replace("-1.", "$-$1.") + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(L)
 
 
 def numbers():
@@ -158,6 +281,28 @@ def numbers():
     for a, key in [("BATTERY", "RealPriceBatteryCI"), ("CAMERA", "RealPriceCameraCI")]:
         lo, hi = ((ev.get(a) or {}).get("proxy") or {}).get("price only", {}).get("ci95", [None, None])
         m[key] = f"[{f(lo, 2)}, {f(hi, 2)}]"
+    es = load("expert_senti_stats.json") or {}
+    na = es.get("articles", {})
+    m["NExpertArticles"] = f"{sum(na.values()):,}".replace(",", "{,}")
+    m["NExpertArticlesVNE"] = str(na.get("vnexpress", 0))
+    m["NExpertArticlesGenK"] = str(na.get("genk", 0))
+    m["NExpertSents"] = f"{es.get('attributed_sentences', 0):,}".replace(",", "{,}")
+    m["NExpertPhones"] = str(es.get("phones_with_expert_sentences", 0))
+    nc = es.get("crawled_articles", {})
+    m["NVnECrawled"], m["NGenKCrawled"] = str(nc.get("vnexpress", 0)), str(nc.get("genk", 0))
+    pr = load("price_relativity.json") or {}
+    gl, po = pr.get("glm", {}), pr.get("positivity", {})
+    if "PERFORMANCE" in gl:
+        m["PerfPriceCoef"] = f"{gl['PERFORMANCE']['log_price'][0]:.2f}".replace("-", "$-$")
+        m["PerfPriceAbs"] = f(abs(gl["PERFORMANCE"]["log_price"][0]), 1)
+        m["PerfSpecPriceCorr"] = f(gl["PERFORMANCE"]["corr_spec_price"], 2)
+    if "SCREEN" in gl:
+        m["NScreenGLM"] = str(gl["SCREEN"]["n_phones"])
+    for a, k in [("BATTERY", "Bat"), ("PERFORMANCE", "Perf")]:
+        b, x = (po.get(a) or {}).get("buyer_same_phones"), (po.get(a) or {}).get("expert_same_phones")
+        if b and x:
+            m["Buyer" + k] = f(b["share"], 2)
+            m["Press" + k] = f(x["share"], 2)
     ek = st.get("edge_kinds", {})
     m["NEdgesCatCat"] = str(ek.get("cat-cat", 0))
     m["NEdgesOld"] = str(ek.get("cat-ext", 0) + ek.get("ext-cat", 0))
@@ -167,7 +312,7 @@ def numbers():
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, fn in [("absa", absa), ("absa_full", absa_full), ("synthetic", synthetic), ("real", real), ("numbers", numbers)]:
+    for name, fn in [("absa", absa), ("absa_full", absa_full), ("synthetic", synthetic), ("multisource", multisource), ("multisource_inf", multisource_inf), ("real", real), ("findings", findings), ("extraction", extraction), ("numbers", numbers)]:
         (OUT / f"{name}.tex").write_text(f"% generated by report/make_tables.py from results/ — do not edit\n{fn()}\n")
         print("wrote", OUT / f"{name}.tex")
 

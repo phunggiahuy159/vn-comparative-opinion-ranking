@@ -155,11 +155,42 @@ def comparisons_articles(articles, cat):
     return comps
 
 
-def comparisons_expert_llm(cat, path=ROOT / "results" / "llm_expert_tuples.jsonl"):
-    """Expert comparisons from LLM quintuples on VnExpress sentences (src/expert_candidates.py → src/llm_extract.py).
-    THIS = the article's title phone; COM+/COM-/EQL become graph edges with source='expert'."""
+def edge_posteriors(path=ROOT / "results" / "extractor_ds_edges.jsonl"):
+    """Dawid–Skene unit posteriors (src/extractor_ds.py --edges_out), by sentence id."""
+    out = collections.defaultdict(list)
+    if path.exists():
+        for line in open(path):
+            r = json.loads(line)
+            out[r["id"]].append(r)
+    return out
+
+
+def edge_noise(post, sid, subj_text, obj_text):
+    """(eps, conf) of one extracted edge 'subject better than object': eps = P(direction reversed | votes),
+    conf = 1 − P(no comparison | votes). None if the unit is not in the Dawid–Skene output."""
+    from extractor_agreement import norm, same
+    s, o = norm(subj_text), norm(obj_text)
+    for u in post.get(sid, []):
+        if same(s, u["e1"]) and same(o, u["e2"]):
+            fwd, rev = u["p_fwd"], u["p_rev"]
+        elif same(s, u["e2"]) and same(o, u["e1"]):
+            fwd, rev = u["p_rev"], u["p_fwd"]
+        else:
+            continue
+        return rev / max(fwd + rev, 1e-9), 1.0 - u["p_none"]
+    return None
+
+
+def comparisons_expert_llm(cat, path=None, default_eps=0.0):
+    """Expert comparisons from LLM quintuples on press sentences (src/expert_candidates.py → src/llm_extract.py).
+    THIS = the article's title phone; COM+/COM-/EQL become graph edges with source='expert'. Each edge carries its own
+    flip probability eps and weight conf from the Dawid–Skene posteriors when available, else default_eps."""
+    if path is None:   # Qwen2.5-7B on VnExpress + GenK candidates if available, else the earlier 3B run on VnExpress only
+        path = next((p for p in (ROOT / "results" / "llm_expert_tuples_7b.jsonl", ROOT / "results" / "llm_expert_tuples.jsonl")
+                     if p.exists()), ROOT / "results" / "llm_expert_tuples.jsonl")
     if not path.exists():
         return []
+    post = edge_posteriors()
     comps, seen = [], set()
     for line in open(path):
         r = json.loads(line)
@@ -177,8 +208,13 @@ def comparisons_expert_llm(cat, path=ROOT / "results" / "llm_expert_tuples.jsonl
             if key in seen:
                 continue
             seen.add(key)
-            comps.append({"winner": w, "loser": l, "aspect": aspect, "conf": 1.0, "source": "expert",
-                          "type": "equal" if lab == "EQL" else "better", "evidence": r["comment"][:200], "url": r.get("url")})
+            subj_text = "THIS" if str(t.get("subject", "")).upper() == "THIS" else t.get("subject")
+            wt, lt = (subj_text, t["object"]) if lab in ("COM+", "EQL") else (t["object"], subj_text)
+            nz = edge_noise(post, r["id"], wt, lt)
+            eps, conf = nz if nz else (default_eps, 1.0)
+            comps.append({"winner": w, "loser": l, "aspect": aspect, "conf": round(conf, 3), "eps": round(eps if lab != "EQL" else 0.0, 3),
+                          "source": "expert", "type": "equal" if lab == "EQL" else "better", "evidence": r["comment"][:200],
+                          "url": r.get("url")})
     return comps
 
 
@@ -192,7 +228,12 @@ def main():
     cat = Catalogue(products)
     senti, _ = absa_counts(reviews, ROOT / "data" / "real_absa_cache.jsonl")
     comps, raw, unresolved = comparisons_rules(reviews, cat)
-    expert = comparisons_expert_llm(cat)
+    # direction-error rates without gold labels (Dawid–Skene over rules / 3B / 7B / 14B, src/extractor_ds.py)
+    ds_p = ROOT / "results" / "extractor_ds.json"
+    ds = json.loads(ds_p.read_text())["per_extractor"] if ds_p.exists() else {}
+    for c in comps:
+        c["eps"] = ds.get("rules", {}).get("epsilon", 0.0)
+    expert = comparisons_expert_llm(cat, default_eps=ds.get("7B", {}).get("epsilon", 0.0))
     comps += expert
 
     kinds = collections.Counter(("cat" if c["winner"] in products else c["winner"].split(":")[0]) + "-" +

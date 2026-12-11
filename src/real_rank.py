@@ -14,7 +14,7 @@ import numpy as np
 from scipy.stats import kendalltau, spearmanr
 
 sys.path.insert(0, str(Path(__file__).parent))
-from edr import EDR, select_gamma  # noqa: E402
+from edr import EDR, edr_bma_per_aspect, edr_ms_gated_per_aspect, select_gamma  # noqa: E402
 from baselines import bootstrap_ci, bradley_terry, build_matrix, hits, pagerank, prank, sentiment_prior  # noqa: E402
 import spec_proxies as SP  # noqa: E402
 
@@ -51,6 +51,40 @@ def bench():
     return out
 
 
+def overall(scores, T, keys, B=2000, seed=0):
+    """Mean Spearman ρ over the proxy-evaluated aspects, and each ranker's difference to sentiment ranking with a paired
+    bootstrap CI (phones resampled within each aspect, the same resample for every ranker)."""
+    rng = np.random.default_rng(seed)
+    asp = [a for a in scores if len([k for k in keys if k in T.get(a, {})]) >= 8]
+    names = [n for n in scores[asp[0]] if all(n in scores[a] for a in asp)] if asp else []
+    if "sentiment" not in names:
+        return {}
+
+    def rho(a, n, idx):
+        r, t = scores[a][n], T[a]
+        x = np.array([r.get(k, np.nan) for k in idx], float); y = np.array([t[k] for k in idx], float)
+        ok = np.isfinite(x)
+        return spearmanr(x[ok], y[ok]).statistic if ok.sum() >= 5 and np.ptp(x[ok]) > 0 else np.nan
+
+    common = {a: [k for k in keys if k in T[a]] for a in asp}
+    point = {n: np.mean([rho(a, n, common[a]) for a in asp]) for n in names}
+    draws = {n: [] for n in names}
+    for _ in range(B):
+        idx = {a: list(rng.choice(common[a], len(common[a]), replace=True)) for a in asp}
+        r = {n: np.nanmean([rho(a, n, idx[a]) for a in asp]) for n in names}
+        for n in names:
+            draws[n].append(r[n] - r["sentiment"])
+    out = {}
+    for n in names:
+        if not np.isfinite(point[n]):
+            continue
+        d = np.array(draws[n]); d = d[np.isfinite(d)]
+        out[n] = {"mean_spearman": round(float(point[n]), 3), "diff_vs_sentiment": round(float(point[n] - point["sentiment"]), 3),
+                  "ci95": [round(float(np.percentile(d, 2.5)), 3), round(float(np.percentile(d, 97.5)), 3)],
+                  "aspects": len(asp)}
+    return out
+
+
 def main(min_reviews=10):
     allp, prods, senti, comps, groups = load(min_reviews)
     keys = list(prods)
@@ -72,10 +106,27 @@ def main(min_reviews=10):
     fitkw = dict(price=price or None, brand=brand, groups=gmap)
     if len(ent) >= 15:   # enough head-to-head evidence to referee γ
         edr_model, edr_gamma, _ = select_gamma(keys, ASPECTS, ent + grp, senti, **fitkw); edr_mode = "chosen by held-out comparisons"
-    else:                # too few entity comparisons: γ cannot be refereed → report γ learned jointly, flagged as weak
-        edr_model = EDR().fit(keys, ASPECTS, ent + grp, senti, **fitkw)
-        edr_gamma = {a: float(v) for a, v in edr_model.summary()["gamma(price-relativity)"].items()}; edr_mode = "learned (WEAK: <15 entity comparisons)"
-    rankings, evals = {}, {}
+    else:                # too few entity comparisons to referee γ → Bayesian model average over γ (Laplace evidence)
+        edr_model = edr_bma_per_aspect(keys, ASPECTS, ent + grp, senti, **fitkw)
+        edr_gamma = edr_model.gamma_mean()
+        edr_mode = "averaged over γ (BMA; <15 entity comparisons)"
+    # multi-source EDR: expert-article aspect sentiment (src/expert_sentiment.py) as a second source anchored at γ = 0
+    ex_p = ROOT / "data" / "expert_senti.json"
+    expert = {}
+    if ex_p.exists():
+        for k, v in json.loads(ex_p.read_text()).items():
+            p_, a_ = k.split("|")
+            if p_ in prods:
+                expert[(p_, a_)] = {"pos": v["pos"], "neg": v["neg"]}
+    ms_raw = edr_bma_per_aspect(keys, ASPECTS, ent + grp, senti, extra_senti={"expert": expert}, anchor={"expert": 0.0}, **fitkw) if expert else None
+    ms_model = edr_ms_gated_per_aspect(keys, ASPECTS, ent + grp, senti, {"expert": expert}, {"expert": 0.0}, **fitkw) if expert else None
+    ms_summary = ms_model.summary() if ms_model else None
+    if ms_summary:
+        print("EDR-MS (ungated) γ posterior mean:", ms_raw.gamma_mean())
+        print("press relevance:", {a: {k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for a, r in ms_model.relevance().items()})
+    pooled = {k: {"pos": senti.get(k, {}).get("pos", 0) + expert.get(k, {}).get("pos", 0),
+                  "neg": senti.get(k, {}).get("neg", 0) + expert.get(k, {}).get("neg", 0)} for k in set(senti) | set(expert)}
+    rankings, evals, scores = {}, {}, {}
     for a in ASPECTS:
         nodes, W = build_matrix(ent, a, keys)
         res = {"sentiment": dict(zip(nodes, sentiment_prior(nodes, a, senti))),
@@ -83,16 +134,27 @@ def main(min_reviews=10):
                "Bradley-Terry": bradley_terry(nodes, W),
                "pRank": prank(nodes, W, a, senti)}
         res["EDR"] = edr_model.quality(a)
+        if ms_model:
+            res["expert sentiment"] = dict(zip(nodes, sentiment_prior(nodes, a, expert)))
+            res["pooled sentiment"] = dict(zip(nodes, sentiment_prior(nodes, a, pooled)))
+            res["EDR-MS, ungated"] = ms_raw.quality(a)
+            res["EDR-MS"] = ms_model.quality(a)
+        scores[a] = res
         if price:
             res["price only"] = {k: price.get(k, np.nan) for k in keys}
         rankings[a] = {name: sorted(keys, key=lambda k: -np.nan_to_num(r[k], nan=-1e9)) for name, r in res.items()}
         evals[a] = {"edr": {"gamma": edr_gamma, "gamma_mode": edr_mode, "hedonic": {k: float(v) for k, v in edr_model.summary()["hedonic_coef"][a].items()}}}
+        if ms_summary:
+            evals[a]["edr_ms"] = {"gamma_posterior_mean_ungated": ms_raw.gamma_mean()[a], "gamma_posterior_ungated": ms_raw.gamma_posterior()[a],
+                                  "press_relevance": ms_model.relevance()[a], "gamma_posterior_mean": ms_model.gamma_mean()[a],
+                                  "expert_mentions": int(sum(v["pos"] + v["neg"] for (p_, a_), v in expert.items() if a_ == a)),
+                                  "phones_with_expert": int(sum(1 for (p_, a_), v in expert.items() if a_ == a and v["pos"] + v["neg"] > 0))}
         proxy_msg = None
         if T.get(a):
             common = [k for k in keys if k in T[a]]
             if len(common) >= 8:
                 evals[a]["proxy"] = {"target": {"BATTERY": "battery mAh", "SCREEN": "peak nits", "CAMERA": "main MP (weak)",
-                                                "PERFORMANCE": "chip AnTuTu"}[a], "n": len(common)}
+                                                "PERFORMANCE": "chip perf. rank"}[a], "n": len(common)}
                 for name, r in res.items():
                     sub = {k: r[k] for k in common if np.isfinite(r.get(k, np.nan))}
                     rho_ = spearmanr([sub[k] for k in sub], [T[a][k] for k in sub]).statistic
@@ -114,6 +176,26 @@ def main(min_reviews=10):
                   f"pos/neg={senti.get((k, a), {}).get('pos', 0)}/{senti.get((k, a), {}).get('neg', 0)}")
         if proxy_msg:
             print(proxy_msg)
+    evals["_overall"] = overall(scores, T, keys)
+    if evals["_overall"]:
+        print("\nmean ρ over aspects, Δ vs sentiment [paired bootstrap 95% CI]:")
+        for n, v in evals["_overall"].items():
+            print(f"   {n:18s} {v['mean_spearman']:+.3f}  Δ={v['diff_vs_sentiment']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}]")
+    # demo data (src/make_demo.py): scores, EDR rank intervals, proxies and comparison evidence. Quotes review/article text,
+    # so it is written to data/ (git-ignored), not results/.
+    demo = {"aspects": {}, "products": {k: {"name": allp[k]["name"], "brand": allp[k].get("brand"), "price": allp[k].get("price"),
+                                            "n_reviews": allp[k]["n_reviews"]} for k in keys}}
+    for a in ASPECTS:
+        ri = edr_model.rank_intervals(a)
+        demo["aspects"][a] = {
+            "gamma": edr_gamma.get(a), "proxy": (evals[a].get("proxy") or {}).get("target"),
+            "rows": [{"key": k, "edr": float(scores[a]["EDR"][k]), "rank90": ri[k], "pos": senti.get((k, a), {}).get("pos", 0),
+                      "neg": senti.get((k, a), {}).get("neg", 0), "proxy_value": T.get(a, {}).get(k),
+                      "rank": {n: rankings[a][n].index(k) + 1 for n in rankings[a]}} for k in rankings[a]["EDR"]],
+            "evidence": [{"winner": allp.get(c["winner"], {}).get("name", c["winner"]), "loser": allp.get(c["loser"], {}).get("name", c["loser"]),
+                          "type": c.get("type"), "source": c.get("source", "buyer"), "text": c.get("evidence", "")[:240], "url": c.get("url")}
+                         for c in comps if c["aspect"] == a and (c["winner"] in prods or c["loser"] in prods)]}
+    (ROOT / "data" / "demo_data.json").write_text(json.dumps(demo, ensure_ascii=False))
     (ROOT / "results" / "real_rankings.json").write_text(json.dumps(
         {a: {n: [allp[k]["name"] for k in r] for n, r in v.items()} for a, v in rankings.items()}, ensure_ascii=False, indent=1))
     (ROOT / "results" / "real_eval.json").write_text(json.dumps(evals, indent=2))

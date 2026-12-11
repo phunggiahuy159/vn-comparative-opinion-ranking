@@ -16,17 +16,24 @@ sentiment. It corrects the popularity and price-relative-sentiment biases of Pag
 ## Layout
 | Path | What |
 |---|---|
-| `src/edr.py` | **EDR, our model**: hedonic expectation + disconfirmation + γ chosen by held-out comparisons + Laplace posterior |
+| `src/edr.py` | **EDR, our model**: hedonic expectation + disconfirmation + noisy Bradley–Terry, Laplace posterior and evidence; multi-source EDR-MS (press as a second reference point, γ anchored at 0); γ by held-out comparisons or Bayesian model averaging per aspect |
 | `src/baselines.py` | baseline rankers: win-rate, Bradley–Terry, PageRank (+variants), PPR, random walker, pRank (Zhang 2010), fusion; metrics |
-| `experiments/synthetic.py` | all synthetic experiments: E1 main table, E2 break-even, E3 sparsity, calibration → `results/synthetic/`, `figures/` |
+| `experiments/synthetic.py` | synthetic experiments: E1 main table, E2 break-even, E3 sparsity, calibration → `results/synthetic/`, `figures/` |
+| `experiments/multisource.py` | E4: multi-source simulation (buyer + expert sources, wrong-anchor condition, expert coverage) and γ recovery → `results/synthetic/e4_multisource.json`, `figures/multisource.pdf` |
 | `src/absa_baseline.py`, `src/absa_transformer.py`, `src/absa_infer.py` | ABSA: TF-IDF baseline, PhoBERT multi-task training, CPU inference |
-| `src/compare_rules.py`, `src/llm_extract.py` | comparative quintuple extraction: rules (L06) and Qwen2.5-7B few-shot (Kaggle) |
+| `src/compare_rules.py`, `src/llm_extract.py` | comparative quintuple extraction: rules and Qwen2.5 few-shot (3B/7B/14B, Kaggle) |
+| `src/expert_candidates.py`, `src/silver_sample.py`, `src/extractor_agreement.py` | expert-article comparison candidates; extractor agreement with a 14B reference annotator and direction-error rate ε |
+| `src/extractor_ds.py` | Dawid–Skene latent-class EM over extractors (rules, Qwen2.5-3B/7B/14B): per-extractor confusion matrices, direction-error ε and per-edge flip probability without gold labels |
+| `src/expert_sentiment.py`, `src/llm_aspect_sentiment.py` | press aspect sentiment per phone (second source of EDR-MS): sentences about one phone from VnExpress/GenK, labelled by Qwen2.5-7B on Kaggle (ABSA labels kept for comparison) |
+| `src/price_relativity.py` | direct test of price-relative buyer sentiment (binomial GLM, quasi-binomial SEs) and buyer vs. press positivity |
 | `src/entity_link.py` | product-mention linking (catalogue / brand group / external phone) |
-| `src/crawl_tgdd.py`, `src/crawl_cellphones.py`, `src/crawl_prices.py`, `src/crawl_vnexpress.py` | polite crawlers (robots.txt, 5 s delay, no reviewer names); prices + spec sheets |
+| `src/crawl_tgdd.py`, `src/crawl_cellphones.py`, `src/crawl_prices.py`, `src/crawl_vnexpress.py`, `src/crawl_genk.py` | polite crawlers (robots.txt, 5 s delay, no reviewer names); prices + spec sheets |
 | `src/pipeline_real.py`, `src/real_rank.py` | real data: reviews → ABSA + comparisons → graph → all rankers + EDR, benchmark evaluation |
+| `src/spec_proxies.py`, `data/chip_perf_rank.csv` | spec-sheet ground truth (mAh, nits, MP) and chipset → Notebookcheck performance rank |
+| `src/make_demo.py` | static demo page: aspect → phones ranked by EDR with rank intervals and the evidence behind each comparison (`make demo` → `demo/index.html`) |
 | `src/aspect_importance.py` | real-data finding: star ratings vs aspect polarity (loss aversion) |
 | `src/run_suite.py`, `configs/`, `kaggle/push.sh` | run GPU experiment suites on Kaggle via the CLI |
-| `Makefile` | `make synthetic`, `make real`, `make report`, `make all` |
+| `Makefile` | `make synthetic`, `make real`, `make demo`, `make report`, `make all` |
 | `results/`, `figures/` | metrics, study outputs, figures (checkpoints and crawled text are git-ignored) |
 
 ## Setup
@@ -35,6 +42,7 @@ uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements.txt && .venv/bin/python -m playwright install chromium
 .venv/bin/python src/absa_baseline.py            # ~1 min, CPU
 make synthetic                                   # all synthetic experiments + figures (~12 min CPU)
+make real demo                                   # real-data rankings, then open demo/index.html (needs crawled data)
 make report                                      # build both LaTeX reports (XeLaTeX via tectonic)
 ```
 Crawled data and model checkpoints are not in git. Re-create them with the crawlers and `src/absa_transformer.py`.

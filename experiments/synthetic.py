@@ -63,7 +63,7 @@ def world(seed, gamma=0.8, m=300, eps=0.1, brand_frac=0.3, n=40, nb=6, alpha=1.5
             pos = rng.binomial(k, 1 / (1 + np.exp(-alpha * (q[i, ai] - gamma * ehat[i, ai]))))
             senti[(prods[i], a)] = {"pos": int(pos), "neg": int(k - pos)}
     return dict(prods=prods, q=q, price=price, brand={prods[i]: f"b{brand[i]}" for i in range(n)},
-                comps=comps, senti=senti, groups=groups)
+                comps=comps, senti=senti, groups=groups, ehat=ehat, z=z, pop=pop)
 
 
 def evaluate_world(W, ablations=False, calibration=False):

@@ -1,0 +1,24 @@
+{
+ "articles": {
+  "vnexpress": 299,
+  "genk": 160
+ },
+ "attributed_sentences": 1742,
+ "sentences_by_source": {
+  "vnexpress": 1252,
+  "genk": 490
+ },
+ "phones_with_expert_sentences": 36,
+ "mentions_by_aspect": {
+  "BATTERY": 86,
+  "CAMERA": 217,
+  "PERFORMANCE": 159,
+  "SCREEN": 68
+ },
+ "phones_by_aspect": {
+  "BATTERY": 19,
+  "CAMERA": 20,
+  "PERFORMANCE": 20,
+  "SCREEN": 14
+ }
+}

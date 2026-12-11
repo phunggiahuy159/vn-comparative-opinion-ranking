@@ -1,0 +1,97 @@
+{
+  "reference": "results/silver_14b.jsonl",
+  "n_reference_sentences": 364,
+  "reference_pairwise_tuples": 231,
+  "systems": {
+    "rules": {
+      "n_sentences": 364,
+      "sentence_F1": 0.303,
+      "pair_P": 0.793,
+      "pair_R": 0.1,
+      "pair_F1": 0.177,
+      "direction_pairs": 20,
+      "epsilon": 0.3,
+      "eql_label_mismatch": 2,
+      "buyer": {
+        "n_sentences": 300,
+        "sentence_F1": 0.4,
+        "pair_P": 0.793,
+        "pair_R": 0.135,
+        "pair_F1": 0.23,
+        "direction_pairs": 20,
+        "epsilon": 0.3,
+        "eql_label_mismatch": 2
+      },
+      "expert": {
+        "n_sentences": 64,
+        "sentence_F1": 0.0,
+        "pair_P": 0.0,
+        "pair_R": 0.0,
+        "pair_F1": 0.0,
+        "direction_pairs": 0,
+        "epsilon": null,
+        "eql_label_mismatch": 0
+      }
+    },
+    "3B": {
+      "n_sentences": 364,
+      "sentence_F1": 0.648,
+      "pair_P": 0.293,
+      "pair_R": 0.519,
+      "pair_F1": 0.374,
+      "direction_pairs": 100,
+      "epsilon": 0.23,
+      "eql_label_mismatch": 11,
+      "buyer": {
+        "n_sentences": 300,
+        "sentence_F1": 0.636,
+        "pair_P": 0.257,
+        "pair_R": 0.52,
+        "pair_F1": 0.344,
+        "direction_pairs": 74,
+        "epsilon": 0.203,
+        "eql_label_mismatch": 10
+      },
+      "expert": {
+        "n_sentences": 64,
+        "sentence_F1": 0.691,
+        "pair_P": 0.484,
+        "pair_R": 0.517,
+        "pair_F1": 0.5,
+        "direction_pairs": 26,
+        "epsilon": 0.308,
+        "eql_label_mismatch": 1
+      }
+    },
+    "7B": {
+      "n_sentences": 364,
+      "sentence_F1": 0.77,
+      "pair_P": 0.483,
+      "pair_R": 0.545,
+      "pair_F1": 0.512,
+      "direction_pairs": 116,
+      "epsilon": 0.129,
+      "eql_label_mismatch": 5,
+      "buyer": {
+        "n_sentences": 300,
+        "sentence_F1": 0.784,
+        "pair_P": 0.452,
+        "pair_R": 0.526,
+        "pair_F1": 0.486,
+        "direction_pairs": 84,
+        "epsilon": 0.107,
+        "eql_label_mismatch": 4
+      },
+      "expert": {
+        "n_sentences": 64,
+        "sentence_F1": 0.729,
+        "pair_P": 0.581,
+        "pair_R": 0.6,
+        "pair_F1": 0.59,
+        "direction_pairs": 32,
+        "epsilon": 0.188,
+        "eql_label_mismatch": 1
+      }
+    }
+  }
+}

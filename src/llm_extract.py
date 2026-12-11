@@ -81,12 +81,16 @@ def parse(raw):
     return out
 
 
-def load_model(name):
+def load_model(name, load="auto"):
     """CPU: bfloat16 (use a small model, e.g. Qwen2.5-3B). GPU: fp16 if total memory >= 28 GB (2xT4); else 4-bit; else Qwen2.5-3B fp16."""
     if not torch.cuda.is_available():
         torch.set_num_threads(max(1, torch.get_num_threads()))
         return AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.bfloat16), f"{name}|cpu-bf16"
     total = sum(torch.cuda.get_device_properties(i).total_memory for i in range(torch.cuda.device_count())) / 2**30
+    if load == "4bit":  # strict: a reference annotator must not silently fall back to a smaller model
+        from transformers import BitsAndBytesConfig
+        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
+        return AutoModelForCausalLM.from_pretrained(name, quantization_config=q, device_map="auto"), f"{name}|4bit"
     if total >= 28:
         return AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float16, device_map="auto"), f"{name}|fp16"
     try:
@@ -111,12 +115,13 @@ def main():
     ap.add_argument("--max_new", type=int, default=320)
     ap.add_argument("--input", default="data/comparative_candidates.jsonl", help="jsonl rows with id, comment[, rule_tuples]")
     ap.add_argument("--output", default="results/llm_tuples.jsonl")
+    ap.add_argument("--load", choices=["auto", "4bit"], default="auto", help="4bit = force NF4, no fallback")
     args = ap.parse_args()
 
     rows = [json.loads(l) for l in open(ROOT / args.input)]
     if args.limit:
         rows = rows[:args.limit]
-    model, used = load_model(args.model)
+    model, used = load_model(args.model, args.load)
     tok = AutoTokenizer.from_pretrained(used.split("|")[0], padding_side="left")
     print("model:", used, flush=True)
     model.eval()

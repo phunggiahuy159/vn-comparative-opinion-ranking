@@ -8,7 +8,11 @@ Generative story for product p, aspect a (all parameters interpretable):
                  μ_p ~ N(0, σ_μ²)                          shrink toward what their price/brand predicts
   disconfirm.    d_{p,a} = θ_{p,a} − γ_a · ê_{p,a}          γ_a ∈ [0,1] = price-relativity index of reviewers
   value          v(d) = d (d ≥ 0),  κ · d (d < 0)           prospect-theory loss aversion κ (smoothed)
-  sentiment      #pos ~ Binomial(n, σ(α_a · v(d) + b_a))    ABSA counts from buyer reviews
+  sentiment      #pos ~ Binomial(n, σ(α_{s,a} · v(d_s) + b_{s,a}))   ABSA counts per source s (buyers, experts, …)
+                 d_s = θ − γ_{s,a} ê: each source has its own reference point γ_s and scale α_s. Buyers judge "for the
+                 price"; an anchored source (experts, γ fixed at 0) judges absolutely. Because both sources share θ,
+                 the buyer/expert sentiment gap as a function of ê identifies γ_buyer without any comparisons
+                 (multi-source identification; see experiments/multisource.py).
   comparisons    P(observe S_w ≻ S_l) = (1−ε_s)σ(Δ) + ε_s σ(−Δ),  Δ = θ̄_{S_w,a} − θ̄_{S_l,a}
                  S = product or set (brand); ε_s = extraction flip rate of source s (measured on gold data)
 
@@ -46,15 +50,17 @@ def design(products, price=None, brand=None):
 
 
 class EDR:
-    def __init__(self, tau=0.6, sigma_mu=1.0, loss_aversion=False, hedonic_prior=True, price_relative=True, gamma=None):
+    def __init__(self, tau=0.6, sigma_mu=1.0, loss_aversion=False, hedonic_prior=True, price_relative=True, gamma=None,
+                 anchor=None):
         """gamma=None: learn γ_a (weakly identified!); gamma=float: fix it (use select_gamma() to choose it by
         held-out comparison likelihood — comparisons are not price-relative, so they referee the sentiment model)."""
         self.tau, self.sigma_mu = tau, sigma_mu
         self.loss_aversion, self.hedonic_prior, self.price_relative = loss_aversion, hedonic_prior, price_relative
         self.gamma_fixed = gamma
+        self.anchor = anchor or {}     # {source: fixed γ}, e.g. {"expert": 0.0}; other extra sources learn their own γ
 
     # ------------------------------------------------------------------ data
-    def _prep(self, products, aspects, comps, senti, price, brand, groups, source_eps):
+    def _prep(self, products, aspects, comps, senti, price, brand, groups, source_eps, extra_senti=None):
         P, A = len(products), len(aspects)
         self.products, self.aspects = list(products), list(aspects)
         pi = {p: i for i, p in enumerate(products)}
@@ -85,23 +91,28 @@ class EDR:
         self.cc = torch.tensor([r[3] for r in rows], dtype=DT)
         self.ceq = torch.tensor([r[4] for r in rows], dtype=torch.bool)
         self.ceps = torch.tensor([r[5] for r in rows], dtype=DT)
-        sp_, sa_, pos, neg = [], [], [], []
-        for (p, a), d in senti.items():
-            if p in pi and a in ai and d.get("pos", 0) + d.get("neg", 0) > 0:
-                sp_.append(pi[p]); sa_.append(ai[a]); pos.append(d["pos"]); neg.append(d["neg"])
+        sp_, sa_, ss_, pos, neg = [], [], [], [], []
+        self.sources = ["buyer"] + sorted(extra_senti or {})
+        for si, src in enumerate(self.sources):
+            for (p, a), d in (senti if src == "buyer" else extra_senti[src]).items():
+                if p in pi and a in ai and d.get("pos", 0) + d.get("neg", 0) > 0:
+                    sp_.append(pi[p]); sa_.append(ai[a]); ss_.append(si); pos.append(d["pos"]); neg.append(d["neg"])
         self.sp, self.sa = torch.tensor(sp_, dtype=torch.long), torch.tensor(sa_, dtype=torch.long)
+        self.ss = torch.tensor(ss_, dtype=torch.long)
         self.pos, self.neg = torch.tensor(pos, dtype=DT), torch.tensor(neg, dtype=DT)
         return P, A, self.X.shape[1]
 
     # ------------------------------------------------------------------ model
     def _unpack(self):
         th, mu, c, g, lk, la, b = self.params
+        gamma = torch.sigmoid(g)                                   # S×A, row 0 = buyers
         if not self.price_relative:
             gamma = torch.zeros_like(g)
         elif self.gamma_fixed is not None:
-            gamma = torch.full_like(g, float(self.gamma_fixed))
-        else:
-            gamma = torch.sigmoid(g)
+            gamma = torch.cat([torch.full_like(g[:1], float(self.gamma_fixed)), gamma[1:]])
+        rows = [gamma[i:i + 1] if src not in self.anchor else torch.full_like(g[:1], float(self.anchor[src]))
+                for i, src in enumerate(self.sources)]
+        gamma = torch.cat(rows)
         kappa = torch.exp(lk) if self.loss_aversion else torch.ones((), dtype=DT)
         return th, mu, c, gamma, kappa, torch.exp(la), b
 
@@ -120,9 +131,9 @@ class EDR:
             lle = 0.5 * (_ls(dlt) + _ls(-dlt))
             loss = loss - (self.cc * torch.where(self.ceq, lle, llb)).sum()
         if len(self.sp):
-            d = th[self.sp, self.sa] - gamma[self.sa] * ehat[self.sp, self.sa]
+            d = th[self.sp, self.sa] - gamma[self.ss, self.sa] * ehat[self.sp, self.sa]
             v = _soft_value(d, kappa)
-            eta = alpha[self.sa] * v + b[self.sa]
+            eta = alpha[self.ss, self.sa] * v + b[self.ss, self.sa]
             loss = loss - (self.pos * _ls(eta) + self.neg * _ls(-eta)).sum()
         prior_mean = mu[:, None] + (ehat if self.hedonic_prior else 0.0)
         loss = loss + ((th - prior_mean) ** 2).sum() / (2 * self.tau ** 2) + (mu ** 2).sum() / (2 * self.sigma_mu ** 2)
@@ -130,10 +141,13 @@ class EDR:
         loss = loss + (self.params[4] ** 2) / (2 * 0.5 ** 2) + (self.params[5] ** 2).sum() / 2 + (b ** 2).sum() / 8
         return loss
 
-    def fit(self, products, aspects, comps, senti, price=None, brand=None, groups=None, source_eps=None, iters=500):
-        P, A, K = self._prep(products, aspects, comps, senti, price, brand, groups, source_eps)
+    def fit(self, products, aspects, comps, senti, price=None, brand=None, groups=None, source_eps=None, iters=500,
+            extra_senti=None):
+        """extra_senti: {source: {(product, aspect): {"pos", "neg"}}} — further sentiment sources (e.g. expert articles)."""
+        P, A, K = self._prep(products, aspects, comps, senti, price, brand, groups, source_eps, extra_senti)
+        S = len(self.sources)
         z = lambda *s: torch.zeros(*s, dtype=DT, requires_grad=True)
-        self.params = [z(P, A), z(P), z(A, K), z(A), torch.tensor(math.log(1.5), dtype=DT, requires_grad=True), z(A), z(A)]
+        self.params = [z(P, A), z(P), z(A, K), z(S, A), torch.tensor(math.log(1.5), dtype=DT, requires_grad=True), z(S, A), z(S, A)]
         opt = torch.optim.LBFGS(self.params, max_iter=iters, line_search_fn="strong_wolfe", tolerance_grad=1e-9)
 
         def closure():
@@ -150,14 +164,20 @@ class EDR:
         H = 0.5 * (H + H.T) + 1e-6 * torch.eye(H.shape[0], dtype=DT)
         self.mean = th0.numpy()
         self.cov = torch.linalg.inv(H).numpy()
+        # Laplace log evidence with θ integrated out (other parameters at their MAP): used to choose γ by empirical Bayes
+        with torch.no_grad():
+            self.log_evidence = float(-self._nlp() - 0.5 * torch.linalg.slogdet(H)[1] + 0.5 * H.shape[0] * math.log(2 * math.pi))
 
     # ------------------------------------------------------------------ outputs
     def summary(self):
         _, _, c, gamma, kappa, alpha, b = self._unpack()
         c = c.detach().numpy()
-        return {"gamma(price-relativity)": dict(zip(self.aspects, np.round(gamma.detach().numpy(), 3))),
+        g, al = gamma.detach().numpy(), alpha.detach().numpy()
+        return {"gamma(price-relativity)": dict(zip(self.aspects, np.round(g[0], 3))),
+                "gamma_by_source": {s: dict(zip(self.aspects, np.round(g[i], 3))) for i, s in enumerate(self.sources)},
                 "kappa(loss aversion)": round(float(kappa.detach()), 3),
-                "alpha": dict(zip(self.aspects, np.round(alpha.detach().numpy(), 3))),
+                "alpha": dict(zip(self.aspects, np.round(al[0], 3))),
+                "alpha_by_source": {s: dict(zip(self.aspects, np.round(al[i], 3))) for i, s in enumerate(self.sources)},
                 "hedonic_coef": {a: dict(zip(self.xnames, np.round(c[i], 3))) for i, a in enumerate(self.aspects)}}
 
     def quality(self, aspect):
@@ -204,6 +224,172 @@ def heldout_comparison_ll(model, comps, aspect_filter=None):
     return ll / max(n, 1), n
 
 
+MODEL_KW = ("tau", "sigma_mu", "hedonic_prior", "loss_aversion", "anchor")
+FIT_KW = ("price", "brand", "groups", "source_eps", "extra_senti")
+
+
+class EDRMixture:
+    """Bayesian model average of EDR fits over a γ grid, weighted by their posterior probabilities (Laplace evidence).
+    Ranking then does not depend on a single, weakly identified γ."""
+
+    def __init__(self, fits, post):
+        self.fits, self.post = fits, post
+        any_fit = next(iter(fits.values()))
+        self.products, self.aspects, self.pi, self.ai = any_fit.products, any_fit.aspects, any_fit.pi, any_fit.ai
+        self.mean = sum(post[g] * fits[g].mean for g in fits)
+
+    def quality(self, aspect):
+        a = self.ai[aspect]
+        return {p: float(self.mean[i, a]) for p, i in self.pi.items()}
+
+    def gamma_posterior(self):
+        return dict(self.post)
+
+    def gamma_mean(self):
+        """Posterior mean of the buyers' γ (keys are γ, or (model, γ) in a mixture over models)."""
+        return float(sum((g[1] if isinstance(g, tuple) else g) * w for g, w in self.post.items()))
+
+    def rank_intervals(self, aspect, n=2000, seed=0, level=0.9):
+        rng = np.random.default_rng(seed)
+        gs = list(self.fits)
+        draws = rng.choice(len(gs), size=n, p=np.array([self.post[g] for g in gs]) / sum(self.post.values()))
+        a, A = self.ai[aspect], len(self.aspects)
+        idx = [self.pi[p] * A + a for p in self.products]
+        S = np.vstack([rng.multivariate_normal(self.fits[gs[k]].mean.flatten()[idx], self.fits[gs[k]].cov[np.ix_(idx, idx)],
+                                               size=int((draws == k).sum())) for k in range(len(gs)) if (draws == k).any()])
+        ranks = (-S).argsort(1).argsort(1) + 1
+        lo, hi = np.percentile(ranks, [(1 - level) / 2 * 100, (1 + level) / 2 * 100], axis=0)
+        med = np.median(ranks, 0)
+        return {p: (int(lo[k]), int(med[k]), int(hi[k])) for k, p in enumerate(self.products)}
+
+    def summary(self):
+        s = self.fits[max(self.post, key=self.post.get)].summary()
+        s["gamma_posterior_mean"] = round(self.gamma_mean(), 3)
+        s["gamma_posterior"] = {str(k): v for k, v in self.post.items()}
+        return s
+
+
+def _fit_grid(products, aspects, comps, senti, grid, **fit_kw):
+    fits = {}
+    for g in grid:
+        m = EDR(gamma=float(g), **{k: v for k, v in fit_kw.items() if k in MODEL_KW})
+        fits[float(g)] = m.fit(products, aspects, comps, senti, **{k: v for k, v in fit_kw.items() if k in FIT_KW})
+    le = np.array([fits[g].log_evidence for g in fits])
+    post = np.exp(le - le.max()); post /= post.sum()
+    return fits, dict(zip(fits, post.tolist()))
+
+
+def select_gamma_evidence(products, aspects, comps, senti, grid=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0), **fit_kw):
+    """Choose γ by Laplace marginal likelihood (θ integrated out) on a grid — empirical Bayes. Needs no comparisons, so it
+    also works in the sparse real-data regime. With a flat prior on the grid, normalised evidences are a posterior over γ.
+    Returns (EDR fit at the most probable γ, that γ, {γ: posterior probability})."""
+    fits, post = _fit_grid(products, aspects, comps, senti, grid, **fit_kw)
+    best = max(post, key=post.get)
+    return fits[best], best, post
+
+
+def edr_bma(products, aspects, comps, senti, grid=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0), **fit_kw):
+    """EDR averaged over γ with posterior weights (see EDRMixture): ranking without committing to one weakly identified γ."""
+    return EDRMixture(*_fit_grid(products, aspects, comps, senti, grid, **fit_kw))
+
+
+class EDRPerAspect:
+    """Per-aspect Bayesian model averaging: each aspect gets its own γ posterior (γ_a is per aspect in the model; a shared
+    grid over all aspects jointly would need |grid|^A fits). Aspects are fitted separately, so the product effect μ_p is
+    not shared across aspects in this estimator."""
+
+    def __init__(self, mixtures):
+        self.mix = mixtures
+        self.aspects = list(mixtures)
+        self.products = next(iter(mixtures.values())).products
+
+    def quality(self, aspect):
+        return self.mix[aspect].quality(aspect)
+
+    def rank_intervals(self, aspect, **kw):
+        return self.mix[aspect].rank_intervals(aspect, **kw)
+
+    def gamma_mean(self):
+        return {a: round(m.gamma_mean(), 3) for a, m in self.mix.items()}
+
+    def gamma_posterior(self):
+        return {a: {str(g): round(w, 3) for g, w in m.gamma_posterior().items()} for a, m in self.mix.items()}
+
+    def relevance(self):
+        """Per-aspect source-relevance test (only for edr_ms_gated_per_aspect)."""
+        return {a: getattr(m, "relevance", None) for a, m in self.mix.items()}
+
+    def summary(self):
+        out = {"hedonic_coef": {}, "gamma_posterior_mean": self.gamma_mean(), "gamma_posterior": self.gamma_posterior()}
+        for a, m in self.mix.items():
+            out["hedonic_coef"][a] = m.summary()["hedonic_coef"][a]
+        return out
+
+
+def edr_bma_per_aspect(products, aspects, comps, senti, grid=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0), **fit_kw):
+    mix = {}
+    for a in aspects:
+        kw = dict(fit_kw)
+        if kw.get("extra_senti"):
+            kw["extra_senti"] = {s: {k: v for k, v in d.items() if k[1] == a} for s, d in kw["extra_senti"].items()}
+        mix[a] = edr_bma(products, [a], [c for c in comps if c["aspect"] == a], {k: v for k, v in senti.items() if k[1] == a},
+                         grid=grid, **kw)
+    return EDRPerAspect(mix)
+
+
+def source_relevance(theta, counts, min_phones=3):
+    """Does a second sentiment source measure the quality the buyers' model estimates?
+    Binomial GLM of the source's positive share on z(θ̂_buyer) against an intercept-only model, over phones the source covers.
+    The likelihood-ratio statistic is divided by the Pearson dispersion (mentions from one article are not independent) and
+    turned into an approximate log Bayes factor with the Schwarz (BIC) penalty for the one extra slope, log BF ≈ (LR − log n) / 2,
+    n = number of phones (the covariate varies only between phones; mentions within a phone are overdispersed). A non-positive slope means the source disagrees with the buyers: relevance weight 0.
+    Returns {"weight": P(relevant | data) with prior odds 1, "slope", "lr", "log_bf", "phones", "mentions", "dispersion"}."""
+    from scipy.optimize import minimize as _min
+    rows = [(theta[p], v["pos"], v["pos"] + v["neg"]) for p, v in counts.items() if p in theta and v["pos"] + v["neg"] > 0]
+    if len(rows) < min_phones:
+        return {"weight": 0.0, "slope": None, "lr": None, "log_bf": None, "phones": len(rows), "mentions": int(sum(r[2] for r in rows)),
+                "dispersion": None}
+    t, k, n = (np.array(c, float) for c in zip(*rows))
+    x = (t - t.mean()) / (t.std() or 1.0)
+    ll = lambda eta: float((k * eta - n * np.logaddexp(0, eta)).sum())
+    p0 = np.clip(k.sum() / n.sum(), 1e-6, 1 - 1e-6)
+    ll0 = ll(np.full_like(k, np.log(p0 / (1 - p0))))
+    res = _min(lambda b: -ll(b[0] + b[1] * x), np.array([np.log(p0 / (1 - p0)), 0.0]), method="BFGS")
+    b0, b1 = res.x
+    pr = 1 / (1 + np.exp(-(b0 + b1 * x)))
+    phi = float(((k - n * pr) ** 2 / np.maximum(n * pr * (1 - pr), 1e-9)).sum() / max(len(k) - 2, 1))
+    lr = max(2 * (-res.fun - ll0), 0.0) / max(phi, 1.0)
+    log_bf = 0.5 * (lr - np.log(len(k)))      # effective sample size for the slope: phones (the covariate varies per phone)
+    w = float(1 / (1 + np.exp(-log_bf))) if b1 > 0 else 0.0
+    return {"weight": w, "slope": float(b1), "lr": float(lr), "log_bf": float(log_bf), "phones": len(rows),
+            "mentions": int(n.sum()), "dispersion": phi}
+
+
+def edr_ms_gated_per_aspect(products, aspects, comps, senti, extra_senti, anchor, grid=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0), **fit_kw):
+    """EDR-MS with a source-relevance gate, per aspect: Bayesian model average over
+    {buyer-only EDR, EDR-MS} × γ grid. The weight of EDR-MS is the relevance probability of the second source
+    (source_relevance on the buyer-only posterior mean θ); within each model, γ is weighted by its Laplace evidence.
+    With one extra source only (the press)."""
+    (src, extra), = extra_senti.items()
+    mix = {}
+    for a in aspects:
+        ca, sa = [c for c in comps if c["aspect"] == a], {k: v for k, v in senti.items() if k[1] == a}
+        ea = {k: v for k, v in extra.items() if k[1] == a}
+        fb, pb = _fit_grid(products, [a], ca, sa, grid, **fit_kw)
+        mb = EDRMixture(fb, pb)
+        rel = source_relevance(mb.quality(a), {p: v for (p, _), v in ea.items()})
+        fits = {("buyer", g): f for g, f in fb.items()}
+        post = {("buyer", g): (1 - rel["weight"]) * w for g, w in pb.items()}
+        if rel["weight"] > 0:
+            fm, pm = _fit_grid(products, [a], ca, sa, grid, extra_senti={src: ea}, anchor=anchor, **fit_kw)
+            fits.update({("ms", g): f for g, f in fm.items()})
+            post.update({("ms", g): rel["weight"] * w for g, w in pm.items()})
+        post = {k: v for k, v in post.items() if v > 0}
+        mix[a] = EDRMixture({k: fits[k] for k in post}, post)
+        mix[a].relevance = rel
+    return EDRPerAspect(mix)
+
+
 def select_gamma(products, aspects, comps, senti, grid=(0.0, 0.25, 0.5, 0.75, 1.0), folds=5, seed=0, **fit_kw):
     """Choose the price-relativity γ by K-fold held-out comparison log-likelihood; refit on all data.
     Returns (fitted EDR, chosen γ, {γ: mean held-out ll})."""
@@ -218,11 +404,11 @@ def select_gamma(products, aspects, comps, senti, grid=(0.0, 0.25, 0.5, 0.75, 1.
         for f in range(folds):
             train = [c for i, c in enumerate(comps) if fold_of.get(i, -1) != f]
             test = [comps[i] for i in ent_idx if fold_of[i] == f]
-            m = EDR(gamma=g, **{k: v for k, v in fit_kw.items() if k in ("tau", "sigma_mu", "hedonic_prior", "loss_aversion")})
-            m.fit(products, aspects, train, senti, **{k: v for k, v in fit_kw.items() if k in ("price", "brand", "groups", "source_eps")})
+            m = EDR(gamma=g, **{k: v for k, v in fit_kw.items() if k in MODEL_KW})
+            m.fit(products, aspects, train, senti, **{k: v for k, v in fit_kw.items() if k in FIT_KW})
             lls.append(heldout_comparison_ll(m, test)[0])
         scores[g] = float(np.mean(lls))
     best = max(scores, key=scores.get)
-    m = EDR(gamma=best, **{k: v for k, v in fit_kw.items() if k in ("tau", "sigma_mu", "hedonic_prior", "loss_aversion")})
-    m.fit(products, aspects, comps, senti, **{k: v for k, v in fit_kw.items() if k in ("price", "brand", "groups", "source_eps")})
+    m = EDR(gamma=best, **{k: v for k, v in fit_kw.items() if k in MODEL_KW})
+    m.fit(products, aspects, comps, senti, **{k: v for k, v in fit_kw.items() if k in FIT_KW})
     return m, best, scores

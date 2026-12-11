@@ -1,0 +1,45 @@
+{
+ "systems": [
+  "rules",
+  "3B",
+  "7B",
+  "14B"
+ ],
+ "n_units": 396,
+ "class_prior": {
+  "fwd": 0.336,
+  "rev": 0.324,
+  "eq": 0.06,
+  "none": 0.28
+ },
+ "per_extractor": {
+  "rules": {
+   "recall": 0.097,
+   "false_comparison_rate": 0.009,
+   "epsilon": 0.242,
+   "eq_for_directional": 0.152,
+   "eq_correct": 0.712
+  },
+  "3B": {
+   "recall": 0.468,
+   "false_comparison_rate": 0.99,
+   "epsilon": 0.206,
+   "eq_for_directional": 0.053,
+   "eq_correct": 0.806
+  },
+  "7B": {
+   "recall": 0.713,
+   "false_comparison_rate": 0.028,
+   "epsilon": 0.036,
+   "eq_for_directional": 0.014,
+   "eq_correct": 0.705
+  },
+  "14B": {
+   "recall": 0.639,
+   "false_comparison_rate": 0.015,
+   "epsilon": 0.09,
+   "eq_for_directional": 0.026,
+   "eq_correct": 0.757
+  }
+ }
+}

@@ -28,3 +28,9 @@ data/cps_crawl_state.json
 # LLM outputs quote crawled/third-party sentences
 results/llm_expert_tuples.jsonl
 results/llm_tuples.jsonl
+data/demo_data.json
+demo/index.html
+results/llm_expert_tuples*.jsonl
+results/silver_*.jsonl
+# sitemap URL list (re-created by src/crawl_genk.py)
+data/genk_urls.txt

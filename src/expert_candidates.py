@@ -1,9 +1,9 @@
-"""Candidate comparative sentences from recent VnExpress articles, for LLM extraction (src/llm_extract.py).
+"""Candidate comparative sentences from recent expert articles (VnExpress, GenK), for LLM extraction (src/llm_extract.py).
 
 Keeps sentences from articles in the catalogue's era (default: 2025–2026) that contain a comparative cue and mention
 either two catalogue phones, or one catalogue phone other than the article's own (title) phone, or the title phone's
 predecessor/rival. Each candidate carries the title phone, which plays the role of the implicit subject ("THIS").
-Output: data/expert_candidates.jsonl   Usage: python src/expert_candidates.py [--years 2025 2026]
+Output: data/expert_candidates.jsonl   Usage: python src/expert_candidates.py [--years 2025 2026] [--sources vnexpress genk]
 """
 import argparse
 import json
@@ -24,14 +24,20 @@ RIVAL = re.compile(r"\b(đối thủ|thế hệ trước|người tiền nhiệm
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--years", nargs="+", default=["2025", "2026"])
+    ap.add_argument("--sources", nargs="+", default=["vnexpress", "genk"])
+    ap.add_argument("--out", default="data/expert_candidates.jsonl")
     args = ap.parse_args()
     model_re = re.compile(MODEL, re.I)
     products = build_products(load_reviews(), load_prices())
     cat = Catalogue(products)
     out, seen = [], set()
-    for line in open(ROOT / "data" / "vnexpress_articles.jsonl"):
-        a = json.loads(line)
-        if not a.get("text") or not any(f"/{y}" in a.get("date", "") for y in args.years):
+    prefix = {"vnexpress": "vne", "genk": "genk"}
+    arts = [(src, json.loads(l)) for src in args.sources if (ROOT / "data" / f"{src}_articles.jsonl").exists()
+            for l in open(ROOT / "data" / f"{src}_articles.jsonl")]
+    n_src = {}
+    for src, a in arts:
+        # VnExpress dates look like "Thứ năm, 12/3/2026, 10:00 (GMT+7)", GenK dates are ISO "2026-03-12T10:00:00+07:00"
+        if not a.get("text") or not any(re.search(rf"(/|^){y}\b", a.get("date", "")) for y in args.years):
             continue
         this = link_title(cat, a["title"])
         this = this if this in products else None
@@ -43,12 +49,13 @@ def main():
             if len(ms) >= 2 or (this and ms - {this}) or (this and RIVAL.search(sent)):
                 seen.add(sent)
                 ctx = f"[Bài viết về: {products[this]['name']}] " if this else ""
-                out.append({"id": f"vne-{len(out)}", "comment": ctx + sent[:600], "url": a["url"], "title_product": this,
-                            "rule_tuples": []})
-    with open(ROOT / "data" / "expert_candidates.jsonl", "w") as f:
+                n_src[src] = n_src.get(src, 0) + 1
+                out.append({"id": f"{prefix[src]}-{n_src[src] - 1}", "comment": ctx + sent[:600], "url": a["url"],
+                            "title_product": this, "rule_tuples": []})
+    with open(ROOT / args.out, "w") as f:
         for r in out:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(f"{len(out)} candidate sentences -> data/expert_candidates.jsonl")
+    print(f"{len(out)} candidate sentences {n_src} -> {args.out}")
 
 
 if __name__ == "__main__":

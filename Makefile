@@ -1,9 +1,9 @@
 # One-command reproduction. CPU-only targets run locally; GPU training goes through Kaggle (see kaggle/push.sh).
 PY := .venv/bin/python
 
-.PHONY: all env absa-baseline synthetic findings data real report clean-figures
+.PHONY: all env absa-baseline synthetic findings data expert real demo report clean-figures
 
-all: absa-baseline synthetic findings real report
+all: absa-baseline synthetic findings real demo report
 
 env:
 	uv venv --python 3.11 .venv
@@ -12,8 +12,9 @@ env:
 absa-baseline:            ## TF-IDF + LR on UIT-ViSFD (~1 min)
 	$(PY) src/absa_baseline.py
 
-synthetic:                ## E1 main table, E2 break-even, E3 sparsity → results/synthetic, figures/ (~12 min CPU)
+synthetic:                ## E1 main table, E2 break-even, E3 sparsity, E4 multi-source → results/synthetic, figures/ (~40 min CPU)
 	$(PY) experiments/synthetic.py
+	$(PY) experiments/multisource.py
 
 findings:                 ## real-data finding: aspect importance / loss aversion on ViSFD
 	$(PY) src/aspect_importance.py
@@ -22,11 +23,21 @@ data:                     ## polite crawls (robots.txt, 5 s delay) — slow; res
 	$(PY) -u src/crawl_tgdd.py
 	$(PY) -u src/crawl_prices.py data/tgdd_phone_urls.txt
 	$(PY) -u src/crawl_vnexpress.py
+	$(PY) -u src/crawl_genk.py
 	$(PY) src/crawl_cellphones.py --targets && $(PY) -u src/crawl_cellphones.py
 
-real:                     ## real pipeline (needs data/ + PhoBERT checkpoint) → graph → EDR rankings
+expert:                   ## expert comparison candidates (VnExpress + GenK) and the silver sample; LLM extraction runs on Kaggle (see README)
+	$(PY) src/expert_candidates.py
+	$(PY) src/silver_sample.py --n_expert 64
+
+real:                     ## real pipeline (needs data/ + PhoBERT checkpoint) → graph → expert sentiment → EDR rankings → price-relativity test
 	$(PY) src/pipeline_real.py
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/expert_sentiment.py
 	$(PY) src/real_rank.py
+	$(PY) src/price_relativity.py
+
+demo:                     ## static demo page (aspect → ranked phones, rank intervals, evidence) → demo/index.html
+	$(PY) src/make_demo.py
 
 report:                   ## tables from results/ (report/make_tables.py), then both LaTeX reports (ICLR 2027 template, tectonic)
 	$(PY) report/make_tables.py
