@@ -1,0 +1,111 @@
+{
+  "aspect_detection_microF1": 0.8874234573716439,
+  "aspect_detection_macroF1": 0.8632025199672975,
+  "aspect_polarity_microF1": 0.8104434425677949,
+  "per_aspect": {
+    "BATTERY": {
+      "det_F1": 0.9685230024213075,
+      "pair_microF1": 0.8571428571428571
+    },
+    "CAMERA": {
+      "det_F1": 0.9610604805302403,
+      "pair_microF1": 0.8616404308202155
+    },
+    "DESIGN": {
+      "det_F1": 0.8982630272952854,
+      "pair_microF1": 0.8287841191066998
+    },
+    "FEATURES": {
+      "det_F1": 0.8855172413793103,
+      "pair_microF1": 0.7944827586206896
+    },
+    "GENERAL": {
+      "det_F1": 0.9012302284710018,
+      "pair_microF1": 0.8611599297012302
+    },
+    "PERFORMANCE": {
+      "det_F1": 0.9133924799324039,
+      "pair_microF1": 0.8229826784959865
+    },
+    "PRICE": {
+      "det_F1": 0.9228159457167091,
+      "pair_microF1": 0.7921967769296013
+    },
+    "SCREEN": {
+      "det_F1": 0.8205980066445183,
+      "pair_microF1": 0.7475083056478405
+    },
+    "SER&ACC": {
+      "det_F1": 0.8559870550161812,
+      "pair_microF1": 0.8025889967637541
+    },
+    "STORAGE": {
+      "det_F1": 0.7878787878787878,
+      "pair_microF1": 0.5757575757575758
+    },
+    "OTHERS": {
+      "det_F1": 0.5799614643545279,
+      "pair_microF1": 0.5799614643545279
+    }
+  },
+  "model": "vinai/phobert-base-v2",
+  "segment": false,
+  "device": "cuda",
+  "args": {
+    "model": "vinai/phobert-base-v2",
+    "segment": 0,
+    "epochs": 6,
+    "bs": 32,
+    "lr": 3e-05,
+    "head_lr": 0.001,
+    "max_len": 160,
+    "seed": 42,
+    "tag": "phobert-base-v2-noseg_s42",
+    "amp": 1,
+    "keep_ckpt": 0
+  },
+  "log": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7573546437455005,
+      "dev_det": 0.8332878581173261,
+      "dev_pair": 0.7121418826739427,
+      "sec": 72
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4513897619775084,
+      "dev_det": 0.8716433941997852,
+      "dev_pair": 0.773093447905478,
+      "sec": 74
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3424170287784006,
+      "dev_det": 0.8831558831558831,
+      "dev_pair": 0.7897897897897898,
+      "sec": 74
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.27416187732434666,
+      "dev_det": 0.8851463279955826,
+      "dev_pair": 0.7912755383765875,
+      "sec": 74
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.22532629133125798,
+      "dev_det": 0.8894053315105946,
+      "dev_pair": 0.7983595352016405,
+      "sec": 74
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.19466103421005068,
+      "dev_det": 0.8877607025246982,
+      "dev_pair": 0.7952799121844127,
+      "sec": 74
+    }
+  ]
+}

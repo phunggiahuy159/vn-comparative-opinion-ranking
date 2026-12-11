@@ -25,3 +25,6 @@ report/*.aux
 report/*.log
 report/*.out
 data/cps_crawl_state.json
+# LLM outputs quote crawled/third-party sentences
+results/llm_expert_tuples.jsonl
+results/llm_tuples.jsonl

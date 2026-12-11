@@ -8,23 +8,26 @@
   "products_with_price": 102,
   "products_>=20_reviews": 28,
   "rule_tuples_with_object": 23,
-  "linked_comparisons": 23,
+  "linked_comparisons": 73,
+  "expert_llm_comparisons": 50,
   "edge_kinds": {
     "cat-group": 2,
-    "group-cat": 6,
-    "cat-ext": 3,
-    "cat-cat": 1,
-    "ext-cat": 10,
-    "group-group": 1
+    "group-cat": 7,
+    "cat-ext": 19,
+    "cat-cat": 26,
+    "ext-cat": 15,
+    "group-group": 1,
+    "ext-ext": 3
   },
   "by_aspect": {
-    "SCREEN": 2,
-    "GENERAL": 9,
-    "CAMERA": 4,
-    "BATTERY": 3,
-    "PERFORMANCE": 1,
+    "SCREEN": 4,
+    "GENERAL": 12,
+    "CAMERA": 13,
+    "BATTERY": 11,
+    "PERFORMANCE": 3,
     "FEATURES": 2,
-    "PRICE": 2
+    "PRICE": 19,
+    "DESIGN": 9
   },
   "top_unresolved_objects": [],
   "absa_aspect_mentions": {

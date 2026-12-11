@@ -2,25 +2,25 @@
   "BATTERY": {
     "edr": {
       "gamma": {
-        "BATTERY": 0.408,
-        "CAMERA": 0.497,
-        "PERFORMANCE": 0.439,
-        "SCREEN": 0.426
+        "BATTERY": 0.403,
+        "CAMERA": 0.565,
+        "PERFORMANCE": 0.437,
+        "SCREEN": 0.427
       },
       "gamma_mode": "learned (WEAK: <15 entity comparisons)",
       "hedonic": {
-        "log_price": -0.073,
-        "brand:honor": 0.009,
-        "brand:iphone": 0.113,
-        "brand:masstel": 0.163,
-        "brand:mobell": -0.479,
-        "brand:motorola": 0.362,
-        "brand:nokia": -0.18,
-        "brand:oppo": 0.042,
+        "log_price": -0.085,
+        "brand:honor": 0.008,
+        "brand:iphone": 0.107,
+        "brand:masstel": 0.155,
+        "brand:mobell": -0.484,
+        "brand:motorola": 0.367,
+        "brand:nokia": -0.171,
+        "brand:oppo": 0.043,
         "brand:realme": 0.083,
-        "brand:samsung": -0.13,
-        "brand:vivo": 0.356,
-        "brand:xiaomi": -0.108
+        "brand:samsung": -0.113,
+        "brand:vivo": 0.362,
+        "brand:xiaomi": -0.137
       }
     },
     "proxy": {
@@ -62,10 +62,10 @@
         ]
       },
       "EDR": {
-        "spearman": 0.061,
+        "spearman": 0.057,
         "ci95": [
-          -0.306,
-          0.449
+          -0.31,
+          0.444
         ]
       },
       "price only": {
@@ -80,25 +80,25 @@
   "CAMERA": {
     "edr": {
       "gamma": {
-        "BATTERY": 0.408,
-        "CAMERA": 0.497,
-        "PERFORMANCE": 0.439,
-        "SCREEN": 0.426
+        "BATTERY": 0.403,
+        "CAMERA": 0.565,
+        "PERFORMANCE": 0.437,
+        "SCREEN": 0.427
       },
       "gamma_mode": "learned (WEAK: <15 entity comparisons)",
       "hedonic": {
-        "log_price": 0.041,
-        "brand:honor": -0.081,
-        "brand:iphone": -0.113,
-        "brand:masstel": 0.0,
+        "log_price": -0.069,
+        "brand:honor": -0.066,
+        "brand:iphone": -0.069,
+        "brand:masstel": -0.0,
         "brand:mobell": -0.0,
-        "brand:motorola": -0.074,
-        "brand:nokia": 0.08,
-        "brand:oppo": -0.064,
-        "brand:realme": 0.006,
-        "brand:samsung": 0.249,
-        "brand:vivo": -0.174,
-        "brand:xiaomi": 0.135
+        "brand:motorola": -0.087,
+        "brand:nokia": 0.026,
+        "brand:oppo": -0.048,
+        "brand:realme": 0.005,
+        "brand:samsung": 0.443,
+        "brand:vivo": -0.159,
+        "brand:xiaomi": 0.007
       }
     },
     "proxy": {
@@ -140,10 +140,10 @@
         ]
       },
       "EDR": {
-        "spearman": 0.185,
+        "spearman": 0.222,
         "ci95": [
-          -0.147,
-          0.472
+          -0.096,
+          0.496
         ]
       },
       "price only": {
@@ -158,50 +158,50 @@
   "PERFORMANCE": {
     "edr": {
       "gamma": {
-        "BATTERY": 0.408,
-        "CAMERA": 0.497,
-        "PERFORMANCE": 0.439,
-        "SCREEN": 0.426
+        "BATTERY": 0.403,
+        "CAMERA": 0.565,
+        "PERFORMANCE": 0.437,
+        "SCREEN": 0.427
       },
       "gamma_mode": "learned (WEAK: <15 entity comparisons)",
       "hedonic": {
-        "log_price": 0.189,
-        "brand:honor": 0.109,
-        "brand:iphone": -0.066,
-        "brand:masstel": -0.123,
-        "brand:mobell": 0.115,
-        "brand:motorola": -0.016,
-        "brand:nokia": -0.115,
-        "brand:oppo": -0.126,
+        "log_price": 0.175,
+        "brand:honor": 0.108,
+        "brand:iphone": -0.072,
+        "brand:masstel": -0.126,
+        "brand:mobell": 0.11,
+        "brand:motorola": -0.01,
+        "brand:nokia": -0.105,
+        "brand:oppo": -0.125,
         "brand:realme": 0.007,
-        "brand:samsung": 0.034,
-        "brand:vivo": -0.233,
-        "brand:xiaomi": -0.286
+        "brand:samsung": 0.051,
+        "brand:vivo": -0.229,
+        "brand:xiaomi": -0.318
       }
     }
   },
   "SCREEN": {
     "edr": {
       "gamma": {
-        "BATTERY": 0.408,
-        "CAMERA": 0.497,
-        "PERFORMANCE": 0.439,
-        "SCREEN": 0.426
+        "BATTERY": 0.403,
+        "CAMERA": 0.565,
+        "PERFORMANCE": 0.437,
+        "SCREEN": 0.427
       },
       "gamma_mode": "learned (WEAK: <15 entity comparisons)",
       "hedonic": {
-        "log_price": 0.155,
+        "log_price": 0.143,
         "brand:honor": -0.031,
-        "brand:iphone": -0.157,
-        "brand:masstel": -0.002,
-        "brand:mobell": 0.453,
-        "brand:motorola": 0.019,
-        "brand:nokia": -0.069,
-        "brand:oppo": -0.212,
-        "brand:realme": 0.069,
-        "brand:samsung": -0.037,
+        "brand:iphone": -0.164,
+        "brand:masstel": -0.007,
+        "brand:mobell": 0.45,
+        "brand:motorola": 0.026,
+        "brand:nokia": -0.062,
+        "brand:oppo": -0.213,
+        "brand:realme": 0.07,
+        "brand:samsung": -0.021,
         "brand:vivo": 0.0,
-        "brand:xiaomi": 0.016
+        "brand:xiaomi": -0.014
       }
     },
     "proxy": {
@@ -243,10 +243,10 @@
         ]
       },
       "EDR": {
-        "spearman": 0.547,
+        "spearman": 0.544,
         "ci95": [
-          0.108,
-          0.807
+          0.103,
+          0.805
         ]
       },
       "price only": {

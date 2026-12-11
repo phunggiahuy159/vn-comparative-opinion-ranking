@@ -1,10 +1,10 @@
 % IT4868E Web Mining — Capstone Progress Report (Group 20). ICLR 2027 template.
-% Build:  make report   (runs report/make_tables.py, then tectonic; tables/ and numbers come from results/)
+% Build:  make report. Tables are frozen as submitted (23/11) in tables/progress/; the final report uses tables/ (regenerated from results/).
 \documentclass{article}
 \usepackage{iclr2027_conference}
 \iclrfinalcopy
 \input{common}
-\input{tables/numbers}
+\input{tables/progress/numbers}
 
 \title{Vietnamese Aspect-Based Opinion Mining\\and Comparative Product Ranking}
 \author{\groupauthors}
@@ -66,7 +66,7 @@ Code, configurations and all result files: \repo.
 Our model is \textbf{PhoBERT-base-v2} \citep{phobert} trained \textbf{multi-task}: a shared encoder feeds one 4-way head per aspect
 (none/pos/neg/neu), with a class-weighted loss and pyvi segmentation. Baselines use TF-IDF features with one classifier per aspect;
 per-aspect columns give aspect\#polarity F1.
-\begin{center}\small\setlength{\tabcolsep}{5pt}\input{tables/absa}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{5pt}\input{tables/progress/absa}\end{center}
 \vspace{-4pt}
 Queued on Kaggle: PhoBERT-base and -large (3 seeds each), XLM-R base and large, and a segmentation ablation.
 
@@ -98,7 +98,7 @@ We test rankers in a simulated market whose true quality plays the role of the b
 \begin{figure}[t]
 \begin{minipage}[c]{0.6\linewidth}\centering\small\setlength{\tabcolsep}{2.5pt}
 \captionof{table}{Spearman $\rho$ against true quality (mean $\pm$ sd, 20 seeds, $\varepsilon=0.1$). Bold: best per column.}\label{tab:e1}
-\input{tables/synthetic}
+\input{tables/progress/synthetic}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.38\linewidth}\centering
 \includegraphics[width=\linewidth]{breakeven.pdf}
@@ -122,7 +122,7 @@ so PageRank, HITS and Bradley--Terry give no ranking yet and EDR falls back to i
 sentiment tracks screen brightness (\RealSentScreen). The rankers are not yet separable; head-to-head evidence must come from expert articles.
 \begin{table}[h]\centering\small\setlength{\tabcolsep}{3.5pt}
 \caption{Real data: Spearman $\rho$ (95\% bootstrap CI) against spec-sheet values; $n$ = phones.}\label{tab:real}
-\input{tables/real}
+\input{tables/progress/real}
 \end{table}
 
 %==================================================================================================

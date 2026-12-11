@@ -1,0 +1,38 @@
+{
+  "phobert-large_s43": {
+    "rc": 0,
+    "min": 27.9
+  },
+  "phobert-large_s42": {
+    "rc": 0,
+    "min": 28.5
+  },
+  "phobert-large_s44": {
+    "rc": 0,
+    "min": 27.5
+  },
+  "xlmr-large_s42": {
+    "rc": 0,
+    "min": 32.6
+  },
+  "phobert-base-v2_s42": {
+    "rc": 0,
+    "min": 7.9
+  },
+  "phobert-base-v2_s43": {
+    "rc": 0,
+    "min": 8.1
+  },
+  "phobert-base-v2_s44": {
+    "rc": 0,
+    "min": 7.8
+  },
+  "phobert-base-v2-noseg_s42": {
+    "rc": 0,
+    "min": 8.0
+  },
+  "xlmr-base_s42": {
+    "rc": 0,
+    "min": 9.5
+  }
+}
