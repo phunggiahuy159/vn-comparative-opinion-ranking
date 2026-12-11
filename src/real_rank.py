@@ -85,8 +85,10 @@ def overall(scores, T, keys, B=2000, seed=0):
     return out
 
 
-def main(min_reviews=10):
+def main(min_reviews=10, buyer_comps_only=False):
     allp, prods, senti, comps, groups = load(min_reviews)
+    if buyer_comps_only:   # ablation: drop the press comparisons, keep everything else
+        comps = [c for c in comps if c.get("source") != "expert"]
     keys = list(prods)
     price = {k: v["price"] for k, v in prods.items() if v.get("price")}
     # entity-level comps among kept products + groups (EDR uses groups; others drop them)
@@ -188,13 +190,16 @@ def main(min_reviews=10):
     for a in ASPECTS:
         ri = edr_model.rank_intervals(a)
         demo["aspects"][a] = {
-            "gamma": edr_gamma.get(a), "proxy": (evals[a].get("proxy") or {}).get("target"),
+            "gamma": edr_gamma.get(a) if isinstance(edr_gamma, dict) else edr_gamma, "proxy": (evals[a].get("proxy") or {}).get("target"),
             "rows": [{"key": k, "edr": float(scores[a]["EDR"][k]), "rank90": ri[k], "pos": senti.get((k, a), {}).get("pos", 0),
                       "neg": senti.get((k, a), {}).get("neg", 0), "proxy_value": T.get(a, {}).get(k),
                       "rank": {n: rankings[a][n].index(k) + 1 for n in rankings[a]}} for k in rankings[a]["EDR"]],
             "evidence": [{"winner": allp.get(c["winner"], {}).get("name", c["winner"]), "loser": allp.get(c["loser"], {}).get("name", c["loser"]),
                           "type": c.get("type"), "source": c.get("source", "buyer"), "text": c.get("evidence", "")[:240], "url": c.get("url")}
                          for c in comps if c["aspect"] == a and (c["winner"] in prods or c["loser"] in prods)]}
+    if buyer_comps_only:
+        (ROOT / "results" / "real_eval_buyer_comps.json").write_text(json.dumps(evals, indent=2))
+        return
     (ROOT / "data" / "demo_data.json").write_text(json.dumps(demo, ensure_ascii=False))
     (ROOT / "results" / "real_rankings.json").write_text(json.dumps(
         {a: {n: [allp[k]["name"] for k in r] for n, r in v.items()} for a, v in rankings.items()}, ensure_ascii=False, indent=1))
@@ -212,4 +217,5 @@ def main(min_reviews=10):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument("--min_reviews", type=int, default=10)
-    main(ap.parse_args().min_reviews)
+    ap.add_argument("--buyer_comps_only", action="store_true", help="ablation without press comparisons → results/real_eval_buyer_comps.json")
+    a_ = ap.parse_args(); main(a_.min_reviews, a_.buyer_comps_only)

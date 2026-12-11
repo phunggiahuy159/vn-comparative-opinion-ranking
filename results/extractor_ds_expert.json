@@ -1,0 +1,37 @@
+{
+ "systems": [
+  "rules",
+  "q3b",
+  "q7b"
+ ],
+ "n_units": 238,
+ "class_prior": {
+  "fwd": 0.398,
+  "rev": 0.154,
+  "eq": 0.142,
+  "none": 0.306
+ },
+ "per_extractor": {
+  "rules": {
+   "recall": 0.006,
+   "false_comparison_rate": 0.013,
+   "epsilon": 0.5,
+   "eq_for_directional": 0.5,
+   "eq_correct": 0.5
+  },
+  "q3b": {
+   "recall": 0.965,
+   "false_comparison_rate": 0.075,
+   "epsilon": 0.119,
+   "eq_for_directional": 0.022,
+   "eq_correct": 0.903
+  },
+  "q7b": {
+   "recall": 0.809,
+   "false_comparison_rate": 0.986,
+   "epsilon": 0.119,
+   "eq_for_directional": 0.026,
+   "eq_correct": 0.919
+  }
+ }
+}

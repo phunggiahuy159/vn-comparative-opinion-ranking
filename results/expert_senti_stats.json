@@ -1,24 +1,70 @@
 {
- "articles": {
-  "vnexpress": 299,
-  "genk": 160
+ "extractor": "llm",
+ "llm_labelled_sentences": 2942,
+ "crawled_articles": {
+  "vnexpress": 708,
+  "genk": 990
  },
- "attributed_sentences": 1742,
+ "articles_2025_26": {
+  "vnexpress": 299,
+  "genk": 989
+ },
+ "articles": {
+  "vnexpress": 145,
+  "genk": 409
+ },
+ "attributed_sentences": 5773,
  "sentences_by_source": {
   "vnexpress": 1252,
-  "genk": 490
+  "genk": 4521
  },
- "phones_with_expert_sentences": 36,
+ "phones_with_expert_sentences": 53,
  "mentions_by_aspect": {
-  "BATTERY": 86,
-  "CAMERA": 217,
-  "PERFORMANCE": 159,
-  "SCREEN": 68
+  "BATTERY": 302,
+  "CAMERA": 481,
+  "PERFORMANCE": 287,
+  "SCREEN": 144
  },
  "phones_by_aspect": {
-  "BATTERY": 19,
-  "CAMERA": 20,
-  "PERFORMANCE": 20,
-  "SCREEN": 14
+  "BATTERY": 34,
+  "CAMERA": 33,
+  "PERFORMANCE": 35,
+  "SCREEN": 30
+ },
+ "pos_neg_by_aspect": {
+  "BATTERY": [
+   277,
+   25
+  ],
+  "CAMERA": [
+   429,
+   52
+  ],
+  "PERFORMANCE": [
+   233,
+   54
+  ],
+  "SCREEN": [
+   135,
+   9
+  ]
+ },
+ "absa_pos_neg_by_aspect": {
+  "BATTERY": [
+   271,
+   102
+  ],
+  "CAMERA": [
+   637,
+   134
+  ],
+  "PERFORMANCE": [
+   455,
+   67
+  ],
+  "SCREEN": [
+   120,
+   107
+  ]
  }
 }

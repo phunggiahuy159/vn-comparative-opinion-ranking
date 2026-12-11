@@ -239,6 +239,8 @@ def findings():
          r"Aspect & phones & corr & spec & log price & buyers & press \\", r"\midrule"]
     for a in ["BATTERY", "CAMERA", "PERFORMANCE", "SCREEN", "DESIGN", "POOLED"]:
         g = r["glm"].get(a); po = r["positivity"].get(a) or {}
+        if not g and not po.get("expert_same_phones"):
+            continue   # e.g. DESIGN: no spec proxy and no press label
         cells = [names[a]]
         if g:
             cells += [str(g["n_phones"]), f(g.get("corr_spec_price"), 2) if "corr_spec_price" in g else "--",
@@ -263,6 +265,8 @@ def numbers():
     m["NProducts"] = str(st.get("products", 0))
     m["NLinkedComps"] = str(st.get("linked_comparisons", 0))
     m["NExpertEdges"] = str(st.get("expert_llm_comparisons", 0))
+    cand = ROOT / "data" / "expert_candidates.jsonl"
+    m["NExpertCandidates"] = str(sum(1 for _ in open(cand))) if cand.exists() else "0"
     e2 = load("synthetic/e2_breakeven.json")
     if e2:
         edr, price = e2["series"]["EDR (ours)"][0], e2["series"]["price only"][0]

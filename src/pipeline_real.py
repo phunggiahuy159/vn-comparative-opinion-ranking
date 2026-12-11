@@ -233,7 +233,12 @@ def main():
     ds = json.loads(ds_p.read_text())["per_extractor"] if ds_p.exists() else {}
     for c in comps:
         c["eps"] = ds.get("rules", {}).get("epsilon", 0.0)
-    expert = comparisons_expert_llm(cat, default_eps=ds.get("7B", {}).get("epsilon", 0.0))
+    # press edges: Dawid–Skene is not identifiable on press candidates (rules are silent there, leaving two informative
+    # extractors; results/extractor_ds_expert.json), so use the 7B's press ε against the 14B silver reference
+    ag_p = ROOT / "results" / "extractor_agreement.json"
+    press_eps = (json.loads(ag_p.read_text())["systems"].get("7B", {}).get("expert", {}).get("epsilon")
+                 if ag_p.exists() else None)
+    expert = comparisons_expert_llm(cat, default_eps=press_eps if press_eps is not None else ds.get("7B", {}).get("epsilon", 0.0))
     comps += expert
 
     kinds = collections.Counter(("cat" if c["winner"] in products else c["winner"].split(":")[0]) + "-" +
