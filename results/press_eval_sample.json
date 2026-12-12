@@ -1,0 +1,410 @@
+{
+ "seed": 11,
+ "n_per_stratum": 50,
+ "stratum_sizes": {
+  "opinion": 1055,
+  "empty": 1887
+ },
+ "rows": [
+  {
+   "id": "exp-b447f06fd73df171",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-52592839c8367d80",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-bcf5f8ce30434f3d",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-8692f86a61eb97ef",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-91251648e1e0d0b8",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-a6caa8fc6ab4392b",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-213733db12b1b1cd",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-b8fb815b54c814af",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-863dc60d353e905c",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-b7ef768a7f71f4b3",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-76184ed2f343cff2",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-a01a9ed834cff453",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-4c07129a2ac3618e",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-f54f2f3b0f767a55",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-0df6ee3f4e65b0bd",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-cce17f99f93850b5",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-e7df883b5f65019c",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-7591fab71a941b41",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-db1efaf106eed523",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-1ca7ab30ca68952f",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-953208930f6c60a9",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-679c466c2f4ab36a",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-70c50f94819ea20a",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-a54d76bf1c3b06ae",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-8096521424fcc254",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-00916a7e68c19596",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-c762c002556d46ef",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-b63b7aded344f771",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-c6bd3bbae64c1e0c",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-54100899c3ba944a",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-d0ecd6d2289cc588",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-7e9815963c7192bd",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-6310d66695872622",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-46ba24b3a3ec3028",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-cb9e247b94e093b2",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-676334d3f6bda068",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-84ae419cc8f0f250",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-eb34eda1a75bdbbc",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-4d52761638e04fdd",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-b9c4609b9a076a66",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-b80283decd9593f5",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-3b2f113b2f048beb",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-8a2bb7bc0dd0734b",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-056c098a9f25f62d",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-ec0cafbb65db79d3",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-767a0ce35ac79d11",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-e8de8286d32a5d4c",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-99097bbb2b80893c",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-d1d7117ebf0dce2d",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-5030de9bcfdb779c",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-8d9fd5a9cbebc22a",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-d4680bd3347c6071",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-65e699974836ad2b",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-eda62b6edd2deeb4",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-7911ede9e0266cd1",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-b110e58e78501e9a",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-04cc8de562b91f1a",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-c00a1f78b94c964f",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-d68c5fd142caca4f",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-3cd7703b664820d1",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-b09d8d87a9130797",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-9b369b75e6b156f5",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-10f83b7b24bf1673",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-79245a8e1aaa024e",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-5ec8befd4f42a35b",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-ccfbf64f8e9337ee",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-3620ca2645b8cee1",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-da87f94ac805a1b8",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-daa71a09b1b8e76f",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-112bd54fce3af9b7",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-c6cd0143b5039a75",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-bf396027a4418a0c",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-5072d817f1647ba3",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-4e74511b416f4d71",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-301dbab4a6171026",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-bb841a2587c879c4",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-fd772c5614c63892",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-5acb34240bf1a90c",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-e58da717bad310a2",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-88c9a26a1b9d309a",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-7c8cfb9961b8765c",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-0448b654b523e0c4",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-d9eecf282283ebf7",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-d782a9e32b7a1319",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-ebd18ba7a95b7817",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-e0f3cc56247efa20",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-db14eb1794df2e20",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-d7a3f1ac76d21867",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-ecced172ce82accf",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-501a22b4a37ddab3",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-50ed13bc19b36da7",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-444def2f1bf9b1e4",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-ec6b6ad6b7e27e0d",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-33985eb89652b07f",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-f3720163743b6c9b",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-e55e300a698d1b62",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-23e902a38539673a",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-18147212ab5d3edc",
+   "stratum": "empty"
+  },
+  {
+   "id": "exp-3b00fa8bb02b1980",
+   "stratum": "opinion"
+  },
+  {
+   "id": "exp-f760ace69d6f19ac",
+   "stratum": "opinion"
+  }
+ ]
+}
