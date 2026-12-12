@@ -15,7 +15,7 @@ sentiment. It corrects the popularity and price-relative-sentiment biases of Pag
 **Results in one paragraph.** On 1,894 buyer reviews and 554 press articles, EDR ranks phones closest to spec-sheet proxies:
 mean Spearman ρ = 0.48 over battery, camera, performance and screen. That compares with 0.38 for sentiment ranking, 0.39 for pRank and
 0.27 for price. The paired 95% CI of the gain over sentiment is [−0.02, 0.23], with 21–35 phones per aspect. The gain comes from
-head-to-head comparisons extracted from press articles by Qwen2.5-7B: without them EDR reaches 0.40. A product-line graph prior (phones of one line share how far they sit above their price expectation) raises EDR to 0.51 and ranks phones with few or no reviews better in 70–87% of resampled sparse settings. In simulation, multi-source EDR
+head-to-head comparisons extracted from press articles by Qwen2.5-7B: without them EDR reaches 0.40. A product-line graph prior (phones of one line share how far they sit above their price expectation) raises EDR to 0.51 and ranks phones with few or no reviews better in 70–87% of resampled sparse settings. Three-hop chain-of-thought labelling of press sentences raises recall (0.96 vs 0.66 on a stratified sample) but not the gated ranking. In simulation, multi-source EDR
 keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls to 0.64.
 - Reports (LaTeX, official ICLR 2027 template): [progress report](report/progress_report.tex) → `report/Group20_ProgressReport.pdf`; [final report](report/final_report.tex) → `report/final_report.pdf`. Shared preamble `report/common.tex`, references `report/refs.bib`; every table and quoted number is generated from `results/` by `report/make_tables.py` (`make report`).
 

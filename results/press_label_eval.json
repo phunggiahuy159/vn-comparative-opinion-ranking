@@ -1,0 +1,65 @@
+{
+ "n_labelled": 100,
+ "gold_by": {
+  "team": 0,
+  "claude": 100
+ },
+ "gold_opinion_sentences": 24,
+ "systems": {
+  "one-step few-shot": {
+   "precision": 0.3050847457627118,
+   "recall": 0.6628734990226195,
+   "f1": 0.41785396015094667,
+   "f1_ci": [
+    0.27994681144789296,
+    0.5542218996965758
+   ],
+   "precision_ci": [
+    0.1864406779661016,
+    0.4385964912280702
+   ],
+   "opinion_decision_acc_stratum_opinion": 0.4,
+   "opinion_decision_acc_stratum_empty": 0.92,
+   "n_triples_predicted_sample": 59
+  },
+  "one-step zero-shot": {
+   "precision": 0.3055645485036454,
+   "recall": 0.8236526110025134,
+   "f1": 0.445758437314039,
+   "f1_ci": [
+    0.30885354707670387,
+    0.575917000694563
+   ],
+   "precision_ci": [
+    0.19734460331971765,
+    0.43004857358917137
+   ],
+   "opinion_decision_acc_stratum_opinion": 0.5,
+   "opinion_decision_acc_stratum_empty": 0.68,
+   "n_triples_predicted_sample": 59
+  },
+  "three-hop (THOR)": {
+   "precision": 0.31437490742956115,
+   "recall": 0.9631736944987433,
+   "f1": 0.47402915331689865,
+   "f1_ci": [
+    0.344629563963274,
+    0.5900958209195587
+   ],
+   "precision_ci": [
+    0.21069867874175133,
+    0.4200267182251927
+   ],
+   "opinion_decision_acc_stratum_opinion": 0.48,
+   "opinion_decision_acc_stratum_empty": 0.72,
+   "n_triples_predicted_sample": 69
+  }
+ },
+ "thor_minus_fewshot_f1": {
+  "diff": 0.056175193165951987,
+  "ci": [
+   -0.0826694425419292,
+   0.1858705313754627
+  ]
+ }
+}

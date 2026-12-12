@@ -347,6 +347,33 @@ def numbers():
     m["NExpertPhones"] = str(es.get("phones_with_expert_sentences", 0))
     nc = es.get("crawled_articles", {})
     m["NVnECrawled"], m["NGenKCrawled"] = str(nc.get("vnexpress", 0)), str(nc.get("genk", 0))
+    pe = load("press_label_eval.json") or {}
+    if pe.get("systems"):
+        for name, k in [("one-step few-shot", "Few"), ("one-step zero-shot", "Zero"), ("three-hop (THOR)", "Thor")]:
+            s = pe["systems"].get(name)
+            if not s:
+                continue
+            m["PressFOne" + k] = f(s["f1"], 2)
+            m["PressFOne" + k + "CI"] = f"[{f(s['f1_ci'][0], 2)}, {f(s['f1_ci'][1], 2)}]"
+            m["PressPrec" + k], m["PressRec" + k] = f(s["precision"], 2), f(s["recall"], 2)
+            m["PressEmptyAcc" + k] = f(s["opinion_decision_acc_stratum_empty"], 2)
+        d = pe.get("thor_minus_fewshot_f1")
+        if d:
+            m["PressThorDiff"] = f"{d['diff']:+.2f} [{f(d['ci'][0], 2)}, {f(d['ci'][1], 2)}]".replace("+", "$+$")
+        m["PressEvalN"], m["PressEvalOpinions"] = str(pe["n_labelled"]), str(pe["gold_opinion_sentences"])
+    et = load("real_eval_press_thor.json") or {}
+    if et.get("_overall"):
+        o = et["_overall"]
+        m["ThorExpertRho"] = f(o["expert sentiment"]["mean_spearman"], 2)
+        m["ThorMSUngatedRho"] = f(o["EDR-MS, ungated"]["mean_spearman"], 2)
+        m["ThorMSRho"] = f(o["EDR-MS"]["mean_spearman"], 2)
+        m["ThorCameraW"] = f(et["CAMERA"]["edr_ms"]["press_relevance"]["weight"], 2)
+    if ev.get("_overall"):
+        m["ExpertRho"] = f(ev["_overall"]["expert sentiment"]["mean_spearman"], 2)
+    ts = load("expert_senti_stats_thor.json") or {}
+    if ts:
+        m["ThorMentions"] = f"{sum(ts['mentions_by_aspect'].values()):,}".replace(",", "{,}")
+        m["OneStepMentions"] = f"{sum(es['mentions_by_aspect'].values()):,}".replace(",", "{,}")
     pr = load("price_relativity.json") or {}
     gl, po = pr.get("glm", {}), pr.get("positivity", {})
     if "PERFORMANCE" in gl:
