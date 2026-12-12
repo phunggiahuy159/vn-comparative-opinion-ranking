@@ -30,6 +30,8 @@ Extensions:
 | Press relevance gate (real data) | camera w = 0.63, battery 0.25, performance and screen 0 | `results/real_eval.json` |
 | Price-relativity GLM | performance: price coefficient −1.00 (p = 0.016) at a fixed chip; other aspects n.s. | `results/price_relativity.json` |
 | Press vs buyer positivity, same phones | press 0.81–0.93 vs buyers 0.49–0.67 | same |
+| Opinion filtering | 96 of 1,894 reviews flagged as hype spam (24 identical 5-star reviews of one phone in 2.5 h). Unverified CellphoneS reviewers are more positive: 0.95 vs 0.69 (+0.26, CI 0.10–0.44). Removing the spam moves 30 of 43 phones in a star ranking but aspect rankings by ≤ 0.01 ρ | `results/opinion_spam.json`, `real_eval_clean.json` |
+| Press-label spot-check (by Claude, to re-check) | 7B: 16 of 30 opinions correct, 10 of 10 "no opinion" correct; errors are mostly specs read as praise | `results/press_label_spotcheck.json`; review sheet `data/press_label_spotcheck_review.csv` (git-ignored) |
 
 ## 3. How to reproduce (CPU; GPU work runs on Kaggle via `kaggle/push.sh`)
 ```
@@ -45,13 +47,12 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python src/real_rank.py      #
   Press edges therefore use the 7B's press ε against the 14B (0.19).
 
 ## 4. Open items (team)
-1. Push the local commits (`git push`); the remote has 4eb63d6.
+1. Push the local commits (`git push`); the remote has only up to 4eb63d6.
 2. Request VCOM (VLSP 2023 ComOM) from VLSP. Do not use third-party re-uploads.
-3. Hand-label a gold set of about 200–300 comparison sentences, then re-measure ε (it replaces the silver reference).
-4. Verify the press labels: the PhoBERT spot-check (about 1/3 correct on 40 sentences) was done by Claude, not by a team member. Also spot-check the 7B press labels.
+3. Hand-label the gold set: two annotators on the 364 silver sentences, following `docs/annotation_guidelines.md`. Run `src/gold_kit.py make`, then `load`, then score with `extractor_agreement.py --ref results/gold_comparisons.jsonl`.
+4. Verify both press-label spot-checks; Claude did them, not a team member. The PhoBERT one found about 1/3 correct; the 7B one found 16/30 opinions correct (fill the `team_*` columns of `data/press_label_spotcheck_review.csv`). The report quotes both numbers.
 5. Lab benchmarks (GSMArena battery hours, DXOMARK) for the phones covered, if available. Template: `data/benchmarks_template.csv`.
-6. Slides for the final presentation. Lead with the web-mining pipeline and findings; keep the Bayesian model to one or two slides.
-7. Optional, to cover L06-03: opinion-spam / near-duplicate review detection.
+6. Slides: a 17-slide draft is in the owner's private Claude deck "Group 20 final presentation", with speaker notes; it exports to PowerPoint and PDF. Review it, add presenter names per section, and rehearse (about 15 minutes).
 
 ## 5. Conventions
 - **No local GPU** (owner's request). Use Kaggle (account `phunggiahuy`) or CPU.
