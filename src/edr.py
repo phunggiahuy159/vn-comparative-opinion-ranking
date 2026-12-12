@@ -14,7 +14,12 @@ Generative story for product p, aspect a (all parameters interpretable):
                  the buyer/expert sentiment gap as a function of ê identifies γ_buyer without any comparisons
                  (multi-source identification; see experiments/multisource.py).
   comparisons    P(observe S_w ≻ S_l) = (1−ε_s)σ(Δ) + ε_s σ(−Δ),  Δ = θ̄_{S_w,a} − θ̄_{S_l,a}
-                 S = product or set (brand); ε_s = extraction flip rate of source s (measured on gold data)
+                 S = product or set (brand); ε_s = extraction flip rate of source s (estimated without gold labels)
+  graph prior    (optional) r = θ − μ − ê has precision (I + λ L) / τ² instead of I / τ², L = normalised Laplacian of a
+                 phone-similarity graph (src/phone_graph.py): phones of one product line share how far they sit above
+                 or below their price expectation. The posterior mean is a graph filter (I + λL)^{-1} over the residuals,
+                 the closed form of repeated GCN-style neighbourhood averaging, so a phone with few reviews borrows
+                 strength from its line. λ = 0 is the independent prior; λ is chosen by Laplace evidence.
 
 Outputs: θ (absolute quality), value-for-money d* = θ − ê, γ_a, κ, c_a, and a Laplace (Gaussian) posterior over θ
 giving P(θ_i > θ_j) and credible rank intervals.
@@ -51,13 +56,14 @@ def design(products, price=None, brand=None):
 
 class EDR:
     def __init__(self, tau=0.6, sigma_mu=1.0, loss_aversion=False, hedonic_prior=True, price_relative=True, gamma=None,
-                 anchor=None):
+                 anchor=None, graph=None, lam=0.0):
         """gamma=None: learn γ_a (weakly identified!); gamma=float: fix it (use select_gamma() to choose it by
         held-out comparison likelihood — comparisons are not price-relative, so they referee the sentiment model)."""
         self.tau, self.sigma_mu = tau, sigma_mu
         self.loss_aversion, self.hedonic_prior, self.price_relative = loss_aversion, hedonic_prior, price_relative
         self.gamma_fixed = gamma
         self.anchor = anchor or {}     # {source: fixed γ}, e.g. {"expert": 0.0}; other extra sources learn their own γ
+        self.graph, self.lam = graph, float(lam)   # graph: {(p, q): w} phone-similarity edges; lam: prior strength λ
 
     # ------------------------------------------------------------------ data
     def _prep(self, products, aspects, comps, senti, price, brand, groups, source_eps, extra_senti=None):
@@ -67,6 +73,10 @@ class EDR:
         ai = {a: i for i, a in enumerate(aspects)}
         self.pi, self.ai = pi, ai
         self.X, self.xnames = design(products, price, brand)
+        self.L = None
+        if self.graph is not None and self.lam > 0:
+            from phone_graph import laplacian
+            self.L = torch.tensor(laplacian(self.products, self.graph), dtype=DT)
         groups = groups or {}
 
         def side(x):
@@ -136,7 +146,9 @@ class EDR:
             eta = alpha[self.ss, self.sa] * v + b[self.ss, self.sa]
             loss = loss - (self.pos * _ls(eta) + self.neg * _ls(-eta)).sum()
         prior_mean = mu[:, None] + (ehat if self.hedonic_prior else 0.0)
-        loss = loss + ((th - prior_mean) ** 2).sum() / (2 * self.tau ** 2) + (mu ** 2).sum() / (2 * self.sigma_mu ** 2)
+        r = th - prior_mean
+        quad = (r ** 2).sum() + (self.lam * (r * (self.L @ r)).sum() if self.L is not None else 0.0)
+        loss = loss + quad / (2 * self.tau ** 2) + (mu ** 2).sum() / (2 * self.sigma_mu ** 2)
         loss = loss + (c ** 2).sum() / 2 + (self.params[3] ** 2).sum() / (2 * 1.5 ** 2)
         loss = loss + (self.params[4] ** 2) / (2 * 0.5 ** 2) + (self.params[5] ** 2).sum() / 2 + (b ** 2).sum() / 8
         return loss
@@ -167,6 +179,9 @@ class EDR:
         # Laplace log evidence with θ integrated out (other parameters at their MAP): used to choose γ by empirical Bayes
         with torch.no_grad():
             self.log_evidence = float(-self._nlp() - 0.5 * torch.linalg.slogdet(H)[1] + 0.5 * H.shape[0] * math.log(2 * math.pi))
+            if self.L is not None:   # prior normaliser changes with λ: + ½·A·log det(I + λL), so evidences compare across λ
+                I = torch.eye(self.L.shape[0], dtype=DT)
+                self.log_evidence += 0.5 * len(self.aspects) * float(torch.linalg.slogdet(I + self.lam * self.L)[1])
 
     # ------------------------------------------------------------------ outputs
     def summary(self):
@@ -224,7 +239,7 @@ def heldout_comparison_ll(model, comps, aspect_filter=None):
     return ll / max(n, 1), n
 
 
-MODEL_KW = ("tau", "sigma_mu", "hedonic_prior", "loss_aversion", "anchor")
+MODEL_KW = ("tau", "sigma_mu", "hedonic_prior", "loss_aversion", "anchor", "graph", "lam")
 FIT_KW = ("price", "brand", "groups", "source_eps", "extra_senti")
 
 
@@ -412,3 +427,50 @@ def select_gamma(products, aspects, comps, senti, grid=(0.0, 0.25, 0.5, 0.75, 1.
     m = EDR(gamma=best, **{k: v for k, v in fit_kw.items() if k in MODEL_KW})
     m.fit(products, aspects, comps, senti, **{k: v for k, v in fit_kw.items() if k in FIT_KW})
     return m, best, scores
+
+
+def edr_graph(products, aspects, comps, senti, graph, lam_grid=(0.0, 1.0, 3.0, 10.0), gamma=None, **fit_kw):
+    """EDR with the graph prior, averaged over λ with Laplace-evidence weights (λ = 0 is the independent prior, so the
+    average falls back to plain EDR when the graph does not fit). gamma: fixed γ (float) or None → per λ, γ chosen by
+    held-out comparisons (select_gamma; needs ≥ 15 entity comparisons). Returns an EDRMixture keyed by λ, with .gamma
+    {λ: γ} and .lam_posterior."""
+    fits, gam = {}, {}
+    for lam in lam_grid:
+        kw = dict(fit_kw, graph=graph, lam=float(lam))
+        if gamma is None:
+            m, g, _ = select_gamma(products, aspects, comps, senti, **kw)
+        else:
+            g = float(gamma)
+            m = EDR(gamma=g, **{k: v for k, v in kw.items() if k in MODEL_KW})
+            m.fit(products, aspects, comps, senti, **{k: v for k, v in kw.items() if k in FIT_KW})
+        fits[float(lam)], gam[float(lam)] = m, g
+    le = np.array([fits[l].log_evidence for l in fits])
+    post = np.exp(le - le.max()); post /= post.sum()
+    mix = EDRMixture(fits, dict(zip(fits, post.tolist())))
+    mix.gamma, mix.lam_posterior = gam, dict(zip(fits, post.tolist()))
+    mix.lam_mean = float(sum(l * w for l, w in mix.lam_posterior.items()))
+    return mix
+
+
+def edr_graph_bma_per_aspect(products, aspects, comps, senti, graph, lam_grid=(0.0, 1.0, 3.0, 10.0),
+                             grid=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0), **fit_kw):
+    """Sparse-comparison path of the graph prior: per aspect, a Bayesian model average over (λ, γ) with Laplace-evidence
+    weights. Keys are (λ, γ), so gamma_mean() averages γ."""
+    mix = {}
+    for a in aspects:
+        ca, sa = [c for c in comps if c["aspect"] == a], {k: v for k, v in senti.items() if k[1] == a}
+        fits, le = {}, {}
+        for lam in lam_grid:
+            f, _ = _fit_grid(products, [a], ca, sa, grid, graph=graph, lam=float(lam), **fit_kw)
+            for g, m in f.items():
+                fits[(float(lam), g)] = m
+        ev = np.array([m.log_evidence for m in fits.values()])
+        post = np.exp(ev - ev.max()); post /= post.sum()
+        mix[a] = EDRMixture(fits, dict(zip(fits, post.tolist())))
+        lp = {}
+        for (l, _), w in mix[a].post.items():
+            lp[l] = lp.get(l, 0.0) + w
+        mix[a].lam_posterior = lp
+    out = EDRPerAspect(mix)
+    out.lam_posterior = {a: m.lam_posterior for a, m in mix.items()}
+    return out

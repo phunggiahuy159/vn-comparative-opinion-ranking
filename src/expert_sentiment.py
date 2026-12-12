@@ -90,7 +90,11 @@ def main():
     ap.add_argument("--dump", action="store_true", help="write data/expert_sentences.jsonl (LLM input) and stop")
     ap.add_argument("--extractor", choices=["auto", "absa", "llm"], default="auto",
                     help="auto: LLM labels if results/llm_expert_aspects.jsonl exists, else the ABSA model")
+    ap.add_argument("--labels", default="results/llm_expert_aspects.jsonl",
+                    help="LLM label file (e.g. results/llm_expert_aspects_thor.jsonl for the three-hop prompt)")
+    ap.add_argument("--tag", default="", help="write data/expert_senti_<tag>.json and results/expert_senti_stats_<tag>.json")
     args = ap.parse_args()
+    sfx = f"_{args.tag}" if args.tag else ""
     sents, n_art, n_crawled, used = collect(args.years)
     print(f"{len(sents)} attributed expert sentences from {dict(n_art)} articles", flush=True)
     if args.dump:
@@ -104,7 +108,7 @@ def main():
     ranked = ("BATTERY", "CAMERA", "PERFORMANCE", "SCREEN")
     absa_out = {f"{p}|{a}": v for (p, a), v in senti_absa.items()}
     (ROOT / "data" / "expert_senti_absa.json").write_text(json.dumps(absa_out, ensure_ascii=False))
-    llm_p = ROOT / "results" / "llm_expert_aspects.jsonl"
+    llm_p = ROOT / args.labels
     extractor = "llm" if args.extractor == "llm" or (args.extractor == "auto" and llm_p.exists()) else "absa"
     n_llm = 0
     if extractor == "llm":
@@ -112,7 +116,7 @@ def main():
         out = {f"{p}|{a}": v for (p, a), v in senti.items()}
     else:
         out = absa_out
-    (ROOT / "data" / "expert_senti.json").write_text(json.dumps(out, ensure_ascii=False))
+    (ROOT / "data" / f"expert_senti{sfx}.json").write_text(json.dumps(out, ensure_ascii=False))
     agg = lambda o, a: (sum(v["pos"] for k, v in o.items() if k.endswith("|" + a)), sum(v["neg"] for k, v in o.items() if k.endswith("|" + a)))
     stats = {"extractor": extractor, "llm_labelled_sentences": n_llm,
              "crawled_articles": dict(n_crawled), "articles_2025_26": dict(n_art),
@@ -123,7 +127,7 @@ def main():
              "phones_by_aspect": {a: sum(1 for k, v in out.items() if k.endswith("|" + a) and v["pos"] + v["neg"] > 0) for a in ranked},
              "pos_neg_by_aspect": {a: agg(out, a) for a in ranked},
              "absa_pos_neg_by_aspect": {a: agg(absa_out, a) for a in ranked}}
-    (ROOT / "results" / "expert_senti_stats.json").write_text(json.dumps(stats, indent=1, ensure_ascii=False))
+    (ROOT / "results" / f"expert_senti_stats{sfx}.json").write_text(json.dumps(stats, indent=1, ensure_ascii=False))
     print(json.dumps(stats, ensure_ascii=False))
 
 

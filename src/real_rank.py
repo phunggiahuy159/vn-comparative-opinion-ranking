@@ -14,7 +14,8 @@ import numpy as np
 from scipy.stats import kendalltau, spearmanr
 
 sys.path.insert(0, str(Path(__file__).parent))
-from edr import EDR, edr_bma_per_aspect, edr_ms_gated_per_aspect, select_gamma  # noqa: E402
+from edr import EDR, edr_bma_per_aspect, edr_graph, edr_graph_bma_per_aspect, edr_ms_gated_per_aspect, select_gamma  # noqa: E402
+import phone_graph as PG  # noqa: E402
 from baselines import bootstrap_ci, bradley_terry, build_matrix, hits, pagerank, prank, sentiment_prior  # noqa: E402
 import spec_proxies as SP  # noqa: E402
 
@@ -51,13 +52,13 @@ def bench():
     return out
 
 
-def overall(scores, T, keys, B=2000, seed=0):
+def overall(scores, T, keys, B=2000, seed=0, ref="sentiment"):
     """Mean Spearman ρ over the proxy-evaluated aspects, and each ranker's difference to sentiment ranking with a paired
     bootstrap CI (phones resampled within each aspect, the same resample for every ranker)."""
     rng = np.random.default_rng(seed)
     asp = [a for a in scores if len([k for k in keys if k in T.get(a, {})]) >= 8]
     names = [n for n in scores[asp[0]] if all(n in scores[a] for a in asp)] if asp else []
-    if "sentiment" not in names:
+    if ref not in names:
         return {}
 
     def rho(a, n, idx):
@@ -73,19 +74,64 @@ def overall(scores, T, keys, B=2000, seed=0):
         idx = {a: list(rng.choice(common[a], len(common[a]), replace=True)) for a in asp}
         r = {n: np.nanmean([rho(a, n, idx[a]) for a in asp]) for n in names}
         for n in names:
-            draws[n].append(r[n] - r["sentiment"])
+            draws[n].append(r[n] - r[ref])
     out = {}
     for n in names:
         if not np.isfinite(point[n]):
             continue
         d = np.array(draws[n]); d = d[np.isfinite(d)]
-        out[n] = {"mean_spearman": round(float(point[n]), 3), "diff_vs_sentiment": round(float(point[n] - point["sentiment"]), 3),
+        out[n] = {"mean_spearman": round(float(point[n]), 3), f"diff_vs_{ref}": round(float(point[n] - point[ref]), 3),
                   "ci95": [round(float(np.percentile(d, 2.5)), 3), round(float(np.percentile(d, 97.5)), 3)],
                   "aspects": len(asp)}
     return out
 
 
-def main(min_reviews=10, buyer_comps_only=False, tag=""):
+def borda(rankers, keys):
+    """Borda count over partial rankings (the meta-search combination by rank positions): in each ranking of the m phones
+    it covers, a phone at position i gets m − i points (ties share the average); phones the ranking does not cover share
+    the points left over, so a missing source neither helps nor hurts."""
+    from scipy.stats import rankdata
+    tot = {k: 0.0 for k in keys}
+    n = len(keys)
+    for sc in rankers:
+        cov = [k for k in keys if k in sc and np.isfinite(sc[k])]
+        if not cov:
+            continue
+        pts = len(cov) - rankdata([-sc[k] for k in cov])            # 0 … m−1, higher is better
+        for k, v in zip(cov, pts):
+            tot[k] += v + (n - len(cov))                             # shift so covered phones sit above the uncovered average
+        rest = (n - len(cov) - 1) / 2 if n > len(cov) else 0.0
+        for k in keys:
+            if k not in cov:
+                tot[k] += rest
+    return tot
+
+
+def ndcg_at(score, truth, keys, k=5):
+    """NDCG@k with graded relevance = percentile rank of the true value (0 … 1): rewards getting the top phones right."""
+    from scipy.stats import rankdata
+    ks = [p for p in keys if p in truth and np.isfinite(score.get(p, np.nan))]
+    if len(ks) < 2 * k:
+        return np.nan
+    rel = dict(zip(ks, (rankdata([truth[p] for p in ks]) - 1) / (len(ks) - 1)))
+    order = sorted(ks, key=lambda p: -score[p])[:k]
+    ideal = sorted(rel.values(), reverse=True)[:k]
+    disc = 1 / np.log2(np.arange(2, k + 2))
+    return float(np.dot([rel[p] for p in order], disc) / np.dot(ideal, disc))
+
+
+def overall_extra(scores, T, keys):
+    """Mean NDCG@5 over the proxy-evaluated aspects (top of the list, as a shopper reads it)."""
+    asp = [a for a in scores if len([k for k in keys if k in T.get(a, {})]) >= 8]
+    names = [n for n in scores[asp[0]] if all(n in scores[a] for a in asp)] if asp else []
+    out = {}
+    for n in names:
+        v = [ndcg_at(scores[a][n], T[a], keys) for a in asp]
+        out[n] = {"ndcg@5": round(float(np.nanmean(v)), 3), "by_aspect": dict(zip(asp, [round(x, 3) for x in v]))}
+    return out
+
+
+def main(min_reviews=10, buyer_comps_only=False, tag="", press=""):
     allp, prods, senti, comps, groups = load(min_reviews, tag)
     if buyer_comps_only:   # ablation: drop the press comparisons, keep everything else
         comps = [c for c in comps if c.get("source") != "expert"]
@@ -112,8 +158,20 @@ def main(min_reviews=10, buyer_comps_only=False, tag=""):
         edr_model = edr_bma_per_aspect(keys, ASPECTS, ent + grp, senti, **fitkw)
         edr_gamma = edr_model.gamma_mean()
         edr_mode = "averaged over γ (BMA; <15 entity comparisons)"
+    # EDR with the phone-line graph prior (src/phone_graph.py), λ averaged by Laplace evidence; γ as for EDR
+    g_edges, g_line = PG.edges(prods)
+    if len(ent) >= 15:
+        graph_model = edr_graph(keys, ASPECTS, ent + grp, senti, g_edges, **fitkw)
+        graph_info = {"lam_posterior": {str(k): round(v, 3) for k, v in graph_model.lam_posterior.items()},
+                      "gamma_by_lam": {str(k): v for k, v in graph_model.gamma.items()}}
+    else:
+        graph_model = edr_graph_bma_per_aspect(keys, ASPECTS, ent + grp, senti, g_edges, **fitkw)
+        graph_info = {"lam_posterior": {a: {str(k): round(v, 3) for k, v in lp.items()} for a, lp in graph_model.lam_posterior.items()},
+                      "gamma_mean": graph_model.gamma_mean()}
+    graph_info["graph"] = PG.stats(prods, g_edges, g_line)
+    print("EDR + graph prior:", graph_info)
     # multi-source EDR: expert-article aspect sentiment (src/expert_sentiment.py) as a second source anchored at γ = 0
-    ex_p = ROOT / "data" / "expert_senti.json"
+    ex_p = ROOT / "data" / (f"expert_senti_{press}.json" if press else "expert_senti.json")
     expert = {}
     if ex_p.exists():
         for k, v in json.loads(ex_p.read_text()).items():
@@ -136,6 +194,12 @@ def main(min_reviews=10, buyer_comps_only=False, tag=""):
                "Bradley-Terry": bradley_terry(nodes, W),
                "pRank": prank(nodes, W, a, senti)}
         res["EDR"] = edr_model.quality(a)
+        res["EDR + graph"] = graph_model.quality(a)
+        # Borda over the three evidence types, each ranking only the phones it has evidence on
+        cov_b = {k: v for k, v in res["sentiment"].items() if (k, a) in senti}
+        cov_c = {k: v for k, v in res["Bradley-Terry"].items() if any(k in (c["winner"], c["loser"]) for c in ent if c["aspect"] == a)}
+        cov_x = {k: v for k, v in zip(nodes, sentiment_prior(nodes, a, expert)) if expert.get((k, a), {}).get("pos", 0) + expert.get((k, a), {}).get("neg", 0) > 0}
+        res["Borda"] = borda([cov_b, cov_c, cov_x], keys)
         if ms_model:
             res["expert sentiment"] = dict(zip(nodes, sentiment_prior(nodes, a, expert)))
             res["pooled sentiment"] = dict(zip(nodes, sentiment_prior(nodes, a, pooled)))
@@ -179,6 +243,11 @@ def main(min_reviews=10, buyer_comps_only=False, tag=""):
         if proxy_msg:
             print(proxy_msg)
     evals["_overall"] = overall(scores, T, keys)
+    evals["_graph_prior"] = graph_info
+    g_vs = overall(scores, T, keys, ref="EDR").get("EDR + graph")
+    if g_vs:
+        evals["_graph_prior"]["vs_EDR"] = {"diff": g_vs["diff_vs_EDR"], "ci95": g_vs["ci95"]}
+    evals["_overall_extra"] = overall_extra(scores, T, keys)
     if evals["_overall"]:
         print("\nmean ρ over aspects, Δ vs sentiment [paired bootstrap 95% CI]:")
         for n, v in evals["_overall"].items():
@@ -197,8 +266,8 @@ def main(min_reviews=10, buyer_comps_only=False, tag=""):
             "evidence": [{"winner": allp.get(c["winner"], {}).get("name", c["winner"]), "loser": allp.get(c["loser"], {}).get("name", c["loser"]),
                           "type": c.get("type"), "source": c.get("source", "buyer"), "text": c.get("evidence", "")[:240], "url": c.get("url")}
                          for c in comps if c["aspect"] == a and (c["winner"] in prods or c["loser"] in prods)]}
-    if buyer_comps_only or tag:   # ablations / robustness runs: evaluation only, demo and rankings untouched
-        name = "_".join(x for x in (tag, "buyer_comps" if buyer_comps_only else "") if x)
+    if buyer_comps_only or tag or press:   # ablations / robustness runs: evaluation only, demo and rankings untouched
+        name = "_".join(x for x in (tag, "buyer_comps" if buyer_comps_only else "", f"press_{press}" if press else "") if x)
         (ROOT / "results" / f"real_eval_{name}.json").write_text(json.dumps(evals, indent=2))
         return
     (ROOT / "data" / "demo_data.json").write_text(json.dumps(demo, ensure_ascii=False))
@@ -220,4 +289,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--min_reviews", type=int, default=10)
     ap.add_argument("--buyer_comps_only", action="store_true", help="ablation without press comparisons → results/real_eval_buyer_comps.json")
     ap.add_argument("--tag", default="", help="read data/real_graph_<tag>.json (pipeline_real.py --tag), write results/real_eval_<tag>.json")
-    a_ = ap.parse_args(); main(a_.min_reviews, a_.buyer_comps_only, a_.tag)
+    ap.add_argument("--press", default="", help="press labels variant: read data/expert_senti_<press>.json (expert_sentiment.py --tag)")
+    a_ = ap.parse_args(); main(a_.min_reviews, a_.buyer_comps_only, a_.tag, a_.press)

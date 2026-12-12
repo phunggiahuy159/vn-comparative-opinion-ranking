@@ -16,7 +16,7 @@ def f(x, d=3):
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return "--"
     s = f"{abs(x):.{d}f}"
-    return f"$-${s}" if x < 0 else s
+    return f"$-${s}" if x < 0 and float(s) != 0 else s
 
 
 def load(p):
@@ -167,7 +167,7 @@ def real():
     proxy_name = {"BATTERY": "Battery & mAh", "SCREEN": "Screen & peak nits", "CAMERA": "Camera & main MP",
                   "PERFORMANCE": "Performance & chip rank"}
     cols = [("price only", "Price only"), ("sentiment", "Sentiment"), ("pRank", "pRank"), ("pooled sentiment", "Pooled"),
-            ("EDR", "EDR"), ("EDR-MS", "EDR-MS")]
+            ("EDR", "EDR"), ("EDR + graph", "EDR + graph"), ("EDR-MS", "EDR-MS")]
     cols = [(k, c) for k, c in cols if any(k in ((ev.get(a) or {}).get("proxy") or {}) for a in ev)]
     rows = [r"\begin{tabular}{@{}ll" + "c" * len(cols) + "@{}}", r"\toprule", "Aspect & Proxy ($n$) & " + " & ".join(c for _, c in cols) + r" \\",
             r"\midrule"]
@@ -179,20 +179,21 @@ def real():
         for k, _ in cols:
             x = p.get(k) or {}
             lo, hi = (x.get("ci95") or [None, None])
-            ci = k in ("price only", "sentiment", "EDR", "EDR-MS")
+            ci = k in ("sentiment", "EDR", "EDR + graph", "EDR-MS")
             cells.append(f"{f(x.get('spearman'), 2)}" + (f" {{\\tiny[{f(lo, 2)}, {f(hi, 2)}]}}" if ci else ""))
         asp, prox = proxy_name[a].split(" & ")
         rows.append(f"{asp} & {prox} ({p['n']}) & " + " & ".join(cells) + r" \\")
     ov = ev.get("_overall") or {}
     if ov:   # mean over aspects; brackets: paired-bootstrap 95% CI of the difference to sentiment ranking
-        cells = []
+        cells, cis = [], []
         for k, _ in cols:
             x = ov.get(k)
             if not x:
-                cells.append("--"); continue
-            d = "" if k == "sentiment" else f" {{\\tiny[{f(x['ci95'][0], 2)}, {f(x['ci95'][1], 2)}]}}"
-            cells.append(f"{f(x['mean_spearman'], 2)}{d}")
-        rows += [r"\midrule", r"\multicolumn{2}{@{}l}{Mean over aspects} & " + " & ".join(cells) + r" \\"]
+                cells.append("--"); cis.append(""); continue
+            cells.append(f(x['mean_spearman'], 2))
+            cis.append("" if k == "sentiment" else f"{{\\tiny[{f(x['ci95'][0], 2)}, {f(x['ci95'][1], 2)}]}}")
+        rows += [r"\midrule", r"\multicolumn{2}{@{}l}{Mean over aspects} & " + " & ".join(cells) + r" \\",
+                 r"\multicolumn{2}{@{}l}{\quad {\tiny gain over sentiment, 95\% CI}} & " + " & ".join(cis) + r" \\"]
     rows += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(rows)
 
@@ -283,7 +284,12 @@ def numbers():
         m["SpamStarPhones"] = str(sp["star_ranking"]["phones"]); m["SpamStarMoved"] = str(sp["star_ranking"]["moved"])
     if cl and (load("real_eval.json") or {}).get("_overall"):
         full = load("real_eval.json")["_overall"]
-        m["SpamMaxShiftRho"] = f"{max(abs(cl['_overall'][n]['mean_spearman'] - full[n]['mean_spearman']) for n in full if n in cl['_overall']):.2f}"
+        m["SpamMaxShiftRho"] = f"{max(abs(cl['_overall'][n]['mean_spearman'] - full[n]['mean_spearman']) for n in full if n in cl['_overall'] and n != 'EDR + graph'):.2f}"
+        g_cl = cl["_overall"].get("EDR + graph")
+        if g_cl:
+            m["GraphCleanRho"] = f(g_cl["mean_spearman"], 2)
+            m["GraphCleanCI"] = f"[{f(g_cl['ci95'][0], 2)}, {f(g_cl['ci95'][1], 2)}]"
+            m["GraphCleanVsEDR"] = f"{cl['_graph_prior']['vs_EDR']['diff']:+.2f} [{f(cl['_graph_prior']['vs_EDR']['ci95'][0], 2)}, {f(cl['_graph_prior']['vs_EDR']['ci95'][1], 2)}]".replace("+", "$+$")
     e2 = load("synthetic/e2_breakeven.json")
     if e2:
         edr, price = e2["series"]["EDR (ours)"][0], e2["series"]["price only"][0]
@@ -296,6 +302,36 @@ def numbers():
         m["pRankGhigh"] = f(sp["0.8"]["pRank [Zhang 2010]"][0], 2)
         m["ECE"] = f(e1.get("ece_gamma0.8"), 2)
     ev = load("real_eval.json") or {}
+    gp = ev.get("_graph_prior") or {}
+    if gp:
+        g = gp["graph"]
+        m["GraphEdges"], m["GraphLines"], m["GraphIsolated"] = str(g["edges"]), str(g["lines_with_2plus"]), str(g["isolated"])
+        lp = gp["lam_posterior"]
+        m["GraphLamTop"] = max(lp, key=lp.get).rstrip("0").rstrip(".")
+        m["GraphLamTopW"] = f(lp[max(lp, key=lp.get)], 2)
+        m["GraphRho"] = f(ev["_overall"]["EDR + graph"]["mean_spearman"], 2)
+        m["GraphVsEDR"] = f"{gp['vs_EDR']['diff']:+.2f} [{f(gp['vs_EDR']['ci95'][0], 2)}, {f(gp['vs_EDR']['ci95'][1], 2)}]".replace("+", "$+$")
+        m["BordaRho"] = f(ev["_overall"]["Borda"]["mean_spearman"], 2)
+        nd = ev.get("_overall_extra") or {}
+        for n, k in [("sentiment", "Sent"), ("pRank", "pRank"), ("EDR", "EDR"), ("EDR + graph", "Graph"), ("Borda", "Borda"),
+                     ("price only", "Price"), ("EDR-MS", "MS")]:
+            if n in nd:
+                m["Ndcg" + k] = f(nd[n]["ndcg@5"], 2)
+    bc = load("real_eval_buyer_comps.json") or {}
+    if (bc.get("_graph_prior") or {}).get("vs_EDR"):
+        m["GraphBuyerVsEDR"] = f"{bc['_graph_prior']['vs_EDR']['diff']:+.2f}".replace("+", "$+$")
+    gs = load("graph_prior.json") or {}
+    if gs:
+        bf = gs["by_fraction"]
+        m["GraphSparseZeroEDR"], m["GraphSparseZeroG"] = f(bf["0.0"]["EDR"]["mean"], 2), f(bf["0.0"]["EDR + graph"]["mean"], 2)
+        m["GraphSparseZeroPrice"] = f(bf["0.0"]["price only"]["mean"], 2)
+        diffs = [bf[x]["graph_minus_edr"]["mean"] for x in bf]
+        m["GraphSparseMinDiff"], m["GraphSparseMaxDiff"] = f(min(diffs), 2), f(max(diffs), 2)
+        sh = [bf[x]["graph_minus_edr"]["share_reps_better"] for x in bf]
+        m["GraphSparseMinShare"], m["GraphSparseMaxShare"] = str(round(100 * min(sh))), str(round(100 * max(sh)))
+        m["GraphSparseReps"] = str(gs["setup"]["reps"])
+        m["GraphSparseTenthEDR"], m["GraphSparseTenthSent"] = f(bf["0.1"]["EDR"]["mean"], 2), f(bf["0.1"]["sentiment"]["mean"], 2)
+        m["GraphSparseTenthG"] = f(bf["0.1"]["EDR + graph"]["mean"], 2)
     for a, key in [("BATTERY", "RealPriceBattery"), ("CAMERA", "RealPriceCamera")]:
         m[key] = f(((ev.get(a) or {}).get("proxy") or {}).get("price only", {}).get("spearman"), 2)
     m["RealSentScreen"] = f(((ev.get("SCREEN") or {}).get("proxy") or {}).get("sentiment", {}).get("spearman"), 2)

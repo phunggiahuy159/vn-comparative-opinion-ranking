@@ -1,0 +1,148 @@
+{
+ "setup": {
+  "phones_fitted": 43,
+  "dense_phones": 43,
+  "sparse_per_rep": 21,
+  "reps": 30,
+  "gamma": 0.75,
+  "graph": {
+   "phones": 43,
+   "edges": 42,
+   "lines": 22,
+   "lines_with_2plus": 11,
+   "isolated": 11
+  }
+ },
+ "by_fraction": {
+  "0.0": {
+   "EDR": {
+    "mean": 0.439,
+    "sd": 0.116
+   },
+   "EDR + graph": {
+    "mean": 0.476,
+    "sd": 0.128
+   },
+   "sentiment": {
+    "mean": NaN,
+    "sd": NaN
+   },
+   "price only": {
+    "mean": 0.281,
+    "sd": 0.067
+   },
+   "lam_mean": {
+    "mean": 8.948,
+    "sd": 1.104
+   },
+   "graph_minus_edr": {
+    "mean": 0.038,
+    "share_reps_better": 0.7
+   }
+  },
+  "0.1": {
+   "EDR": {
+    "mean": 0.298,
+    "sd": 0.136
+   },
+   "EDR + graph": {
+    "mean": 0.341,
+    "sd": 0.14
+   },
+   "sentiment": {
+    "mean": 0.142,
+    "sd": 0.113
+   },
+   "price only": {
+    "mean": 0.281,
+    "sd": 0.067
+   },
+   "lam_mean": {
+    "mean": 8.365,
+    "sd": 2.694
+   },
+   "graph_minus_edr": {
+    "mean": 0.043,
+    "share_reps_better": 0.83
+   }
+  },
+  "0.25": {
+   "EDR": {
+    "mean": 0.326,
+    "sd": 0.117
+   },
+   "EDR + graph": {
+    "mean": 0.377,
+    "sd": 0.118
+   },
+   "sentiment": {
+    "mean": 0.192,
+    "sd": 0.151
+   },
+   "price only": {
+    "mean": 0.281,
+    "sd": 0.067
+   },
+   "lam_mean": {
+    "mean": 7.543,
+    "sd": 2.405
+   },
+   "graph_minus_edr": {
+    "mean": 0.05,
+    "share_reps_better": 0.87
+   }
+  },
+  "0.5": {
+   "EDR": {
+    "mean": 0.353,
+    "sd": 0.145
+   },
+   "EDR + graph": {
+    "mean": 0.375,
+    "sd": 0.131
+   },
+   "sentiment": {
+    "mean": 0.248,
+    "sd": 0.124
+   },
+   "price only": {
+    "mean": 0.281,
+    "sd": 0.067
+   },
+   "lam_mean": {
+    "mean": 7.242,
+    "sd": 2.546
+   },
+   "graph_minus_edr": {
+    "mean": 0.022,
+    "share_reps_better": 0.73
+   }
+  },
+  "1.0": {
+   "EDR": {
+    "mean": 0.463,
+    "sd": 0.101
+   },
+   "EDR + graph": {
+    "mean": 0.497,
+    "sd": 0.095
+   },
+   "sentiment": {
+    "mean": 0.347,
+    "sd": 0.11
+   },
+   "price only": {
+    "mean": 0.281,
+    "sd": 0.067
+   },
+   "lam_mean": {
+    "mean": 5.107,
+    "sd": 0.0
+   },
+   "graph_minus_edr": {
+    "mean": 0.033,
+    "share_reps_better": 0.77
+   }
+  }
+ }
+}

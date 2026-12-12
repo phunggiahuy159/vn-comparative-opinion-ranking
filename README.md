@@ -15,14 +15,14 @@ sentiment. It corrects the popularity and price-relative-sentiment biases of Pag
 **Results in one paragraph.** On 1,894 buyer reviews and 554 press articles, EDR ranks phones closest to spec-sheet proxies:
 mean Spearman ρ = 0.48 over battery, camera, performance and screen. That compares with 0.38 for sentiment ranking, 0.39 for pRank and
 0.27 for price. The paired 95% CI of the gain over sentiment is [−0.02, 0.23], with 21–35 phones per aspect. The gain comes from
-head-to-head comparisons extracted from press articles by Qwen2.5-7B: without them EDR reaches 0.40. In simulation, multi-source EDR
+head-to-head comparisons extracted from press articles by Qwen2.5-7B: without them EDR reaches 0.40. A product-line graph prior (phones of one line share how far they sit above their price expectation) raises EDR to 0.51 and ranks phones with few or no reviews better in 70–87% of resampled sparse settings. In simulation, multi-source EDR
 keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls to 0.64.
 - Reports (LaTeX, official ICLR 2027 template): [progress report](report/progress_report.tex) → `report/Group20_ProgressReport.pdf`; [final report](report/final_report.tex) → `report/final_report.pdf`. Shared preamble `report/common.tex`, references `report/refs.bib`; every table and quoted number is generated from `results/` by `report/make_tables.py` (`make report`).
 
 ## Layout
 | Path | What |
 |---|---|
-| `src/edr.py` | **EDR, our model**: hedonic expectation + disconfirmation + noisy Bradley–Terry, Laplace posterior and evidence; multi-source EDR-MS (press as a second reference point, γ anchored at 0); γ by held-out comparisons or Bayesian model averaging per aspect |
+| `src/edr.py` | **EDR, our model**: hedonic expectation + disconfirmation + noisy Bradley–Terry, Laplace posterior and evidence; multi-source EDR-MS (press as a second reference point, γ anchored at 0); γ by held-out comparisons or Bayesian model averaging per aspect; optional product-line graph prior (GMRF, normalised Laplacian, λ averaged by evidence) |
 | `src/baselines.py` | baseline rankers: win-rate, Bradley–Terry, PageRank (+variants), PPR, random walker, pRank (Zhang 2010), fusion; metrics |
 | `experiments/synthetic.py` | synthetic experiments: E1 main table, E2 break-even, E3 sparsity, calibration → `results/synthetic/`, `figures/` |
 | `experiments/multisource.py` | E4: multi-source simulation (buyer + expert sources, wrong-anchor condition, expert coverage) and γ recovery → `results/synthetic/e4_multisource.json`, `figures/multisource.pdf` |
@@ -33,6 +33,8 @@ keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls 
 | `src/expert_sentiment.py`, `src/llm_aspect_sentiment.py` | press aspect sentiment per phone (second source of EDR-MS): sentences about one phone from VnExpress/GenK, labelled by Qwen2.5-7B on Kaggle (ABSA labels kept for comparison) |
 | `src/price_relativity.py` | direct test of price-relative buyer sentiment (binomial GLM, quasi-binomial SEs) and buyer vs. press positivity |
 | `src/opinion_spam.py` | opinion filtering: duplicate and same-day burst hype spam, verified vs. unverified reviewers; `pipeline_real.py --exclude results/spam_flags.json --tag clean` + `real_rank.py --tag clean` for the robustness run |
+| `src/phone_graph.py`, `experiments/graph_prior.py` | product-line graph from names and prices (no specs); sparsity test: half the phones thinned to a share of their reviews → `results/graph_prior.json`, `figures/graph_prior.pdf` |
+| `src/llm_aspect_thor.py`, `src/press_label_eval.py` | three-hop chain-of-thought press labels (target and aspect → opinion or fact → polarity; Kaggle) and their evaluation on a blind, stratified 100-sentence sample against one-step few-shot and zero-shot prompts |
 | `src/gold_kit.py`, `docs/annotation_guidelines.md` | human gold set for comparative extraction: annotation sheets, inter-annotator κ, conversion for `extractor_agreement.py --ref` |
 | `src/entity_link.py` | product-mention linking (catalogue / brand group / external phone) |
 | `src/crawl_tgdd.py`, `src/crawl_cellphones.py`, `src/crawl_prices.py`, `src/crawl_vnexpress.py`, `src/crawl_genk.py` | polite crawlers (robots.txt, 5 s delay, no reviewer names); prices + spec sheets |

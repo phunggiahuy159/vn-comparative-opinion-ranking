@@ -30,7 +30,7 @@ expert:                   ## expert comparison candidates (VnExpress + GenK) and
 	$(PY) src/expert_candidates.py
 	$(PY) src/silver_sample.py --n_expert 64
 
-real:                     ## real pipeline (needs data/ + PhoBERT checkpoint) → graph → expert sentiment → EDR rankings (+ ablations) → price-relativity test → opinion-spam robustness
+real:                     ## real pipeline (needs data/ + PhoBERT checkpoint) → graph → expert sentiment → EDR rankings (+ ablations) → price-relativity test → opinion-spam robustness → graph-prior sparsity test → three-hop press labels
 	$(PY) src/pipeline_real.py
 	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/expert_sentiment.py
 	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/real_rank.py
@@ -39,6 +39,10 @@ real:                     ## real pipeline (needs data/ + PhoBERT checkpoint) �
 	$(PY) src/opinion_spam.py
 	$(PY) src/pipeline_real.py --exclude results/spam_flags.json --tag clean
 	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/real_rank.py --tag clean
+	$(PY) experiments/graph_prior.py
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/expert_sentiment.py --extractor llm --labels results/llm_expert_aspects_thor.jsonl --tag thor
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/real_rank.py --press thor
+	$(PY) src/press_label_eval.py score
 
 demo:                     ## static demo page (aspect → ranked phones, rank intervals, evidence) → demo/index.html
 	$(PY) src/make_demo.py

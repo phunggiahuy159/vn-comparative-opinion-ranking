@@ -29,7 +29,9 @@ On 1{,}894 crawled buyer reviews and \NExpertArticles{} expert articles, a direc
 (at a fixed chip, one standard deviation of log price lowers the log-odds of praise by \PerfPriceAbs{}) but not the other aspects, and that the press
 is far more positive than buyers. Comparisons extracted from press articles let EDR choose $\gamma$ on held-out comparisons; it then reaches a mean
 Spearman correlation of 0.48 with spec-sheet proxies against 0.38 for sentiment ranking and 0.39 for pRank (paired 95\% CI of the gain over
-sentiment $[-0.02, 0.23]$), and without the press comparisons it gains only 0.02.
+sentiment $[-0.02, 0.23]$), and without the press comparisons it gains only 0.02. A Gaussian Markov random-field prior over product
+lines, whose posterior mean is a graph filter like a GCN layer's, raises the mean to \GraphRho{} and ranks phones with few reviews better
+in \GraphSparseMinShare--\GraphSparseMaxShare\% of resampled sparse settings.
 \end{abstract}
 
 %==================================================================================================
@@ -44,7 +46,7 @@ A ranking that averages sentiment therefore answers ``which phone pleased its bu
 (2)~An analysis of when graph rankers on the comparison graph reflect quality: PageRank and HITS mostly measure popularity, and pRank
 \citep{zhang2010} tracks sentiment and degrades under price-relative sentiment.
 (3)~EDR, which extends ranking on the same comparison graph with a theory-grounded joint model with interpretable parameters
-(hedonic price curve, price-relativity $\gamma$) and calibrated uncertainty.
+(hedonic price curve, price-relativity $\gamma$) and calibrated uncertainty, plus a product-line graph prior that lets phones with few reviews borrow strength from their siblings.
 (4)~An identification analysis: buyer sentiment alone cannot separate price-relative from absolute praise. Expert text as a second reference point (EDR-MS)
 and averaging over $\gamma$ fix this in simulation.
 (5)~Gold-free estimation of extraction noise (Dawid--Skene over rules and three LLMs), and a break-even analysis that links extraction accuracy to ranking quality.
@@ -59,7 +61,10 @@ Pre-trained encoders such as PhoBERT \citep{phobert} are the standard backbone.
 For Vietnamese, the VLSP~2023 ComOM shared task \citep{vcom} defines quintuples with 8 comparison labels.
 \paragraph{Ranking from opinions.} \citet{zhang2010} build a per-feature graph from comparative sentences, weight nodes by the ratio of positive to negative
 subjective sentences, and rank with pRank, a PageRank variant \citep{pagerank}; HITS \citep{hits} is the other classic link-analysis ranker. Paired-comparison models \citep{bt1952} rank from noisy pairwise outcomes, and \citet{tkachenko2014} model comparison direction and
-entity ranking jointly in a generative model.
+entity ranking jointly in a generative model. The Bradley--Terry likelihood is also the pairwise loss of BPR \citep{bpr2009} in recommender systems.
+\paragraph{Graphs and prompting.} Graph convolutional networks average features over neighbourhoods with a normalised adjacency \citep{kipf2017};
+label propagation \citep{zhou2004} has the closed form $(I+\lambda L)^{-1}$ of the same smoothing. Three-hop chain-of-thought prompting
+(aspect, then opinion, then polarity) improves implicit sentiment analysis with LLMs \citep{thor2023}.
 \paragraph{Expectations.} Expectation--disconfirmation theory \citep{oliver1980} models satisfaction as performance relative to expectation.
 Prospect theory \citep{kt1979} adds loss aversion. \citet{lihitt2010} show empirically that review ratings mix quality with value for money
 (price effects). We use these ideas to correct opinion-based product rankings, with comparisons used to estimate how price-relative the sentiment is.
@@ -99,7 +104,7 @@ specification lists, launch news and descriptions of sample photos as opinions (
 specifications, news, rumours and statements about other products.
 \paragraph{Opinion filtering.} Before counting, we flag likely hype spam among buyer reviews: texts of at least five words that repeat
 an earlier review (we keep the earliest), and bursts of at least three five-star reviews of one phone on one day with near-identical text
-(character 4-gram Jaccard ${\ge}0.8$). Flagged reviews are removed in a robustness run.
+(character 4-gram Jaccard ${\ge}0.8$, the shingling test for near-duplicate documents \citep{broder1997}). Flagged reviews are removed in a robustness run.
 \paragraph{Entity linking.} Each mention is mapped to a catalogue product, a brand set (\emph{``ss''}, \emph{``hơn samsung''}), or an external phone outside the catalogue.
 The implicit subject is the reviewed product, or the article's title product.
 
@@ -115,6 +120,15 @@ Here $\mathbf{x}_p$ holds the z-scored log price and brand indicators, $S$ is a 
 direction-error rate of source $s$, estimated without gold labels (Section~\ref{sec:ds}). Sentiment counts enter through a binomial likelihood.
 \paragraph{Interpretation.} $\gamma_a\in[0,1]$ is a \emph{price-relativity index}: $\gamma=0$ means absolute judgements, and $\gamma=1$ means ``good for the price''.
 \paragraph{Inference.} We fit by MAP (L-BFGS). A Laplace approximation of the posterior over $\boldsymbol\theta$ gives $P(\theta_i>\theta_j)$ and credible rank intervals.
+\paragraph{Graph prior over product lines.} Phones of one line (Galaxy A, Redmi Note, Reno, the numbered iPhones) share engineering, so how far
+one sits above its price expectation says something about its siblings. We link two phones of the same brand and line, read from the name
+only, with weight $w_{ij}=\exp(-|\log\text{price}_i-\log\text{price}_j|/0.5)$. No specification enters the graph, so it cannot leak the ground truth.
+The residuals $\mathbf r_a=\boldsymbol\theta_{\cdot,a}-\boldsymbol\mu-\hat{\mathbf e}_{\cdot,a}$ then get the Gaussian Markov random-field prior
+$\mathbf r_a\sim\mathcal N\big(\mathbf 0,\tau^2(I+\lambda L)^{-1}\big)$ in place of Eq.~(2), with $L=I-D^{-1/2}WD^{-1/2}$, the normalisation of a GCN layer
+\citep{kipf2017}; $\lambda=0$ recovers the independent prior. For Gaussian evidence $\mathbf y$ with precision $\Lambda$ the posterior mean is
+$(\Lambda+I+\lambda L)^{-1}\Lambda\mathbf y$, a graph filter like label propagation \citep{zhou2004}: a phone with little evidence is pulled towards
+its line, a phone with much evidence barely moves. We average over $\lambda\in\{0,1,3,10\}$ with Laplace-evidence weights, which include the
+prior's normaliser $\tfrac{A}{2}\log\det(I+\lambda L)$.
 
 \subsection{The identification problem and multi-source EDR}\label{sec:ms}
 With buyer sentiment alone, $\gamma$ is hard to identify. Because $\theta_{p,a}$ is centred on $\hat e_{p,a}$, the sentiment logit varies with price
@@ -125,7 +139,8 @@ not the deal. We add their aspect sentiment as a second source $s$ with its own 
 \begin{equation}
 P(+\mid p,a,s) = \sigma\!\big(\alpha_{s,a}(\theta_{p,a}-\gamma_{s,a}\,\hat e_{p,a}) + b_{s,a}\big),\qquad \gamma_{\text{expert},a}=0 .
 \end{equation}
-Both sources share $\theta$. The expert source varies with price through $\alpha_{x}c_a$, the buyer source through $\alpha_{b}(1-\gamma_a)c_a$, and
+Both sources share $\theta$ and keep their own scale, offset and reference point, much as multimodal sentiment models split a representation
+shared by all modalities from modality-specific ones \citep{misa2020}. The expert source varies with price through $\alpha_{x}c_a$, the buyer source through $\alpha_{b}(1-\gamma_a)c_a$, and
 the price-independent part of $\theta$ that both sources see fixes the ratio $\alpha_b/\alpha_x$; together these identify $\gamma_a$ without
 comparisons. The offset $b_{s,a}$ absorbs a source's overall positivity (the Vietnamese tech press is far more positive than buyers,
 Section~\ref{sec:findings}). The anchor $\gamma_x=0$ is an assumption; we test what happens when it is wrong.
@@ -245,14 +260,14 @@ articles (the article's phone fills an implicit subject). This adds \NExpertEdge
 and 19 on ranked aspects between phones with at least 10 reviews. That is enough to choose $\gamma$ by held-out comparison likelihood
 (Section~\ref{sec:ms}); it selects $\gamma=0.75$, one value shared by all aspects because 19 comparisons cannot support a choice per aspect.
 
-\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
 \caption{Real-data results: Spearman $\rho$ (95\% bootstrap CI) between each ranking and the spec-sheet proxy,
-smartphones with ${\ge}10$ reviews from both stores. Last row: mean over aspects, with the paired-bootstrap 95\% CI of its difference to sentiment ranking.
+smartphones with ${\ge}10$ reviews from both stores. Last rows: mean over aspects, and the paired-bootstrap 95\% CI of its difference to sentiment ranking.
 Pooled: buyer and press counts added. EDR uses buyer sentiment and all comparisons, with $\gamma$ chosen on held-out comparisons;
-EDR-MS adds press sentiment through the relevance gate.}\label{tab:real}
+EDR + graph adds the product-line prior; EDR-MS adds press sentiment through the relevance gate.}\label{tab:real}
 \input{tables/real}\end{table}
 
-\paragraph{Discussion.} EDR has the highest mean correlation (0.48, against 0.38 for sentiment ranking and 0.39 for pRank). The interval of the
+\paragraph{Discussion.} EDR reaches a mean correlation of 0.48, against 0.38 for sentiment ranking and 0.39 for pRank; only EDR + graph is higher (below). The interval of the
 gain still includes zero, because each aspect has only 21--35 phones. It improves on sentiment ranking for battery (0.23 vs.\ 0.04), camera
 (0.49 vs.\ 0.24) and performance (0.71 vs.\ 0.56), and loses on screen (0.52 vs.\ 0.66). The loss on screen agrees with the direct test of
 Section~\ref{sec:findings}: buyers do not judge the screen relative to price, so a shared $\gamma=0.75$ over-corrects there.
@@ -261,6 +276,24 @@ The comparisons do the work. Without the press edges, EDR falls back to averagin
 Graph rankers on the same edges rank popularity, not quality: PageRank and HITS reach at most 0.35, and Bradley--Terry on the edges alone
 at most 0.37. Price remains the best ranker for performance (0.84), where expensive phones carry fast chips, and fails for battery and camera,
 where budget phones have the biggest batteries and the most megapixels.
+\paragraph{Graph prior.} Among the 43 phones the graph has \GraphEdges{} edges in \GraphLines{} lines with at least two phones;
+\GraphIsolated{} phones have no sibling. The evidence puts weight \GraphLamTopW{} on $\lambda=\GraphLamTop$, so a model without the graph ($\lambda=0$)
+gets no weight. EDR + graph reaches \GraphRho{}, a gain of \GraphVsEDR{} over EDR, mostly on screen (0.60 vs.\ 0.52); without the press
+comparisons the gain is \GraphBuyerVsEDR. To test the inductive case directly, we make a random half of the 43 phones sparse,
+thin each of their aspect counts and comparisons to a share $f$, and score only those phones (Figure~\ref{fig:graph}, \GraphSparseReps{} repetitions,
+$\gamma=0.75$). The graph prior is better than independent EDR at every $f$, by \GraphSparseMinDiff--\GraphSparseMaxDiff{} in mean $\rho$ and in
+\GraphSparseMinShare--\GraphSparseMaxShare\% of the repetitions. With no reviews at all ($f=0$), the hedonic curve and the line still rank the sparse phones at
+\GraphSparseZeroG{} (\GraphSparseZeroEDR{} without the graph, \GraphSparseZeroPrice{} for price). A tenth of the reviews is worse than none (\GraphSparseTenthG{}
+and \GraphSparseTenthEDR{}): a few mentions move $\theta$ more than they inform it, and sentiment ranking on them reaches only \GraphSparseTenthSent.
+\begin{figure}[h]\centering
+\includegraphics[width=0.5\linewidth]{graph_prior.pdf}
+\caption{Phones made sparse by keeping a share of their reviews and comparisons: mean Spearman $\rho$ on those phones over the four aspects
+(mean over \GraphSparseReps{} random halves of the 43 phones).}\label{fig:graph}
+\end{figure}
+\paragraph{Top of the list.} A shopper reads the first few phones, so we also report NDCG@5 with graded relevance given by the proxy's
+percentile. EDR + graph (\NdcgGraph) and EDR (\NdcgEDR) beat sentiment ranking (\NdcgSent) and pRank (\NdcgpRank), but Borda rank aggregation
+of buyer sentiment, comparison Bradley--Terry and press sentiment scores highest (\NdcgBorda), though its mean $\rho$ over the whole list is
+only \BordaRho. With five phones per aspect this metric is noisy; the full-list correlation is the main measure.
 \paragraph{Press sentiment.} With the LLM labels, the press alone ranks performance (0.51) and battery (0.21) better than chance; the
 PhoBERT labels gave about zero on every aspect. The relevance gate accepts the press for camera ($w=0.63$), partly for battery ($0.25$),
 and rejects it for performance and screen, where the press slope against the buyer-only quality is negative. Without the gate, EDR-MS falls
@@ -301,6 +334,8 @@ CellphoneS also marks whether the reviewer bought the phone: \NCPSUnverified{} o
 are far more positive (\PosUnverified{} vs.\ \PosVerified{}, difference \PosUnverDiff{}). Spam matters for ratings and popularity: removing it
 moves \SpamStarMoved{} of \SpamStarPhones{} phones in a ranking by mean stars (\SpamShiftPhone{} from \SpamShiftFrom{}th to \SpamShiftTo{}th).
 It barely matters for aspect rankings, which move by at most \SpamMaxShiftRho{} in mean $\rho$: the spam is generic praise without an aspect.
+The exception is EDR + graph, which rises to \GraphCleanRho{} on the spam-free data (gain over sentiment ranking \GraphCleanCI, the only
+interval that excludes zero), plausibly because the numbered iPhone line, which carries more than half of the flagged reviews, shares one prior.
 \paragraph{Two questions.} Buyer sentiment ranks \emph{value for money}, whereas benchmarks rank \emph{absolute quality}. EDR separates the two.
 
 \section{Limitations and ethics}\label{sec:limits}
@@ -317,7 +352,8 @@ Ranking phones from Vietnamese opinions mixes two questions: which phone is good
 PageRank-style graph rankers answer neither well, and sentiment ranking answers the second. EDR models the price-relative reference point
 of buyers explicitly. Buyer sentiment alone cannot identify how price-relative it is; head-to-head comparisons can, and in Vietnamese they
 come from the press rather than from buyers. On real data, adding comparisons extracted from press articles raises EDR's mean correlation
-with spec-sheet proxies from 0.40 to 0.48, the best of all rankers, though the gain is not significant with 21--35 phones per aspect.
+with spec-sheet proxies from 0.40 to 0.48, and a product-line graph prior raises it to \GraphRho{}, the best of all rankers, though the gains
+are not significant with 21--35 phones per aspect. The graph prior also ranks phones with few or no reviews better than independent EDR.
 Press sentiment helps in simulation when it is plentiful and informative, and a relevance gate keeps it from hurting when it is not.
 A human gold set for comparative extraction, lab benchmarks and more expert text are the next steps.
 

@@ -86,6 +86,20 @@
           0.55
         ]
       },
+      "EDR + graph": {
+        "spearman": 0.383,
+        "ci95": [
+          -0.033,
+          0.684
+        ]
+      },
+      "Borda": {
+        "spearman": 0.21,
+        "ci95": [
+          -0.217,
+          0.6
+        ]
+      },
       "expert sentiment": {
         "spearman": 0.211,
         "ci95": [
@@ -208,6 +222,20 @@
         "ci95": [
           0.202,
           0.655
+        ]
+      },
+      "EDR + graph": {
+        "spearman": 0.583,
+        "ci95": [
+          0.334,
+          0.76
+        ]
+      },
+      "Borda": {
+        "spearman": -0.068,
+        "ci95": [
+          -0.446,
+          0.316
         ]
       },
       "expert sentiment": {
@@ -334,6 +362,20 @@
           0.829
         ]
       },
+      "EDR + graph": {
+        "spearman": 0.61,
+        "ci95": [
+          0.317,
+          0.777
+        ]
+      },
+      "Borda": {
+        "spearman": 0.73,
+        "ci95": [
+          0.485,
+          0.875
+        ]
+      },
       "expert sentiment": {
         "spearman": 0.505,
         "ci95": [
@@ -458,6 +500,20 @@
           0.799
         ]
       },
+      "EDR + graph": {
+        "spearman": 0.65,
+        "ci95": [
+          0.319,
+          0.823
+        ]
+      },
+      "Borda": {
+        "spearman": 0.627,
+        "ci95": [
+          0.333,
+          0.806
+        ]
+      },
       "expert sentiment": {
         "spearman": 0.29,
         "ci95": [
@@ -523,6 +579,24 @@
       ],
       "aspects": 4
     },
+    "EDR + graph": {
+      "mean_spearman": 0.556,
+      "diff_vs_sentiment": 0.18,
+      "ci95": [
+        0.034,
+        0.317
+      ],
+      "aspects": 4
+    },
+    "Borda": {
+      "mean_spearman": 0.375,
+      "diff_vs_sentiment": -0.002,
+      "ci95": [
+        -0.134,
+        0.15
+      ],
+      "aspects": 4
+    },
     "expert sentiment": {
       "mean_spearman": 0.261,
       "diff_vs_sentiment": -0.116,
@@ -567,6 +641,153 @@
         0.119
       ],
       "aspects": 4
+    }
+  },
+  "_graph_prior": {
+    "lam_posterior": {
+      "0.0": 0.009,
+      "1.0": 0.025,
+      "3.0": 0.736,
+      "10.0": 0.23
+    },
+    "gamma_by_lam": {
+      "0.0": 0.75,
+      "1.0": 1.0,
+      "3.0": 1.0,
+      "10.0": 1.0
+    },
+    "graph": {
+      "phones": 43,
+      "edges": 42,
+      "lines": 22,
+      "lines_with_2plus": 11,
+      "isolated": 11
+    },
+    "vs_EDR": {
+      "diff": 0.075,
+      "ci95": [
+        -0.013,
+        0.165
+      ]
+    }
+  },
+  "_overall_extra": {
+    "sentiment": {
+      "ndcg@5": 0.703,
+      "by_aspect": {
+        "BATTERY": 0.546,
+        "CAMERA": 0.532,
+        "PERFORMANCE": 0.877,
+        "SCREEN": 0.857
+      }
+    },
+    "PageRank": {
+      "ndcg@5": 0.665,
+      "by_aspect": {
+        "BATTERY": 0.708,
+        "CAMERA": 0.324,
+        "PERFORMANCE": 0.818,
+        "SCREEN": 0.81
+      }
+    },
+    "HITS": {
+      "ndcg@5": 0.675,
+      "by_aspect": {
+        "BATTERY": 0.708,
+        "CAMERA": 0.324,
+        "PERFORMANCE": 0.857,
+        "SCREEN": 0.81
+      }
+    },
+    "Bradley-Terry": {
+      "ndcg@5": 0.661,
+      "by_aspect": {
+        "BATTERY": 0.708,
+        "CAMERA": 0.324,
+        "PERFORMANCE": 0.888,
+        "SCREEN": 0.722
+      }
+    },
+    "pRank": {
+      "ndcg@5": 0.717,
+      "by_aspect": {
+        "BATTERY": 0.532,
+        "CAMERA": 0.611,
+        "PERFORMANCE": 0.869,
+        "SCREEN": 0.857
+      }
+    },
+    "EDR": {
+      "ndcg@5": 0.746,
+      "by_aspect": {
+        "BATTERY": 0.63,
+        "CAMERA": 0.693,
+        "PERFORMANCE": 0.913,
+        "SCREEN": 0.749
+      }
+    },
+    "EDR + graph": {
+      "ndcg@5": 0.754,
+      "by_aspect": {
+        "BATTERY": 0.605,
+        "CAMERA": 0.659,
+        "PERFORMANCE": 0.892,
+        "SCREEN": 0.86
+      }
+    },
+    "Borda": {
+      "ndcg@5": 0.804,
+      "by_aspect": {
+        "BATTERY": 0.876,
+        "CAMERA": 0.566,
+        "PERFORMANCE": 0.963,
+        "SCREEN": 0.811
+      }
+    },
+    "expert sentiment": {
+      "ndcg@5": 0.757,
+      "by_aspect": {
+        "BATTERY": 0.631,
+        "CAMERA": 0.709,
+        "PERFORMANCE": 0.853,
+        "SCREEN": 0.834
+      }
+    },
+    "pooled sentiment": {
+      "ndcg@5": 0.77,
+      "by_aspect": {
+        "BATTERY": 0.598,
+        "CAMERA": 0.721,
+        "PERFORMANCE": 0.901,
+        "SCREEN": 0.86
+      }
+    },
+    "EDR-MS, ungated": {
+      "ndcg@5": 0.754,
+      "by_aspect": {
+        "BATTERY": 0.584,
+        "CAMERA": 0.77,
+        "PERFORMANCE": 0.83,
+        "SCREEN": 0.831
+      }
+    },
+    "EDR-MS": {
+      "ndcg@5": 0.757,
+      "by_aspect": {
+        "BATTERY": 0.584,
+        "CAMERA": 0.693,
+        "PERFORMANCE": 0.892,
+        "SCREEN": 0.86
+      }
+    },
+    "price only": {
+      "ndcg@5": 0.646,
+      "by_aspect": {
+        "BATTERY": 0.312,
+        "CAMERA": 0.473,
+        "PERFORMANCE": 0.967,
+        "SCREEN": 0.833
+      }
     }
   }
 }

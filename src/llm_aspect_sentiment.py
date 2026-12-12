@@ -7,7 +7,7 @@ and with which polarity. Non-evaluative sentences return no opinion.
 
 Input : data/expert_sentences.jsonl  (from: python src/expert_sentiment.py --dump; rows id, phone, sentence, title)
 Output: results/llm_expert_aspects.jsonl  rows {id, model, opinions: [{aspect, polarity}], parse_ok}  (no article text)
-Runs on Kaggle GPU. Usage: python src/llm_aspect_sentiment.py [--model M --load 4bit --limit N]
+Runs on Kaggle GPU. Usage: python src/llm_aspect_sentiment.py [--model M --load 4bit --limit N --no_shots]
 """
 import argparse
 import json
@@ -52,9 +52,9 @@ SHOTS = [
 ]
 
 
-def build_messages(phone, sentence):
+def build_messages(phone, sentence, shots=True):
     msgs = [{"role": "system", "content": SYSTEM}]
-    for q, a in SHOTS:
+    for q, a in (SHOTS if shots else []):
         msgs += [{"role": "user", "content": q}, {"role": "assistant", "content": json.dumps(a, ensure_ascii=False)}]
     msgs.append({"role": "user", "content": f"Điện thoại: {phone}\nCâu: {sentence}"})
     return msgs
@@ -84,6 +84,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--input", default="data/expert_sentences.jsonl")
     ap.add_argument("--output", default="results/llm_expert_aspects.jsonl")
+    ap.add_argument("--no_shots", action="store_true", help="zero-shot ablation (same system prompt, no worked examples)")
     args = ap.parse_args()
     rows = [json.loads(l) for l in open(ROOT / args.input)]
     if args.limit:
@@ -99,7 +100,7 @@ def main():
     with open(out_path, "w") as f:
         for b in range(0, len(order), args.bs):
             idx = order[b:b + args.bs]
-            prompts = [tok.apply_chat_template(build_messages(rows[i]["phone"], rows[i]["sentence"]), tokenize=False,
+            prompts = [tok.apply_chat_template(build_messages(rows[i]["phone"], rows[i]["sentence"], not args.no_shots), tokenize=False,
                                                add_generation_prompt=True, enable_thinking=False) for i in idx]
             enc = tok(prompts, return_tensors="pt", padding=True).to(model.device)
             with torch.no_grad():
