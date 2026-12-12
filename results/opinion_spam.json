@@ -1,0 +1,119 @@
+{
+ "reviews": 1894,
+ "flagged": 96,
+ "flags": {
+  "duplicate": 66,
+  "burst": 66
+ },
+ "burst_days": 14,
+ "duplicate_texts": 35,
+ "duplicate_kind": {
+  "copy_other_time": 42,
+  "repost_same_minute": 24
+ },
+ "flagged_by_source": {
+  "tgdd": 3,
+  "cellphones": 93
+ },
+ "top_products": [
+  {
+   "product": "iphone 16e",
+   "flagged": 29,
+   "reviews": 66
+  },
+  {
+   "product": "iphone 16 plus",
+   "flagged": 10,
+   "reviews": 41
+  },
+  {
+   "product": "samsung galaxy s25 ultra",
+   "flagged": 10,
+   "reviews": 83
+  },
+  {
+   "product": "iphone 17 pro",
+   "flagged": 9,
+   "reviews": 54
+  },
+  {
+   "product": "nokia 110 4g pro",
+   "flagged": 7,
+   "reviews": 44
+  },
+  {
+   "product": "samsung galaxy s25 fe 5g",
+   "flagged": 6,
+   "reviews": 77
+  },
+  {
+   "product": "iphone 16",
+   "flagged": 5,
+   "reviews": 73
+  },
+  {
+   "product": "xiaomi redmi note 15 5g",
+   "flagged": 5,
+   "reviews": 15
+  }
+ ],
+ "cps_unverified": 375,
+ "cps_reviews": 480,
+ "positive_star_share": {
+  "flagged": 0.99,
+  "not_flagged": 0.582,
+  "cps_star_values": {
+   "5": 440,
+   "4": 40
+  }
+ },
+ "positive_aspect_opinion_share": {
+  "cps_verified": [
+   0.69,
+   29
+  ],
+  "cps_unverified": [
+   0.952,
+   126
+  ],
+  "unverified_minus_verified": [
+   0.263,
+   [
+    0.103,
+    0.443
+   ]
+  ]
+ },
+ "star_ranking": {
+  "phones": 43,
+  "phones_after": 43,
+  "moved": 30,
+  "largest_shifts": [
+   {
+    "product": "xiaomi redmi note 15 5g",
+    "rank_before": 25,
+    "rank_after": 39
+   },
+   {
+    "product": "nokia 110 4g pro",
+    "rank_before": 21,
+    "rank_after": 25
+   },
+   {
+    "product": "nokia hmd 105 4g",
+    "rank_before": 16,
+    "rank_after": 19
+   },
+   {
+    "product": "iphone 16e",
+    "rank_before": 2,
+    "rank_after": 4
+   },
+   {
+    "product": "realme 15t 5g",
+    "rank_before": 26,
+    "rank_after": 24
+   }
+  ]
+ }
+}

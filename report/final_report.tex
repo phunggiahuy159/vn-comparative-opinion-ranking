@@ -48,7 +48,8 @@ A ranking that averages sentiment therefore answers ``which phone pleased its bu
 (4)~An identification analysis: buyer sentiment alone cannot separate price-relative from absolute praise. Expert text as a second reference point (EDR-MS)
 and averaging over $\gamma$ fix this in simulation.
 (5)~Gold-free estimation of extraction noise (Dawid--Skene over rules and three LLMs), and a break-even analysis that links extraction accuracy to ranking quality.
-(6)~Findings on Vietnamese buyers and press: loss aversion, price-relative judgement of performance, and a large press positivity gap.
+(6)~Findings on Vietnamese buyers and press: loss aversion, price-relative judgement of performance, a large press positivity gap,
+and hype spam that distorts star ratings but not aspect-level rankings.
 
 %==================================================================================================
 \section{Related work}
@@ -96,6 +97,9 @@ An LLM extractor (Qwen2.5-7B-Instruct, few-shot, JSON output, VCOM labels) produ
 specification lists, launch news and descriptions of sample photos as opinions (photo contrast becomes SCREEN). Qwen2.5-7B-Instruct
 (few-shot) therefore decides whether the writer \emph{evaluates} the phone on each ranked aspect, and returns no opinion for
 specifications, news, rumours and statements about other products.
+\paragraph{Opinion filtering.} Before counting, we flag likely hype spam among buyer reviews: texts of at least five words that repeat
+an earlier review (we keep the earliest), and bursts of at least three five-star reviews of one phone on one day with near-identical text
+(character 4-gram Jaccard ${\ge}0.8$). Flagged reviews are removed in a robustness run.
 \paragraph{Entity linking.} Each mention is mapped to a catalogue product, a brand set (\emph{``ss''}, \emph{``hơn samsung''}), or an external phone outside the catalogue.
 The implicit subject is the reviewed product, or the article's title product.
 
@@ -108,7 +112,7 @@ P(+\mid p,a) &= \sigma\!\big(\alpha_a(\theta_{p,a}-\gamma_a\,\hat e_{p,a}) + b_a
 P(S_w\succ S_l) &= (1-\varepsilon_s)\,\sigma(\bar\theta_{S_w}-\bar\theta_{S_l}) + \varepsilon_s\,\sigma(\bar\theta_{S_l}-\bar\theta_{S_w}) && \text{(noisy Bradley--Terry)}
 \end{align}
 Here $\mathbf{x}_p$ holds the z-scored log price and brand indicators, $S$ is a product or a brand set ($\bar\theta$ is the set mean), and $\varepsilon_s$ is the
-direction-error rate of source $s$, measured on gold annotations. Sentiment counts enter through a binomial likelihood.
+direction-error rate of source $s$, estimated without gold labels (Section~\ref{sec:ds}). Sentiment counts enter through a binomial likelihood.
 \paragraph{Interpretation.} $\gamma_a\in[0,1]$ is a \emph{price-relativity index}: $\gamma=0$ means absolute judgements, and $\gamma=1$ means ``good for the price''.
 \paragraph{Inference.} We fit by MAP (L-BFGS). A Laplace approximation of the posterior over $\boldsymbol\theta$ gives $P(\theta_i>\theta_j)$ and credible rank intervals.
 
@@ -288,15 +292,25 @@ $\gamma$ over-corrects (Section~\ref{sec:real}); a per-aspect $\gamma$ needs mor
 \paragraph{The press is more positive than buyers.} On the same phones, VnExpress and GenK describe every ranked aspect far more positively
 than buyers do: 0.81--0.93 of press opinions are positive against 0.49--0.67 of buyer opinions, with the largest gap on battery (\PressBat{} vs.\ \BuyerBat{})
 and a large one on performance (\PressPerf{} vs.\ \BuyerPerf{}). With the PhoBERT labels the gap on battery and performance was similar and the
-screen showed none, so the size of the gap on screen depends on the labeller. This is why EDR-MS gives each source its own offset $b_{s,a}$ instead of pooling counts.
+screen showed none, so the size of the gap on screen depends on the labeller. Part of the gap is a labelling artefact (Section~\ref{sec:limits}):
+the LLM reads some specification sentences as praise. It does not explain the whole gap: among the correctly labelled opinions in that sample, 13 of 16 are positive. This is why EDR-MS gives each source its own offset $b_{s,a}$ instead of pooling counts.
+\paragraph{Hype spam.} The filter flags \NSpam{} of \NReviews{} buyer reviews (\NSpamCPS{} from CellphoneS), including
+\NSpamBurstDays{} same-day bursts. The largest is a block of identical five-star reviews (``Sản phẩm tuyệt vời! Chất lượng rất tốt'', some
+followed by a digit string) posted on one phone within three hours; flagged reviews are 99\% positive in stars against 58\% for the rest.
+CellphoneS also marks whether the reviewer bought the phone: \NCPSUnverified{} of its 480 reviews are unverified, and their aspect opinions
+are far more positive (\PosUnverified{} vs.\ \PosVerified{}, difference \PosUnverDiff{}). Spam matters for ratings and popularity: removing it
+moves \SpamStarMoved{} of \SpamStarPhones{} phones in a ranking by mean stars (\SpamShiftPhone{} from \SpamShiftFrom{}th to \SpamShiftTo{}th).
+It barely matters for aspect rankings, which move by at most \SpamMaxShiftRho{} in mean $\rho$: the spam is generic praise without an aspect.
 \paragraph{Two questions.} Buyer sentiment ranks \emph{value for money}, whereas benchmarks rank \emph{absolute quality}. EDR separates the two.
 
-\section{Limitations and ethics}
+\section{Limitations and ethics}\label{sec:limits}
 Simulations show mechanisms, not real-world accuracy. Spec proxies (mAh, nits, megapixels, chip rank) are imperfect stand-ins for lab tests,
 and each aspect is evaluated on only 21--35 phones, so no real-data difference between rankers is significant. $\gamma$ is chosen from 19
 comparisons and shared by all aspects. Extraction noise is measured against the strongest LLM, not a human gold set, and the latent-class
-model is not identified on press text. Press aspect labels come from an LLM without human verification; the PhoBERT labels they replace
-were wrong on about two thirds of 40 inspected press sentences. All crawling followed robots.txt with rate limits; we skipped a site that disallows our crawler and stored no personal data.
+model is not identified on press text. Press aspect labels are imperfect. In 40 randomly sampled press sentences, the LLM's ``no opinion'' was right in 10 of 10, but only 16
+of 30 labelled opinions were correct: most errors read specifications or feature news as praise, which inflates press positivity. In 4 of
+the 16 the sentence is about a newer model missing from the catalogue (e.g.\ the S26 Ultra) and is linked to a related one. The PhoBERT labels
+were worse (about a third correct). All crawling followed robots.txt with rate limits; we skipped a site that disallows our crawler and stored no personal data.
 
 \section{Conclusion}
 Ranking phones from Vietnamese opinions mixes two questions: which phone is good, and which phone pleased its buyers for the price.

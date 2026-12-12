@@ -221,8 +221,14 @@ def comparisons_expert_llm(cat, path=None, default_eps=0.0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--extractor", default="rules")
+    ap.add_argument("--exclude", help="json list of review ids to drop (e.g. results/spam_flags.json from src/opinion_spam.py)")
+    ap.add_argument("--tag", default="", help="suffix for the outputs: data/real_graph_<tag>.json, results/real_pipeline_stats_<tag>.json")
     args = ap.parse_args()
     reviews = load_reviews()
+    if args.exclude:
+        drop = set(json.loads(Path(args.exclude).read_text()))
+        reviews = [r for r in reviews if str(r["commentId"]) not in drop]
+    sfx = f"_{args.tag}" if args.tag else ""
     prices = load_prices()
     products = build_products(reviews, prices)
     cat = Catalogue(products)
@@ -251,9 +257,9 @@ def main():
              "by_aspect": dict(collections.Counter(c["aspect"] for c in comps)),
              "top_unresolved_objects": unresolved.most_common(10),
              "absa_aspect_mentions": {a: sum(v["pos"] + v["neg"] for (p, aa), v in senti.items() if aa == a) for a in RANKED}}
-    (ROOT / "results" / "real_pipeline_stats.json").write_text(json.dumps(stats, indent=2, ensure_ascii=False))
+    (ROOT / "results" / f"real_pipeline_stats{sfx}.json").write_text(json.dumps(stats, indent=2, ensure_ascii=False))
     graph = {"products": products, "senti": {f"{p}|{a}": v for (p, a), v in senti.items()}, "comps": comps}
-    (ROOT / "data" / "real_graph.json").write_text(json.dumps(graph, ensure_ascii=False))
+    (ROOT / "data" / f"real_graph{sfx}.json").write_text(json.dumps(graph, ensure_ascii=False))
     print(json.dumps(stats, indent=2, ensure_ascii=False))
     for c in comps[:12]:
         print(f"  {c['aspect']:12s} {products.get(c['winner'], {}).get('name', c['winner'])} > "

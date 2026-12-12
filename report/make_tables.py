@@ -267,6 +267,23 @@ def numbers():
     m["NExpertEdges"] = str(st.get("expert_llm_comparisons", 0))
     cand = ROOT / "data" / "expert_candidates.jsonl"
     m["NExpertCandidates"] = str(sum(1 for _ in open(cand))) if cand.exists() else "0"
+    sp, cl = load("opinion_spam.json"), load("real_eval_clean.json")
+    if sp:
+        m["NSpam"] = str(sp["flagged"])
+        m["NSpamCPS"] = str(sp["flagged_by_source"].get("cellphones", 0))
+        m["NSpamBurstDays"] = str(sp["burst_days"])
+        m["NCPSUnverified"] = str(sp["cps_unverified"])
+        po = sp["positive_aspect_opinion_share"]
+        m["PosUnverified"], m["PosVerified"] = f"{po['cps_unverified'][0]:.2f}", f"{po['cps_verified'][0]:.2f}"
+        d, (lo, hi) = po["unverified_minus_verified"]
+        m["PosUnverDiff"] = f"{d:+.2f} [{lo:.2f}, {hi:.2f}]".replace("+", "$+$")
+        top = sp["star_ranking"]["largest_shifts"][0]
+        m["SpamShiftPhone"] = top["product"].title().replace("5G", "5G")
+        m["SpamShiftFrom"], m["SpamShiftTo"] = str(top["rank_before"]), str(top["rank_after"])
+        m["SpamStarPhones"] = str(sp["star_ranking"]["phones"]); m["SpamStarMoved"] = str(sp["star_ranking"]["moved"])
+    if cl and (load("real_eval.json") or {}).get("_overall"):
+        full = load("real_eval.json")["_overall"]
+        m["SpamMaxShiftRho"] = f"{max(abs(cl['_overall'][n]['mean_spearman'] - full[n]['mean_spearman']) for n in full if n in cl['_overall']):.2f}"
     e2 = load("synthetic/e2_breakeven.json")
     if e2:
         edr, price = e2["series"]["EDR (ours)"][0], e2["series"]["price only"][0]

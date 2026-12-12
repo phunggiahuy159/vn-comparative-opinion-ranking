@@ -1,0 +1,469 @@
+{
+ "judged_by": "Claude (assistant); to be re-checked by a team member",
+ "sample": "30 random sentences with >=1 opinion + 10 with none, seed 7",
+ "with_opinion": {
+  "n": 30,
+  "label_correct": 16,
+  "label_and_phone_correct": 12
+ },
+ "no_opinion": {
+  "n": 10,
+  "correct": 10
+ },
+ "errors": {
+  "accessory": 1,
+  "spec": 1,
+  "feature news": 2,
+  "rumour / wrong aspect": 1,
+  "spec list": 2,
+  "wrong polarity": 1,
+  "no evaluation": 3,
+  "off-topic": 1,
+  "feature description": 1,
+  "other model / polarity": 1
+ },
+ "rows": [
+  {
+   "id": "exp-c67cf52b978ba104",
+   "llm": [
+    [
+     "CAMERA",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 0,
+   "error": ""
+  },
+  {
+   "id": "exp-5de8ffb4bd7fa550",
+   "llm": [
+    [
+     "BATTERY",
+     "negative"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 0,
+   "error": ""
+  },
+  {
+   "id": "exp-fcd6497d1afadc4e",
+   "llm": [
+    [
+     "BATTERY",
+     "negative"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "off-topic"
+  },
+  {
+   "id": "exp-0e69ea1dcfed6d0f",
+   "llm": [
+    [
+     "BATTERY",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-24d7baa0adf920b7",
+   "llm": [
+    [
+     "PERFORMANCE",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "feature news"
+  },
+  {
+   "id": "exp-7e528b2b6d1492d9",
+   "llm": [
+    [
+     "SCREEN",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-3dbf2e63cc2173c5",
+   "llm": [
+    [
+     "PERFORMANCE",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "spec list"
+  },
+  {
+   "id": "exp-e6b3fd1cc7a55b92",
+   "llm": [
+    [
+     "PERFORMANCE",
+     "negative"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "wrong polarity"
+  },
+  {
+   "id": "exp-da70bbb270b17df9",
+   "llm": [
+    [
+     "CAMERA",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-06c4a4719f2988e2",
+   "llm": [
+    [
+     "CAMERA",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "feature description"
+  },
+  {
+   "id": "exp-8c11ab8bc098ad8f",
+   "llm": [
+    [
+     "PERFORMANCE",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "no evaluation"
+  },
+  {
+   "id": "exp-f2a8bb5c1ef36e99",
+   "llm": [
+    [
+     "BATTERY",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "spec"
+  },
+  {
+   "id": "exp-c2ffdb9ee1525592",
+   "llm": [
+    [
+     "SCREEN",
+     "positive"
+    ],
+    [
+     "PERFORMANCE",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-99e4cadb22a687e6",
+   "llm": [
+    [
+     "CAMERA",
+     "positive"
+    ],
+    [
+     "SCREEN",
+     "positive"
+    ],
+    [
+     "PERFORMANCE",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "no evaluation"
+  },
+  {
+   "id": "exp-b90a0a94a69cdf46",
+   "llm": [
+    [
+     "SCREEN",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-ca51e818202bedcb",
+   "llm": [
+    [
+     "CAMERA",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "feature news"
+  },
+  {
+   "id": "exp-c860f934de029738",
+   "llm": [
+    [
+     "BATTERY",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-63aac093e0932604",
+   "llm": [
+    [
+     "PERFORMANCE",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-e6f7bfcb59cc6e51",
+   "llm": [
+    [
+     "CAMERA",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-03d774a9f36842d0",
+   "llm": [
+    [
+     "BATTERY",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-5b5c3d1524da73d0",
+   "llm": [
+    [
+     "PERFORMANCE",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "rumour / wrong aspect"
+  },
+  {
+   "id": "exp-1f7794c94783688c",
+   "llm": [
+    [
+     "BATTERY",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 0,
+   "error": ""
+  },
+  {
+   "id": "exp-2697d23f0c9c5651",
+   "llm": [
+    [
+     "CAMERA",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-81b1d8c2b01d573b",
+   "llm": [
+    [
+     "BATTERY",
+     "positive"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-9602dddbd4ba08e9",
+   "llm": [
+    [
+     "SCREEN",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "spec list"
+  },
+  {
+   "id": "exp-c6539e9c58749dbf",
+   "llm": [
+    [
+     "CAMERA",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "no evaluation"
+  },
+  {
+   "id": "exp-1ed9b1db869eb92c",
+   "llm": [
+    [
+     "CAMERA",
+     "negative"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 0,
+   "error": ""
+  },
+  {
+   "id": "exp-867c88d1c40ee639",
+   "llm": [
+    [
+     "BATTERY",
+     "positive"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 1,
+   "error": "accessory"
+  },
+  {
+   "id": "exp-9ed526597afeb590",
+   "llm": [
+    [
+     "CAMERA",
+     "negative"
+    ]
+   ],
+   "label_correct": 0,
+   "phone_correct": 0,
+   "error": "other model / polarity"
+  },
+  {
+   "id": "exp-3979cd0d20973054",
+   "llm": [
+    [
+     "CAMERA",
+     "negative"
+    ]
+   ],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-a1114d1ce026e987",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-04d40ffcf9c52bc3",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-f6cbb300a6687148",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-32a3acf618fb4f9b",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-487641f39bbe86ab",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-f2223384fa7b1278",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-8a9042bfd20a721e",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-23f657f19d2eff66",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-47812ffe06130f2c",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  },
+  {
+   "id": "exp-6809c24237c1eb21",
+   "llm": [],
+   "label_correct": 1,
+   "phone_correct": 1,
+   "error": ""
+  }
+ ]
+}

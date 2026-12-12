@@ -30,11 +30,15 @@ expert:                   ## expert comparison candidates (VnExpress + GenK) and
 	$(PY) src/expert_candidates.py
 	$(PY) src/silver_sample.py --n_expert 64
 
-real:                     ## real pipeline (needs data/ + PhoBERT checkpoint) → graph → expert sentiment → EDR rankings → price-relativity test
+real:                     ## real pipeline (needs data/ + PhoBERT checkpoint) → graph → expert sentiment → EDR rankings (+ ablations) → price-relativity test → opinion-spam robustness
 	$(PY) src/pipeline_real.py
 	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/expert_sentiment.py
-	$(PY) src/real_rank.py
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/real_rank.py
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/real_rank.py --buyer_comps_only
 	$(PY) src/price_relativity.py
+	$(PY) src/opinion_spam.py
+	$(PY) src/pipeline_real.py --exclude results/spam_flags.json --tag clean
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) src/real_rank.py --tag clean
 
 demo:                     ## static demo page (aspect → ranked phones, rank intervals, evidence) → demo/index.html
 	$(PY) src/make_demo.py

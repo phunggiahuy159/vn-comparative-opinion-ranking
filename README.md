@@ -11,7 +11,13 @@ sentiment. It corrects the popularity and price-relative-sentiment biases of Pag
 
 - **Current status, open items and next steps: [STATUS.md](STATUS.md)** ← start here
 - Full plan, design decisions, related work: [PLAN.md](PLAN.md)
-- Reports (LaTeX, official ICLR 2027 template): [progress report](report/progress_report.tex) → `report/Group20_ProgressReport.pdf`; [final report draft](report/final_report.tex). Shared preamble `report/common.tex`, references `report/refs.bib`; every table and quoted number is generated from `results/` by `report/make_tables.py` (`make report`).
+
+**Results in one paragraph.** On 1,894 buyer reviews and 554 press articles, EDR ranks phones closest to spec-sheet proxies:
+mean Spearman ρ = 0.48 over battery, camera, performance and screen. That compares with 0.38 for sentiment ranking, 0.39 for pRank and
+0.27 for price. The paired 95% CI of the gain over sentiment is [−0.02, 0.23], with 21–35 phones per aspect. The gain comes from
+head-to-head comparisons extracted from press articles by Qwen2.5-7B: without them EDR reaches 0.40. In simulation, multi-source EDR
+keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls to 0.64.
+- Reports (LaTeX, official ICLR 2027 template): [progress report](report/progress_report.tex) → `report/Group20_ProgressReport.pdf`; [final report](report/final_report.tex) → `report/final_report.pdf`. Shared preamble `report/common.tex`, references `report/refs.bib`; every table and quoted number is generated from `results/` by `report/make_tables.py` (`make report`).
 
 ## Layout
 | Path | What |
@@ -26,6 +32,8 @@ sentiment. It corrects the popularity and price-relative-sentiment biases of Pag
 | `src/extractor_ds.py` | Dawid–Skene latent-class EM over extractors (rules, Qwen2.5-3B/7B/14B): per-extractor confusion matrices, direction-error ε and per-edge flip probability without gold labels |
 | `src/expert_sentiment.py`, `src/llm_aspect_sentiment.py` | press aspect sentiment per phone (second source of EDR-MS): sentences about one phone from VnExpress/GenK, labelled by Qwen2.5-7B on Kaggle (ABSA labels kept for comparison) |
 | `src/price_relativity.py` | direct test of price-relative buyer sentiment (binomial GLM, quasi-binomial SEs) and buyer vs. press positivity |
+| `src/opinion_spam.py` | opinion filtering: duplicate and same-day burst hype spam, verified vs. unverified reviewers; `pipeline_real.py --exclude results/spam_flags.json --tag clean` + `real_rank.py --tag clean` for the robustness run |
+| `src/gold_kit.py`, `docs/annotation_guidelines.md` | human gold set for comparative extraction: annotation sheets, inter-annotator κ, conversion for `extractor_agreement.py --ref` |
 | `src/entity_link.py` | product-mention linking (catalogue / brand group / external phone) |
 | `src/crawl_tgdd.py`, `src/crawl_cellphones.py`, `src/crawl_prices.py`, `src/crawl_vnexpress.py`, `src/crawl_genk.py` | polite crawlers (robots.txt, 5 s delay, no reviewer names); prices + spec sheets |
 | `src/pipeline_real.py`, `src/real_rank.py` | real data: reviews → ABSA + comparisons → graph → all rankers + EDR, benchmark evaluation |

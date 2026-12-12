@@ -23,8 +23,8 @@ BENCH_COL = {"BATTERY": "battery_gsmarena_h", "CAMERA": "camera_dxomark", "PERFO
 ASPECTS = ["BATTERY", "CAMERA", "PERFORMANCE", "SCREEN"]
 
 
-def load(min_reviews):
-    g = json.loads((ROOT / "data" / "real_graph.json").read_text())
+def load(min_reviews, tag=""):
+    g = json.loads((ROOT / "data" / (f"real_graph_{tag}.json" if tag else "real_graph.json")).read_text())
     prods = {k: v for k, v in g["products"].items() if v["n_reviews"] >= min_reviews}
     senti = {}
     for k, v in g["senti"].items():
@@ -85,8 +85,8 @@ def overall(scores, T, keys, B=2000, seed=0):
     return out
 
 
-def main(min_reviews=10, buyer_comps_only=False):
-    allp, prods, senti, comps, groups = load(min_reviews)
+def main(min_reviews=10, buyer_comps_only=False, tag=""):
+    allp, prods, senti, comps, groups = load(min_reviews, tag)
     if buyer_comps_only:   # ablation: drop the press comparisons, keep everything else
         comps = [c for c in comps if c.get("source") != "expert"]
     keys = list(prods)
@@ -197,8 +197,9 @@ def main(min_reviews=10, buyer_comps_only=False):
             "evidence": [{"winner": allp.get(c["winner"], {}).get("name", c["winner"]), "loser": allp.get(c["loser"], {}).get("name", c["loser"]),
                           "type": c.get("type"), "source": c.get("source", "buyer"), "text": c.get("evidence", "")[:240], "url": c.get("url")}
                          for c in comps if c["aspect"] == a and (c["winner"] in prods or c["loser"] in prods)]}
-    if buyer_comps_only:
-        (ROOT / "results" / "real_eval_buyer_comps.json").write_text(json.dumps(evals, indent=2))
+    if buyer_comps_only or tag:   # ablations / robustness runs: evaluation only, demo and rankings untouched
+        name = "_".join(x for x in (tag, "buyer_comps" if buyer_comps_only else "") if x)
+        (ROOT / "results" / f"real_eval_{name}.json").write_text(json.dumps(evals, indent=2))
         return
     (ROOT / "data" / "demo_data.json").write_text(json.dumps(demo, ensure_ascii=False))
     (ROOT / "results" / "real_rankings.json").write_text(json.dumps(
@@ -218,4 +219,5 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument("--min_reviews", type=int, default=10)
     ap.add_argument("--buyer_comps_only", action="store_true", help="ablation without press comparisons → results/real_eval_buyer_comps.json")
-    a_ = ap.parse_args(); main(a_.min_reviews, a_.buyer_comps_only)
+    ap.add_argument("--tag", default="", help="read data/real_graph_<tag>.json (pipeline_real.py --tag), write results/real_eval_<tag>.json")
+    a_ = ap.parse_args(); main(a_.min_reviews, a_.buyer_comps_only, a_.tag)
