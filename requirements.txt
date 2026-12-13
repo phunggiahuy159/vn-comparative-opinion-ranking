@@ -17,3 +17,4 @@ pypdfium2
 pillow
 # tests
 pytest
+modal  # optional: LLM pairwise judge on Modal (src/modal_llm.py)

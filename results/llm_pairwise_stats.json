@@ -1,0 +1,75 @@
+{
+ "pairs": 352,
+ "variants": {
+  "zero": {
+   "parsed_answers": 704,
+   "pairs_with_a_direction": 204,
+   "consistent_both_orders": 123,
+   "inconsistent_orders": 5,
+   "position_inconsistency": 0.039,
+   "comparisons": 123,
+   "eps": 0.001,
+   "by_aspect": {
+    "BATTERY": 43,
+    "CAMERA": 46,
+    "PERFORMANCE": 15,
+    "SCREEN": 19
+   }
+  },
+  "few": {
+   "parsed_answers": 704,
+   "pairs_with_a_direction": 213,
+   "consistent_both_orders": 133,
+   "inconsistent_orders": 5,
+   "position_inconsistency": 0.036,
+   "comparisons": 133,
+   "eps": 0.001,
+   "by_aspect": {
+    "BATTERY": 34,
+    "CAMERA": 49,
+    "PERFORMANCE": 26,
+    "SCREEN": 24
+   }
+  },
+  "cot": {
+   "parsed_answers": 704,
+   "pairs_with_a_direction": 209,
+   "consistent_both_orders": 100,
+   "inconsistent_orders": 0,
+   "position_inconsistency": 0.0,
+   "comparisons": 100,
+   "eps": 0.0,
+   "by_aspect": {
+    "BATTERY": 35,
+    "CAMERA": 38,
+    "PERFORMANCE": 10,
+    "SCREEN": 17
+   }
+  },
+  "named": {
+   "parsed_answers": 704,
+   "pairs_with_a_direction": 187,
+   "consistent_both_orders": 102,
+   "inconsistent_orders": 2,
+   "position_inconsistency": 0.019,
+   "comparisons": 102,
+   "eps": 0.0,
+   "by_aspect": {
+    "BATTERY": 42,
+    "CAMERA": 34,
+    "PERFORMANCE": 6,
+    "SCREEN": 20
+   }
+  }
+ },
+ "ds_accuracy": {
+  "cot/ab": 0.993,
+  "cot/ba": 0.988,
+  "few/ab": 0.967,
+  "few/ba": 0.974,
+  "zero/ab": 0.972,
+  "zero/ba": 0.977
+ },
+ "pointwise_scored": 24,
+ "pointwise_total": 55
+}

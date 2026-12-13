@@ -1,7 +1,7 @@
 # One-command reproduction. CPU-only targets run locally; GPU training goes through Kaggle (see kaggle/push.sh).
 PY := .venv/bin/python
 
-.PHONY: all env absa-baseline synthetic findings data expert extraction real press-labels snapshot demo test report
+.PHONY: all env absa-baseline synthetic findings data expert extraction real press-labels llm-judge snapshot demo test report
 
 all: absa-baseline synthetic findings real demo report
 
@@ -54,6 +54,13 @@ press-labels:             ## optional: three-hop press labels (Kaggle outputs) i
 
 demo:                     ## static demo page (aspect → ranked phones, rank intervals, evidence) → demo/index.html
 	$(PY) src/make_demo.py
+
+llm-judge:                ## LLM pairwise judge: prompts → Modal (vLLM, Qwen2.5-14B; MODAL_PROFILE must be set) → comparisons → pre-registered analysis
+	$(PY) src/llm_pairwise.py build
+	.venv/bin/modal run src/modal_llm.py
+	$(PY) src/llm_pairwise.py score
+	$(PY) experiments/llm_pairwise_ablation.py
+	$(PY) experiments/llm_pairwise_sensitivity.py
 
 snapshot:                 ## write the text-free snapshot (snapshot/real_graph*.json) and check that it reproduces results/real_eval.json
 	$(PY) src/make_snapshot.py

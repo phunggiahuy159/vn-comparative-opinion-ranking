@@ -175,8 +175,10 @@ def overall_extra(scores, T, keys):
     return out
 
 
-def main(min_reviews=10, buyer_comps_only=False, tag="", press=""):
+def main(min_reviews=10, buyer_comps_only=False, tag="", press="", llm=""):
     allp, prods, senti, comps, groups = load(min_reviews, tag)
+    if llm:   # LLM pairwise-judge comparisons (src/llm_pairwise.py) as a further comparison source
+        comps = comps + [json.loads(l) for l in open(ROOT / "results" / f"llm_pairwise_comps_{llm}.jsonl")]
     if buyer_comps_only:   # ablation: drop the press comparisons, keep everything else
         comps = [c for c in comps if c.get("source") != "expert"]
     keys = list(prods)
@@ -331,8 +333,9 @@ def main(min_reviews=10, buyer_comps_only=False, tag="", press=""):
     if SNAPSHOT:   # reproduction from the snapshot: evaluation only, written next to the original for comparison
         dump(ROOT / "results" / f"real_eval_snapshot{'_' + tag if tag else ''}.json", evals, indent=2)
         return
-    if buyer_comps_only or tag or press:   # ablations / robustness runs: evaluation only, demo and rankings untouched
-        name = "_".join(x for x in (tag, "buyer_comps" if buyer_comps_only else "", f"press_{press}" if press else "") if x)
+    if buyer_comps_only or tag or press or llm:   # ablations / robustness runs: evaluation only, demo and rankings untouched
+        name = "_".join(x for x in (tag, "buyer_comps" if buyer_comps_only else "", f"press_{press}" if press else "",
+                                    f"llm_{llm}" if llm else "") if x)
         dump(ROOT / "results" / f"real_eval_{name}.json", evals, indent=2)
         return
     dump(ROOT / "data" / "demo_data.json", demo, ensure_ascii=False)
@@ -356,6 +359,7 @@ if __name__ == "__main__":
     ap.add_argument("--tag", default="", help="read data/real_graph_<tag>.json (pipeline_real.py --tag), write results/real_eval_<tag>.json")
     ap.add_argument("--press", default="", help="press labels variant: read data/expert_senti_<press>.json (expert_sentiment.py --tag)")
     ap.add_argument("--snapshot", action="store_true", help="read the text-free snapshot/ instead of the private crawl")
+    ap.add_argument("--llm", default="", help="add LLM pairwise-judge comparisons results/llm_pairwise_comps_<variant>.jsonl")
     a_ = ap.parse_args()
     SNAPSHOT = a_.snapshot
-    main(a_.min_reviews, a_.buyer_comps_only, a_.tag, a_.press)
+    main(a_.min_reviews, a_.buyer_comps_only, a_.tag, a_.press, a_.llm)

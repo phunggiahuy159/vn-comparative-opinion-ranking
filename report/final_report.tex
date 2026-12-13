@@ -30,7 +30,8 @@ On \NReviews{} crawled buyer reviews and \NExpertArticles{} expert articles, a d
 is far more positive than buyers. With $\gamma$ averaged per aspect by its evidence, EDR reaches a mean Spearman correlation of \RhoEDR{}
 with spec-sheet proxies against \RhoSent{} for sentiment ranking and \RhopRank{} for pRank (paired 95\% CI of the gain over sentiment
 \RhoEDRCI), and gated EDR-MS reaches \RhoMS. Only \GammaUsable{} extracted press comparisons involve two catalogue phones, too few to choose
-$\gamma$, and in a controlled ablation they change the averaged ranking by almost nothing. A Gaussian Markov random-field prior over product
+$\gamma$, and in a controlled ablation they change the averaged ranking by almost nothing. Comparisons built by an LLM judge from the
+same press text, a pre-registered test, lower it (difference \LlmDiffCI). A Gaussian Markov random-field prior over product
 lines, whose posterior mean is a graph filter like a GCN layer's, matches EDR on the full data and ranks phones with few reviews slightly better
 (by at most \GraphSparseMidMaxDiff{} in mean $\rho$).
 \end{abstract}
@@ -65,7 +66,8 @@ subjective sentences, and rank with pRank, a PageRank variant \citep{pagerank}; 
 entity ranking jointly in a generative model. The Bradley--Terry likelihood is also the pairwise loss of BPR \citep{bpr2009} in recommender systems.
 \paragraph{Graphs and prompting.} Graph convolutional networks average features over neighbourhoods with a normalised adjacency \citep{kipf2017};
 label propagation \citep{zhou2004} has the closed form $(I+\lambda L)^{-1}$ of the same smoothing. Three-hop chain-of-thought prompting
-(aspect, then opinion, then polarity) improves implicit sentiment analysis with LLMs \citep{thor2023}.
+(aspect, then opinion, then polarity) improves implicit sentiment analysis with LLMs \citep{thor2023}. LLMs also rank items by
+pairwise prompting \citep{prp2024} and serve as pairwise judges, with a known bias towards one answer position \citep{zheng2023judge}.
 \paragraph{Expectations.} Expectation--disconfirmation theory \citep{oliver1980} models satisfaction as performance relative to expectation.
 Prospect theory \citep{kt1979} adds loss aversion. \citet{lihitt2010} show empirically that review ratings mix quality with value for money
 (price effects). We use these ideas to correct opinion-based product rankings, with comparisons used to estimate how price-relative the sentiment is.
@@ -363,6 +365,32 @@ ones on sentences that are specifications or news. On the full corpus the chain 
 while gated EDR-MS moves from \RhoMS{} to \ThorMSRho: the gate already removes most of the harm of the noisier labels, and the coverage
 per phone, not label quality, limits the press source.
 
+\paragraph{An LLM pairwise judge.} Since too few press articles compare two ranked phones, we let an LLM build comparisons
+\citep{prp2024}: Qwen2.5-14B-Instruct reads the press sentences about phone A and about phone B on one aspect (at most eight each) and
+answers A, B, tie or ``cannot tell''. The evaluation targets are spec sheets, so names, brands, chips, brand-specific features and every
+number are masked. Each of the \LlmPairs{} pairs is asked in both orders with three prompts (zero-shot, few-shot, and a three-hop chain:
+what the text says about A, then about B, then the verdict), and only verdicts that agree across orders become comparisons, with
+$\varepsilon$ from Dawid--Skene over the six prompt--order combinations. We fixed the primary test before the run: EDR with $\gamma$
+averaged per aspect, with and without the three-hop comparisons.
+\begin{table}[h]\centering\footnotesize
+\caption{LLM pairwise judge on press text: comparisons that agree across the two answer orders, share of pairs whose two orders
+disagree, Dawid--Skene $\varepsilon$, and EDR ($\gamma$ averaged per aspect) with these comparisons added; last column: paired-bootstrap
+95\% CI of the difference to EDR without them. ``Names kept'': the same chain without masking.}\label{tab:llmpair}
+\resizebox{\linewidth}{!}{\input{tables/llm_pairwise}}\end{table}
+The judge yields \LlmCotComps{} three-hop comparisons, \LlmUsable{} usable for $\gamma$ together with the press ones, and position bias is
+small (at most \LlmIncons{} of pairs flip with the order). The comparisons carry signal: where both phones have a proxy, the winner also
+has the higher proxy in \LlmAgreeMin--\LlmAgreeMax\% of cases (\LlmAgreeNamed\% when the names are kept, so the model's own knowledge adds
+to the text). Yet they lower EDR from \LlmWithout{} to \LlmWith{} (\LlmDiffCI; Table~\ref{tab:llmpair}), and every prompt hurts. With enough
+usable comparisons the main rule chooses $\gamma$ on held-out ones; it picks $\gamma=\LlmHeldoutGamma$ and reaches \LlmHeldoutRho{} (\LlmHeldoutCI).
+The Dawid--Skene accuracies (at least \LlmDSAccMin) are too optimistic, since the six annotators are one model reading one text and share
+their errors; but at a fixed $\varepsilon=0.4$ the comparisons still change EDR by \LlmEpsFourDiffCI{} (a check added after the run).
+Two explanations fit what we see, though we have not tested them separately. In the outputs we read, the judge often picks the
+phone with evaluative text when the other has none, so a verdict partly measures press coverage; and the comparisons move the evidence
+for $\gamma$ upwards (posterior means \LlmGammaCam{} on camera and \LlmGammaScr{} on screen, against \GammaMeanMin--\GammaMeanMax{} without them),
+which also reorders the phones the press does not cover. Ranked on their own, the verdicts work for performance (\LlmPerfBT{} on \LlmPerfBTn{} phones) and little
+elsewhere; the pointwise 1--5 score is defined for only \LlmPointScored{} of \LlmPointTotal{} phone--aspect pairs. On our data, head-to-head evidence has
+to be written as a comparison: the judge could not recover it from separate descriptions of two phones.
+
 \section{Findings about Vietnamese buyers and press}\label{sec:findings}
 \paragraph{Loss aversion.} Regressing star ratings on aspect polarity in ViSFD ($R^2=0.615$, $n=11{,}122$) shows that negative mentions cost
 1.5--2.7$\times$ more stars than positive mentions add (e.g.\ PERFORMANCE $+0.40/-0.61$). DESIGN is the exception ($+0.31/-0.17$).
@@ -409,7 +437,7 @@ buyer and press sentiment. Extraction quality is measured against the strongest 
 invisible, the press part of the sample is VnExpress only, and the latent-class model is not identified on press text. Press aspect labels
 are imperfect. In 40 randomly sampled press sentences, the LLM's ``no opinion'' was right in 10 of 10, and 16 of 30 labelled opinions had
 the right aspect and polarity, 12 of them also the right phone; most errors read specifications or feature news as praise, which inflates press positivity.
-These spot-checks and the gold labels of Table~\ref{tab:press} were made by a single annotator; the weighted precision on the larger sample
+The LLM judge's verdicts are checked only against the proxies, not by people. These spot-checks and the gold labels of Table~\ref{tab:press} were made by a single annotator; the weighted precision on the larger sample
 is \PressPrecFew. The PhoBERT labels were worse (about a third correct). All crawling followed robots.txt with rate limits; we skipped a site that disallows our crawler and stored no personal data.
 
 \section{Conclusion}
@@ -422,7 +450,9 @@ against \RhoSent{} for sentiment ranking and \RhopRank{} for pRank, and the gate
 none of these gains is established. A product-line graph prior adds little: at best \GraphSparseMidMaxDiff{} in mean $\rho$, for phones with few reviews.
 Press sentiment helps in simulation when it is plentiful and informative, and a relevance gate keeps it from hurting when it is not.
 Three-hop prompting finds more press opinions but does not raise the gated ranking, so more expert text matters more than better labels.
-More head-to-head comparisons, a human gold set for comparative extraction and lab benchmarks are the next steps.
+An LLM judge that compares two phones from separate press descriptions gives many comparisons but lowers the ranking, so the missing
+head-to-head evidence has to come from text that compares. More such text, a human gold set for comparative extraction and lab
+benchmarks are the next steps.
 
 {\small
 \bibliographystyle{iclr2027_conference}

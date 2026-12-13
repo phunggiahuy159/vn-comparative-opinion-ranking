@@ -1,0 +1,58 @@
+{
+  "agreement_with_proxy": {
+    "zero": {
+      "n": 55,
+      "llm_winner_has_higher_proxy": 0.691,
+      "llm_winner_has_higher_press_positive_share": 0.709
+    },
+    "few": {
+      "n": 66,
+      "llm_winner_has_higher_proxy": 0.682,
+      "llm_winner_has_higher_press_positive_share": 0.758
+    },
+    "cot": {
+      "n": 42,
+      "llm_winner_has_higher_proxy": 0.643,
+      "llm_winner_has_higher_press_positive_share": 0.643
+    },
+    "named": {
+      "n": 36,
+      "llm_winner_has_higher_proxy": 0.778,
+      "llm_winner_has_higher_press_positive_share": 0.611
+    }
+  },
+  "fixed_eps": {
+    "0.1": {
+      "with": 0.291,
+      "diff": -0.155,
+      "ci95": [
+        -0.256,
+        -0.06
+      ]
+    },
+    "0.2": {
+      "with": 0.309,
+      "diff": -0.138,
+      "ci95": [
+        -0.226,
+        -0.047
+      ]
+    },
+    "0.3": {
+      "with": 0.337,
+      "diff": -0.109,
+      "ci95": [
+        -0.197,
+        -0.023
+      ]
+    },
+    "0.4": {
+      "with": 0.361,
+      "diff": -0.085,
+      "ci95": [
+        -0.159,
+        -0.016
+      ]
+    }
+  }
+}

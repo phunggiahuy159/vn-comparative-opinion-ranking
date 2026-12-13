@@ -45,6 +45,8 @@ Extensions:
 - **Primary outcome:** mean Spearman ρ over the four aspects of EDR (buyer sentiment + buyer and press comparisons + LLM comparisons from the three-hop prompt) against the same EDR without the LLM comparisons, γ averaged per aspect in both (procedure held fixed), paired bootstrap 95% CI. Reported whatever the sign.
 - **Secondary:** (i) the main rule (γ chosen on held-out comparisons when ≥ 15 are usable, folds by phone pair) applied with the LLM comparisons; (ii) zero-shot vs few-shot vs three-hop; (iii) anonymised vs named (leakage); (iv) pairwise vs pointwise (1–5 score per phone); (v) position inconsistency.
 
+**Result (13/12/2026, Modal H100):** 352 pairs → 100 three-hop comparisons (consistent across orders; position flips ≤ 4%). Primary: EDR 0.45 → **0.28** (−0.17 [−0.28, −0.07]); every prompt hurts (zero-shot 0.30, few-shot 0.33, names kept 0.37). The held-out γ rule (107 usable) picks γ = 1 → 0.30. Verdicts agree with the spec order in 64–69% of pairs (78% with names). Added after the run: Dawid–Skene ε ≈ 0 is too optimistic (one model, correlated errors), but even at ε = 0.4 the change is −0.09 [−0.16, −0.02]. Files: `results/llm_pairwise_{stats,ablation,sensitivity}.json`, `llm_pairwise_comps_*.jsonl` (no text); report Table 8; slide "llmjudge".
+
 ## 3. How to reproduce (CPU; GPU work runs on Kaggle via `kaggle/push.sh`)
 Without any crawled data: `.venv/bin/python src/real_rank.py --snapshot` re-runs every ranker on `snapshot/real_graph.json`
 (catalogue, spec proxies, aspect counts, comparisons without text, article ids hashed) and reproduces `results/real_eval.json` exactly.

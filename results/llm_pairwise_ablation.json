@@ -1,0 +1,173 @@
+{
+  "phones": 35,
+  "base_comparisons": 28,
+  "rows": {
+    "cot": {
+      "comparisons": 100,
+      "usable_for_gamma": 107,
+      "without": 0.446,
+      "with": 0.278,
+      "diff": -0.168,
+      "ci95": [
+        -0.276,
+        -0.071
+      ],
+      "gamma_mean_with": {
+        "BATTERY": 0.091,
+        "CAMERA": 0.308,
+        "PERFORMANCE": 0.109,
+        "SCREEN": 0.34
+      },
+      "joint_one_gamma": {
+        "without": 0.343,
+        "with": 0.279,
+        "diff": -0.064,
+        "ci95": [
+          -0.152,
+          0.012
+        ],
+        "gamma_mean_with": 0.025
+      },
+      "heldout_gamma": {
+        "gamma": 1.0,
+        "selection": {
+          "usable": 107,
+          "articles": 103,
+          "distinct_pairs": 105,
+          "fold_sizes": [
+            21,
+            21,
+            21,
+            20,
+            24
+          ],
+          "heldout_ll": {
+            "0.0": -0.5208,
+            "0.25": -0.5063,
+            "0.5": -0.4825,
+            "0.75": -0.4469,
+            "1.0": -0.421
+          }
+        },
+        "with": 0.297,
+        "diff": -0.149,
+        "ci95": [
+          -0.333,
+          0.046
+        ]
+      },
+      "llm_only_rankers": {
+        "sentiment": 0.382
+      },
+      "llm_only_per_aspect": {
+        "BATTERY": {
+          "sentiment": {
+            "rho": 0.06,
+            "n": 23
+          },
+          "LLM pairwise (BT)": {
+            "rho": 0.073,
+            "n": 8
+          },
+          "LLM pointwise": {
+            "rho": 0.447,
+            "n": 5
+          }
+        },
+        "CAMERA": {
+          "sentiment": {
+            "rho": 0.242,
+            "n": 35
+          },
+          "LLM pairwise (BT)": {
+            "rho": 0.195,
+            "n": 13
+          },
+          "LLM pointwise": {
+            "rho": 0.298,
+            "n": 7
+          },
+          "press sentiment": {
+            "rho": 0.306,
+            "n": 12
+          }
+        },
+        "PERFORMANCE": {
+          "sentiment": {
+            "rho": 0.564,
+            "n": 33
+          },
+          "LLM pairwise (BT)": {
+            "rho": 0.738,
+            "n": 10
+          },
+          "LLM pointwise": {
+            "rho": 0.707,
+            "n": 5
+          },
+          "press sentiment": {
+            "rho": 0.131,
+            "n": 9
+          }
+        },
+        "SCREEN": {
+          "sentiment": {
+            "rho": 0.663,
+            "n": 21
+          }
+        }
+      }
+    },
+    "zero": {
+      "comparisons": 123,
+      "usable_for_gamma": 130,
+      "without": 0.446,
+      "with": 0.299,
+      "diff": -0.147,
+      "ci95": [
+        -0.262,
+        -0.04
+      ],
+      "gamma_mean_with": {
+        "BATTERY": 0.128,
+        "CAMERA": 0.639,
+        "PERFORMANCE": 0.082,
+        "SCREEN": 0.605
+      }
+    },
+    "few": {
+      "comparisons": 133,
+      "usable_for_gamma": 140,
+      "without": 0.446,
+      "with": 0.33,
+      "diff": -0.116,
+      "ci95": [
+        -0.211,
+        -0.027
+      ],
+      "gamma_mean_with": {
+        "BATTERY": 0.135,
+        "CAMERA": 0.422,
+        "PERFORMANCE": 0.068,
+        "SCREEN": 0.315
+      }
+    },
+    "named": {
+      "comparisons": 102,
+      "usable_for_gamma": 109,
+      "without": 0.446,
+      "with": 0.368,
+      "diff": -0.078,
+      "ci95": [
+        -0.162,
+        0.008
+      ],
+      "gamma_mean_with": {
+        "BATTERY": 0.092,
+        "CAMERA": 0.37,
+        "PERFORMANCE": 0.159,
+        "SCREEN": 0.288
+      }
+    }
+  }
+}

@@ -18,7 +18,7 @@ screen, against 0.38 and 0.39 (paired 95% CI of the gain over sentiment [−0.01
 through a relevance gate (EDR-MS) it reaches 0.46. Only 7 extracted press comparisons involve two ranked phones, too few to choose the
 price-relativity γ on held-out data, so γ is averaged per aspect by its evidence; a controlled ablation shows the press comparisons then
 change almost nothing. A product-line graph prior matches EDR on the full data and helps phones with few reviews only slightly (≤ 0.02 ρ). Three-hop
-chain-of-thought labelling of press sentences raises recall (0.96 vs 0.66 on a stratified sample) but not the gated ranking. In simulation,
+chain-of-thought labelling of press sentences raises recall (0.96 vs 0.66 on a stratified sample) but not the gated ranking. An LLM pairwise judge that builds 100 comparisons from separate press descriptions of two phones lowers EDR to 0.28 (pre-registered). In simulation,
 multi-source EDR keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls to 0.64.
 `make snapshot` reproduces the real-data table from a text-free snapshot in `snapshot/`, without any crawled data.
 - Reports (LaTeX, official ICLR 2027 template): [progress report](report/progress_report.tex) → `report/Group20_ProgressReport.pdf`; [final report](report/final_report.tex) → `report/final_report.pdf`. Shared preamble `report/common.tex`, references `report/refs.bib`; every table and quoted number is generated from `results/` by `report/make_tables.py` (`make report`).
@@ -39,6 +39,7 @@ multi-source EDR keeps ρ ≥ 0.91 at every level of price-relative sentiment, w
 | `src/opinion_spam.py` | opinion filtering: near-repeated five-star reviews on burst days, verified vs. unverified reviewers; `pipeline_real.py --exclude results/spam_flags.json --tag clean` + `real_rank.py --tag clean` for the robustness run |
 | `src/phone_graph.py`, `experiments/graph_prior.py` | product-line graph from names and prices (no specs); sparsity test: half the phones thinned to a share of their reviews → `results/graph_prior.json`, `figures/graph_prior.pdf` |
 | `src/llm_aspect_thor.py`, `src/press_label_eval.py` | three-hop chain-of-thought press labels (target and aspect → opinion or fact → polarity; Kaggle) and their evaluation on a blind, stratified 100-sentence sample against one-step few-shot and zero-shot prompts |
+| `src/llm_pairwise.py`, `src/modal_llm.py`, `experiments/llm_pairwise_ablation.py`, `experiments/llm_pairwise_sensitivity.py` | LLM pairwise judge: anonymised press evidence for two phones → which is better (zero-shot, few-shot, three-hop; both orders; Qwen2.5-14B via vLLM on Modal) → comparisons for EDR; pre-registered test in STATUS.md |
 | `src/gold_kit.py`, `docs/annotation_guidelines.md` | human gold set for comparative extraction: annotation sheets, inter-annotator κ, conversion for `extractor_agreement.py --ref` |
 | `src/entity_link.py` | product-mention linking (catalogue / brand group / external phone) |
 | `src/crawl_tgdd.py`, `src/crawl_cellphones.py`, `src/crawl_prices.py`, `src/crawl_vnexpress.py`, `src/crawl_genk.py` | polite crawlers (robots.txt, 5 s delay, no reviewer names); prices + spec sheets |
