@@ -96,7 +96,7 @@ GENERAL, PRICE, DESIGN and SER&ACC are ranked but not benchmark-evaluated. They 
 | ID | Dataset | Size | Role | Status |
 |---|---|---|---|---|
 | D1 | **UIT-ViSFD** (Phan et al. 2021), HF `visolex/ViSFD` | 11,122 comments (7,786 / 1,112 / 2,224); 10 aspects + OTHERS, 3 polarities | Train/evaluate ABSA | ✅ downloaded, baseline done |
-| D2 | **VCOM** (VLSP 2023 ComOM) | 120 docs, 9,225 sentences, 1,798 comparative, 2,468 quintuples | Train/evaluate comparative quintuple extraction | ⏳ request from VLSP organisers (data agreement); fallback below |
+| D2 | **VCOM** (VLSP 2023 ComOM) | 120 docs, 9,225 sentences, 1,798 comparative, 2,468 quintuples | Train/evaluate comparative quintuple extraction | ✗ skipped (team decision, 13/12/2026); fallback below is used |
 | D3 | **Own crawl**: product-linked reviews from thegioididong.com (same source as ViSFD) + cellphones.com.vn | target 40–80 phone models, 20k–60k reviews | Inference corpus for the ranking | ⏳ to do: check robots.txt, ≤1 req/s, store text/rating/date/product only (no usernames) |
 | D4 | **Benchmarks**: GSMArena, DXOMARK, AnTuTu/Geekbench | scores for the same 40–80 phones | Ground truth for ranking | ⏳ manual spreadsheet |
 | D5 | **Gold comparative test set** from D3 | 300–500 sentences, 2 annotators, Cohen's κ | Measures extraction quality in *our* domain | ⏳ |
@@ -187,7 +187,7 @@ STORAGE (27 test examples) and OTHERS are weak, but neither is ranked.
 
 **People/time:** ~6–8 h per annotator for D5, plus ~4 h to build the benchmark sheet.
 
-**Accounts:** Hugging Face (token for faster downloads), Kaggle (GPU), VLSP data request for VCOM.
+**Accounts:** Hugging Face (token for faster downloads), Kaggle (GPU). (VCOM request skipped, 13/12/2026.)
 
 ---
 
@@ -252,7 +252,7 @@ Tinhte blocks Claude's crawler (robots: ClaudeBot Disallow), so we do not crawl 
 Options: add another store (CellphoneS / FPT Shop; needs the team's OK), and pool all storage/colour variants (done via modelId).
 
 **Team tasks:** fill [data/benchmarks_template.csv](data/benchmarks_template.csv) (GSMArena battery hours, DXOMARK camera/display,
-AnTuTu) for the top-reviewed phones; request VCOM from VLSP organisers.
+AnTuTu) for the top-reviewed phones. (VCOM: skipped, 13/12/2026.)
 
 ## 12. EDR — final form (23/11 night) — [src/edr.py](src/edr.py), study: [src/study_edr_v2.py](src/study_edr_v2.py) → [results/study_edr_v2.txt](results/study_edr_v2.txt)
 

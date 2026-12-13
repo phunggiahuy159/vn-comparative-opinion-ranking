@@ -1,6 +1,6 @@
 """Agreement of comparative extractors with a stronger reference annotator (silver standard), and their direction-error rate ε.
 
-Until a human gold set (or VCOM) is available, a larger LLM (Qwen2.5-14B-Instruct) labels a fixed sample of sentences and the
+Until a human gold set is available, a larger LLM (Qwen2.5-14B-Instruct) labels a fixed sample of sentences and the
 rule extractor and the smaller LLMs are scored against it. This measures agreement, not accuracy: errors shared with the
 reference are invisible.
 
