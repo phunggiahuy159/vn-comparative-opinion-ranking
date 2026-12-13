@@ -17,7 +17,7 @@ reviews closer to spec-sheet proxies than sentiment ranking and pRank: mean Spea
 screen, against 0.38 and 0.39 (paired 95% CI of the gain over sentiment [−0.01, 0.13]; 21–35 phones per aspect). With press sentiment
 through a relevance gate (EDR-MS) it reaches 0.46. Only 7 extracted press comparisons involve two ranked phones, too few to choose the
 price-relativity γ on held-out data, so γ is averaged per aspect by its evidence; a controlled ablation shows the press comparisons then
-change almost nothing. A product-line graph prior matches EDR on the full data and helps phones with few or no reviews. Three-hop
+change almost nothing. A product-line graph prior matches EDR on the full data and helps phones with few reviews only slightly (≤ 0.02 ρ). Three-hop
 chain-of-thought labelling of press sentences raises recall (0.96 vs 0.66 on a stratified sample) but not the gated ranking. In simulation,
 multi-source EDR keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls to 0.64.
 `make snapshot` reproduces the real-data table from a text-free snapshot in `snapshot/`, without any crawled data.

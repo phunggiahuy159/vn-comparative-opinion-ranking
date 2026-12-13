@@ -31,8 +31,8 @@ is far more positive than buyers. With $\gamma$ averaged per aspect by its evide
 with spec-sheet proxies against \RhoSent{} for sentiment ranking and \RhopRank{} for pRank (paired 95\% CI of the gain over sentiment
 \RhoEDRCI), and gated EDR-MS reaches \RhoMS. Only \GammaUsable{} extracted press comparisons involve two catalogue phones, too few to choose
 $\gamma$, and in a controlled ablation they change the averaged ranking by almost nothing. A Gaussian Markov random-field prior over product
-lines, whose posterior mean is a graph filter like a GCN layer's, matches EDR on the full data and ranks phones with few reviews better
-in \GraphSparseMinShare--\GraphSparseMaxShare\% of resampled sparse settings.
+lines, whose posterior mean is a graph filter like a GCN layer's, matches EDR on the full data and ranks phones with few reviews slightly better
+(by at most \GraphSparseMidMaxDiff{} in mean $\rho$).
 \end{abstract}
 
 %==================================================================================================
@@ -319,10 +319,10 @@ sentiment \BuyerMSCI), so its gain comes from press sentiment, not from press co
 \GraphIsolated{} phones have no sibling. The evidence favours a strong prior (on average \GraphLamTopW{} of the weight on $\lambda=\GraphLamTop$), but
 on the full data EDR + graph gains only \GraphVsEDR{} over EDR. To test the inductive case directly, we make a random half of the phones sparse,
 thin each of their aspect counts and comparisons (phone and brand comparisons alike) to a share $f$, refit with $\lambda$ and $\gamma$
-averaged on the retained data, and score only those phones (Figure~\ref{fig:graph}, \GraphSparseReps{} repetitions). The graph prior differs from
-independent EDR by \GraphSparseMinDiff{} to \GraphSparseMaxDiff{} in mean $\rho$, and has the higher mean in \GraphSparseMinShare--\GraphSparseMaxShare\% of the random splits.
-With no reviews at all ($f=0$), the hedonic curve and the line rank the sparse phones at \GraphSparseZeroG{} (\GraphSparseZeroEDR{} without
-the graph, \GraphSparseZeroPrice{} for price).
+averaged on the retained data, and score only those phones (Figure~\ref{fig:graph}, \GraphSparseReps{} repetitions). When the sparse phones keep 10--50\% of their reviews, the graph prior is
+ahead of independent EDR by \GraphSparseMidMinDiff{} to \GraphSparseMidMaxDiff{} in mean $\rho$ and has the higher mean in \GraphSparseMidMinShare--\GraphSparseMidMaxShare\% of the
+random splits; the gain is small. With no reviews at all ($f=0$), the hedonic curve ranks the sparse phones at \GraphSparseZeroEDR{} and the
+line adds almost nothing (\GraphSparseZeroG, higher in \GraphSparseZeroShare\% of splits); price alone gives \GraphSparseZeroPrice.
 \begin{figure}[h]\centering
 \includegraphics[width=0.5\linewidth]{graph_prior.pdf}
 \caption{Phones made sparse by keeping a share of their reviews and comparisons: mean Spearman $\rho$ on those phones over the four aspects
@@ -419,7 +419,7 @@ of buyers explicitly. Buyer sentiment alone cannot identify how price-relative i
 come from the press rather than from buyers. On real data the press yields only \GammaUsable{} comparisons between catalogue phones that can
 referee $\gamma$, so we average $\gamma$ per aspect by its evidence. EDR then reaches a mean correlation with spec-sheet proxies of \RhoEDR{},
 against \RhoSent{} for sentiment ranking and \RhopRank{} for pRank, and the gated multi-source model \RhoMS; with 21--35 phones per aspect
-none of these gains is established. A product-line graph prior adds little when phones have reviews and helps phones with few or none.
+none of these gains is established. A product-line graph prior adds little: at best \GraphSparseMidMaxDiff{} in mean $\rho$, for phones with few reviews.
 Press sentiment helps in simulation when it is plentiful and informative, and a relevance gate keeps it from hurting when it is not.
 Three-hop prompting finds more press opinions but does not raise the gated ranking, so more expert text matters more than better labels.
 More head-to-head comparisons, a human gold set for comparative extraction and lab benchmarks are the next steps.

@@ -366,6 +366,12 @@ def numbers():
         m["GraphSparseMinDiff"], m["GraphSparseMaxDiff"] = f(min(diffs), 2), f(max(diffs), 2)
         sh = [bf[x]["graph_minus_edr"]["share_reps_better"] for x in bf]
         m["GraphSparseMinShare"], m["GraphSparseMaxShare"] = str(round(100 * min(sh))), str(round(100 * max(sh)))
+        mid = [x for x in bf if 0 < float(x) < 1]   # partly thinned phones (some reviews kept)
+        m["GraphSparseMidMinDiff"] = f(min(bf[x]["graph_minus_edr"]["mean"] for x in mid), 2)
+        m["GraphSparseMidMaxDiff"] = f(max(bf[x]["graph_minus_edr"]["mean"] for x in mid), 2)
+        m["GraphSparseMidMinShare"] = str(round(100 * min(bf[x]["graph_minus_edr"]["share_reps_better"] for x in mid)))
+        m["GraphSparseMidMaxShare"] = str(round(100 * max(bf[x]["graph_minus_edr"]["share_reps_better"] for x in mid)))
+        m["GraphSparseZeroShare"] = str(round(100 * bf["0.0"]["graph_minus_edr"]["share_reps_better"]))
         m["GraphSparseReps"] = str(gs["setup"]["reps"])
         m["GraphSparseTenthEDR"], m["GraphSparseTenthSent"] = f(bf["0.1"]["EDR"]["mean"], 2), f(bf["0.1"]["sentiment"]["mean"], 2)
         m["GraphSparseTenthG"] = f(bf["0.1"]["EDR + graph"]["mean"], 2)
