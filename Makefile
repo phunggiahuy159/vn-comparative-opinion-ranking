@@ -71,4 +71,4 @@ test:                     ## regression tests for metrics, linking, extraction s
 
 report:                   ## tables from results/ (report/make_tables.py) and the final report; the submitted progress report is frozen and never rebuilt
 	$(PY) report/make_tables.py
-	cd report && tectonic final_report.tex
+	cd report && tectonic final_report.tex && cp final_report.pdf Group20_Finalreport.pdf

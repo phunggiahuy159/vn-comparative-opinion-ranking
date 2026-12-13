@@ -21,7 +21,7 @@ change almost nothing. A product-line graph prior matches EDR on the full data a
 chain-of-thought labelling of press sentences raises recall (0.96 vs 0.66 on a stratified sample) but not the gated ranking. An LLM pairwise judge that builds 100 comparisons from separate press descriptions of two phones lowers EDR to 0.28 (pre-registered). In simulation,
 multi-source EDR keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls to 0.64.
 `make snapshot` reproduces the real-data table from a text-free snapshot in `snapshot/`, without any crawled data.
-- Reports (LaTeX, official ICLR 2027 template): [progress report](report/progress_report.tex) → `report/Group20_ProgressReport.pdf`; [final report](report/final_report.tex) → `report/final_report.pdf`. Shared preamble `report/common.tex`, references `report/refs.bib`; every table and quoted number is generated from `results/` by `report/make_tables.py` (`make report`).
+- Reports (LaTeX, official ICLR 2027 template): [progress report](report/progress_report.tex) → `report/Group20_ProgressReport.pdf`; [final report](report/final_report.tex) → `report/Group20_Finalreport.pdf` (submission copy of `report/final_report.pdf`). Shared preamble `report/common.tex`, references `report/refs.bib`; every table and quoted number is generated from `results/` by `report/make_tables.py` (`make report`).
 
 ## Layout
 | Path | What |
