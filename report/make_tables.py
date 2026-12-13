@@ -542,7 +542,11 @@ def numbers():
         if b and x:
             m["Buyer" + k] = f(b["share"], 2)
             m["Press" + k] = f(x["share"], 2)
-    ek = st.get("edge_kinds", {})
+    for src, key in [("Buyer", "buyer_same_phones"), ("Press", "expert_same_phones")]:
+        sh = [v[key]["share"] for v in po.values() if v and v.get(key)]
+        if sh:
+            m[src + "ShareMin"], m[src + "ShareMax"] = f(min(sh), 2), f(max(sh), 2)
+    ek =st.get("edge_kinds", {})
     m["NEdgesCatCat"] = str(ek.get("cat-cat", 0))
     m["NEdgesOld"] = str(ek.get("cat-ext", 0) + ek.get("ext-cat", 0))
     m["NEdgesBrand"] = str(sum(v for k, v in ek.items() if "group" in k))

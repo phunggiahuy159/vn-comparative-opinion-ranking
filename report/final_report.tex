@@ -417,7 +417,7 @@ to conclude anything. Pooled over the 67 phone--aspect rows (phones repeat acros
 and price does not. Buyers seem to judge performance ``for the price'' and the other aspects closer to absolutely; this is also why one
 $\gamma$ for all aspects ranks worse than one per aspect (Section~\ref{sec:real}).
 \paragraph{The press is more positive than buyers.} On the same phones, VnExpress and GenK describe every ranked aspect far more positively
-than buyers do: 0.81--0.93 of press opinions are positive against 0.49--0.67 of buyer opinions, with the largest gap on battery (\PressBat{} vs.\ \BuyerBat{})
+than buyers do: \PressShareMin--\PressShareMax{} of press opinions are positive against \BuyerShareMin--\BuyerShareMax{} of buyer opinions, with the largest gap on battery (\PressBat{} vs.\ \BuyerBat{})
 and a large one on performance (\PressPerf{} vs.\ \BuyerPerf{}). With the PhoBERT labels the gap on battery and performance was similar and the
 screen showed none, so the size of the gap on screen depends on the labeller. Part of the gap is a labelling artefact (Section~\ref{sec:limits}):
 the LLM reads some specification sentences as praise. It does not explain the whole gap: among the correctly labelled opinions in that sample, 13 of 16 are positive. This is why EDR-MS gives each source its own offset $b_{s,a}$ instead of pooling counts.

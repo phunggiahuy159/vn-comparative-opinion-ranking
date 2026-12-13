@@ -36,7 +36,7 @@ Extensions:
 | Three-hop labels in the ranking | press-only ρ 0.25 → 0.29 (three aspects; screen undefined), ungated EDR-MS 0.37 → 0.39, gated EDR-MS 0.46 → 0.44 (no gain) | `results/real_eval_press_thor.json` |
 | Press relevance gate (real data) | camera w = 0.59, battery 0.25, performance and screen 0 | `results/real_eval.json` |
 | Price-relativity GLM | performance: price coefficient −0.98 (27 phones, p = 0.017; ≈0.07 after Bonferroni for 4 aspects, so suggestive) at a fixed chip; other aspects n.s.; screen has only 7 phones | `results/price_relativity.json` |
-| Press vs buyer positivity, same phones | press 0.81–0.93 vs buyers 0.49–0.67 | same |
+| Press vs buyer positivity, same phones | press 0.82–0.90 vs buyers 0.46–0.62 | same |
 | Opinion filtering | 96 reviews flagged (near-repeated five-star reviews of one phone on a day with ≥ 3 of them; 24 identical in 2.5 h); not verified as manipulation. Unverified CellphoneS reviewers are more positive: 0.95 vs 0.67 (+0.28, CI 0.10–0.48). Removing them moves 29 of 43 phones in a star ranking but aspect rankings by ≤ 0.02 ρ | `results/opinion_spam.json`, `real_eval_clean.json` |
 | Press-label spot-check (by Claude, to re-check) | 7B: 16 of 30 opinions with the right aspect and polarity (12 also the right phone), 10 of 10 "no opinion" correct; errors are mostly specs read as praise | `results/press_label_spotcheck.json`; review sheet `data/press_label_spotcheck_review.csv` (git-ignored) |
 
