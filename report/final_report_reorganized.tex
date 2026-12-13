@@ -11,6 +11,8 @@
 \definecolor{oursc}{HTML}{1F4E9A}
 \definecolor{basec}{HTML}{8A8A8A}
 \pgfplotsset{oursbar/.style={fill=oursc, draw=none}, basebar/.style={fill=basec!70, draw=none}}
+\definecolor{softbg}{HTML}{F3F5F8}
+\tikzset{flow/.style={-{Stealth[length=3.5pt]}, semithick}}
 
 \title{Expectation--Disconfirmation Ranking:\\Mining Vietnamese Reviews to Rank\\Smartphones by Aspect}
 \author{\groupauthors}
@@ -104,9 +106,62 @@ apart. We do not crawl a forum whose robots.txt disallows crawlers, and we store
 
 %==================================================================================================
 \section{Opinion mining pipeline}\label{sec:pipeline}
-\begin{center}
-\pipeline
-\end{center}
+Figure~\ref{fig:arch} shows the whole system: opinion mining turns text into observations, and EDR (Section~\ref{sec:edr}) turns
+observations into per-aspect rankings.
+\begin{figure}[t]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize}, node distance=0.25cm,
+  src/.style={draw, rounded corners=2pt, fill=softbg, align=center, text width=2.1cm, minimum height=0.8cm},
+  nlp/.style={draw, align=center, text width=2.25cm, minimum height=0.7cm},
+  obs/.style={draw, align=center, text width=2.2cm, minimum height=0.7cm, fill=gray!12},
+  core/.style={draw=oursc, very thick, align=center, text width=2.3cm, minimum height=1.0cm},
+  ext/.style={draw=oursc, dashed, align=center, text width=2.3cm, minimum height=0.75cm},
+  outb/.style={draw, align=center, text width=2.2cm, minimum height=0.75cm},
+  grp/.style={font=\scriptsize\bfseries, text=oursc}]
+% sources
+\node[src] (br) {Buyer reviews\\thegioididong, CellphoneS};
+\node[src, below=of br] (pr) {Press articles\\VnExpress, GenK};
+\node[src, below=of pr] (cat) {Catalogue\\price, brand, specs};
+% NLP
+\node[nlp, right=0.5cm of br, yshift=0.35cm] (absa) {Aspect sentiment\\PhoBERT (buyers)};
+\node[nlp, below=0.15cm of absa] (cmp) {Comparative extraction\\rules + LLM};
+\node[nlp, below=0.15cm of cmp] (psent) {Press opinions\\LLM, one phone per sentence};
+\node[nlp, below=0.15cm of psent] (link) {Entity linking, spam filter,\\\(\varepsilon\) by Dawid--Skene};
+% observations
+\node[obs, right=0.5cm of absa, yshift=-0.1cm] (o1) {Buyer counts \(n^\pm_{p,a,b}\)};
+\node[obs, below=0.15cm of o1] (o2) {Comparisons \(S_w\succ S_l\), \(\varepsilon_k\)};
+\node[obs, below=0.15cm of o2] (o3) {Press counts \(n^\pm_{p,a,x}\)};
+\node[obs, below=0.15cm of o3] (o4) {Metadata \(\mathbf x_p\);\\product-line graph};
+% model
+\node[core, right=0.55cm of o2, yshift=0.1cm] (edr) {\textbf{Core EDR}\\expectation, quality,\\sentiment, comparisons};
+\node[ext, below=0.3cm of edr] (gp) {+ graph prior\\(EDR + graph)};
+\node[ext, below=0.2cm of gp] (ms) {+ press source, gate\\(EDR-MS)};
+\node[outb, right=0.5cm of edr, yshift=0.2cm] (rank) {Per-aspect ranking by \(\theta\), rank intervals};
+\node[outb, below=0.2cm of rank] (val) {Value \(\theta-\hat e\)\\(not evaluated)};
+\node[outb, below=0.45cm of val, fill=softbg] (ev) {Evaluation vs.\ spec-sheet proxies};
+% arrows
+\draw[flow] (br.east) -- (absa.west); \draw[flow] (br.east) -- (cmp.west);
+\draw[flow] (pr.east) -- (cmp.west); \draw[flow] (pr.east) -- (psent.west);
+\draw[flow] (cat.east) -- (link.west);
+\draw[flow] (absa.east) -- (o1.west); \draw[flow] (cmp.east) -- (o2.west); \draw[flow] (psent.east) -- (o3.west); \draw[flow] (link.east) -- (o4.west);
+\draw[flow] (o1.east) -- (edr.west); \draw[flow] (o2.east) -- (edr.west); \draw[flow] (o4.east) -- (edr.west);
+\draw[flow, dashed] (o4.east) -- (gp.west); \draw[flow, dashed] (o3.east) -- (ms.west);
+\draw[flow] (edr.east) -- (rank.west); \draw[flow] (edr.east) -- (val.west);
+\draw[flow, dashed] (gp.east) -- (rank.west); \draw[flow, dashed] (ms.east) -- (rank.west);
+\draw[flow] (rank.east) -- ++(0.3,0) |- (ev.east);
+\coordinate (low) at ([yshift=-0.3cm]link.south);
+\draw[flow, dotted] (cat.south) |- (low -| o4.east) -| (ev.south);
+\node[font=\tiny, text=gray, anchor=north] at (low -| o4.south) {spec sheets: evaluation only};
+% group labels
+\node[grp, above=0.05cm of br] {Sources};
+\node[grp, above=0.05cm of absa] {Opinion mining};
+\node[grp, above=0.05cm of o1, yshift=0.15cm] {Observations};
+\node[grp, above=0.05cm of edr, yshift=0.65cm] {Ranking model};
+\node[grp, above=0.05cm of rank] {Outputs};
+\end{tikzpicture}}
+\caption{System overview. Solid arrows: core EDR; dashed: optional extensions, each evaluated as its own variant (Section~\ref{sec:real}; EDR-MS in Appendix~\ref{app:ms}).
+Spec sheets are used only to evaluate (dotted), never as model input.}\label{fig:arch}
+\end{figure}
 \paragraph{Preprocessing and opinion filtering.} Reviews are normalised and word-segmented with pyvi. We flag likely opinion spam:
 texts of at least five words that repeat an earlier review, and, on days when one phone receives at least three five-star reviews, those
 whose text nearly repeats another (character 4-gram Jaccard ${\ge}0.8$, the shingling test for near-duplicates \citep{broder1997}).
