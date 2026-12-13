@@ -12,6 +12,8 @@
 \definecolor{basec}{HTML}{8A8A8A}
 \pgfplotsset{oursbar/.style={fill=oursc, draw=none}, basebar/.style={fill=basec!70, draw=none}}
 \definecolor{softbg}{HTML}{F3F5F8}
+\setmathfont{latinmodern-math.otf}[range={\underbracket},Scale=MatchUppercase]
+\newcommand{\eqlbl}[1]{\text{\scriptsize\color{gray}#1}}
 \tikzset{flow/.style={-{Stealth[length=3.5pt]}, semithick}}
 
 \title{Expectation--Disconfirmation Ranking:\\Mining Vietnamese Reviews to Rank\\Smartphones by Aspect}
@@ -205,8 +207,8 @@ mean), and $\varepsilon_s$ is the rate at which extractor $s$ reverses a compari
 \paragraph{Joint optimisation.} For a given $\gamma_a$, let $\Theta=(\symbf\theta,\symbf\mu,\mathbf c,\symbf\alpha,\mathbf b)$ collect all parameters and
 $\mathcal D$ all counts and comparisons. All parameters are fitted together by maximising one log posterior,
 \begin{equation}
-\log p(\Theta\mid\mathcal D)=\underbrace{\sum_{p,a}\log\mathrm{Bin}\big(n^+_{p,a}\mid n_{p,a},P(+\mid p,a)\big)}_{\text{sentiment}}
-+\underbrace{\sum_{k}\log P(S_{w_k}\succ S_{l_k})}_{\text{comparisons}}+\underbrace{\log p(\Theta)}_{\text{priors}}+\text{const},
+\log p(\Theta\mid\mathcal D)=\underbracket{\sum_{p,a}\log\mathrm{Bin}\big(n^+_{p,a}\mid n_{p,a},P(+\mid p,a)\big)}_{\eqlbl{sentiment}}
++\underbracket{\sum_{k}\log P(S_{w_k}\succ S_{l_k})}_{\eqlbl{comparisons}}+\underbracket{\log p(\Theta)}_{\eqlbl{priors}}+\text{const},
 \end{equation}
 where $n_{p,a}=n^+_{p,a}+n^-_{p,a}$, $\mathrm{Bin}$ is the binomial probability and $k$ runs over the extracted comparisons. We maximise
 it with L-BFGS; the prior term holds Eq.~(2) and weak priors $\mathbf c\sim\mathcal N(0,1)$, $\log\alpha\sim\mathcal N(0,1)$, $b\sim\mathcal N(0,2^2)$. Sentiment counts enter through the binomial term and comparisons through the Bradley--Terry term, so a comparison can
