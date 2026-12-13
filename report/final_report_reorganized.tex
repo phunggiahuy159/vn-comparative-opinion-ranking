@@ -194,21 +194,26 @@ what buyers \emph{expect}, what the phone \emph{is}, and what they \emph{say}.
 P(+\mid p,a) &= \sigma\!\big(\alpha_a(\theta_{p,a}-\gamma_a\,\hat e_{p,a}) + b_a\big) && \text{(disconfirmation)}\\
 P(S_w\succ S_l) &= (1-\varepsilon_s)\,\sigma(\bar\theta_{S_w}-\bar\theta_{S_l}) + \varepsilon_s\,\sigma(\bar\theta_{S_l}-\bar\theta_{S_w}) && \text{(noisy Bradley--Terry)}
 \end{align}
-Eq.~(1) is a hedonic price curve: $\mathbf{x}_p$ holds the z-scored log price and brand indicators. Eq.~(2) centres quality on that
-expectation, so a phone with little evidence is ranked where its price and brand put it. In Eq.~(3), $\gamma_a\in[0,1]$ is a
-\emph{price-relativity index}: $\gamma=0$ means buyers judge absolutely, $\gamma=1$ means they judge ``for the price''. Eq.~(4) uses
-the comparisons; $S$ is a product or a brand set ($\bar\theta$ its mean), and $\varepsilon_s$ is the rate at which extractor $s$ reverses
-a comparison's direction.
-\paragraph{Joint optimisation.} For a given $\gamma_a$, all parameters are fitted together by maximising one log posterior,
+Eq.~(1) is a hedonic price curve: $\mathbf{x}_p$ holds the z-scored log price and brand indicators, and $\mathbf c_a$ their weights
+for aspect $a$; we write $c_a$ for the weight on log price. Eq.~(2) centres quality on that expectation, so a phone with little evidence
+is ranked where its price and brand put it; $\mu_p$ is a phone effect (how much better the phone is overall than its price suggests), shared across
+aspects only when they are fitted jointly (Appendix~\ref{app:bma}), and $\tau=0.6$ and $\sigma_\mu=1$ are prior standard deviations. In Eq.~(3), $\sigma(\cdot)$ is the logistic function,
+$\alpha_a>0$ is how strongly sentiment responds to quality, $b_a$ is the baseline positivity of the aspect, and $P(-\mid p,a)=1-P(+\mid p,a)$.
+$\gamma_a\in[0,1]$ is a \emph{price-relativity index}: $\gamma=0$ means buyers judge absolutely, $\gamma=1$ means they judge ``for the
+price''. Eq.~(4) uses the comparisons; $S_w$ is the winning and $S_l$ the losing side, each a product or a brand set ($\bar\theta$ its
+mean), and $\varepsilon_s$ is the rate at which extractor $s$ reverses a comparison's direction.
+\paragraph{Joint optimisation.} For a given $\gamma_a$, all parameters are fitted together by maximising one log posterior given the data $\mathcal D$ (all
+counts and comparisons),
 \begin{equation}
 \begin{aligned}
 \log p(\boldsymbol\theta,\boldsymbol\mu,\mathbf c,\boldsymbol\alpha,\mathbf b\mid\mathcal D)
 ={}& \sum_{p,a}\big[n^+_{p,a}\log P(+\mid p,a) + n^-_{p,a}\log P(-\mid p,a)\big]\\
-&+ \sum_{(w,l)}\log P(S_w\succ S_l) + \log p(\boldsymbol\theta,\boldsymbol\mu) + \text{const},
+&+ \sum_{(w,l)}\log P(S_w\succ S_l) + \log p(\boldsymbol\theta,\boldsymbol\mu,\mathbf c,\boldsymbol\alpha,\mathbf b) + \text{const},
 \end{aligned}
 \end{equation}
-with L-BFGS. Sentiment counts enter through the binomial term and comparisons through the Bradley--Terry term, so a comparison can
-overrule sentiment and vice versa. A Gaussian (Laplace) approximation around the optimum gives $P(\theta_i>\theta_j)$ and rank intervals.
+with L-BFGS; the last term holds Eq.~(2) and weak priors $\mathbf c\sim\mathcal N(0,1)$, $\log\alpha\sim\mathcal N(0,1)$, $b\sim\mathcal N(0,2^2)$. Sentiment counts enter through the binomial term and comparisons through the Bradley--Terry term, so a comparison can
+overrule sentiment and vice versa. A Gaussian (Laplace) approximation around the optimum gives, for any two phones $i,j$,
+$P(\theta_i>\theta_j)$, and rank intervals.
 \paragraph{Choosing $\gamma$.} Buyer sentiment alone cannot tell how price-relative it is: because $\theta$ is centred on $\hat e$, the
 sentiment logit varies with price through $\alpha_a(1-\gamma_a)c_a$, so $\gamma_a$ and the price slope $c_a$ enter only as a product.
 Head-to-head comparisons pin down $\theta$ directly and break this tie. With at least 15 usable comparisons (two catalogue phones, a
