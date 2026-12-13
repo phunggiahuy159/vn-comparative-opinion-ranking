@@ -1,4 +1,4 @@
-% IT4868E Web Mining — Group 20 — final presentation (15 slides, 10 minutes). Beamer, XeLaTeX via tectonic.
+% IT4868E Web Mining — Group 20 — final presentation (14 slides, 10 minutes). Beamer, XeLaTeX via tectonic.
 % Build:  cd slide && tectonic Group20_Slide.tex      (or: make slides)
 % Numbers come from report/tables/numbers.tex (generated from results/ by report/make_tables.py).
 \documentclass[aspectratio=169,11pt]{beamer}
@@ -451,28 +451,6 @@ Phone & +/$-$ & Camera & Rank\\
 
 %==================================================================================================== 14
 \section{Conclusion}
-\begin{frame}{Limitations and next steps}
-\vspace{0.4cm}
-\begin{columns}[T,onlytextwidth]
-\column{0.48\textwidth}
-\hdw{Limitations}
-\begin{itemize}\small
-\item No human gold set yet
-\item Press labels by AI, unverified
-\item Spec sheets, not lab tests
-\item Only \GammaUsable{} usable comparisons
-\end{itemize}
-\column{0.48\textwidth}
-\hd{Next steps}
-\begin{itemize}\small
-\item Annotate the gold set
-\item Lab benchmarks for battery, camera
-\item More head-to-head text
-\end{itemize}
-\end{columns}
-\end{frame}
-
-%==================================================================================================== 15
 \begin{frame}{Conclusion}
 \begin{columns}[T,onlytextwidth]
 \column{0.44\textwidth}
@@ -486,6 +464,7 @@ Phone & +/$-$ & Camera & Rank\\
 \item Link analysis rewards popularity
 \item \textbf{EDR}: robust in simulation; \hl{\RhoEDR} vs.\ \RhoSent{} on real data
 \item \textbf{Graph prior}: helps sparse phones
+\item[] \vspace{0.2cm}\aside{Next: human gold labels and lab benchmarks}
 \end{itemize}
 \end{columns}
 \end{frame}
