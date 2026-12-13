@@ -1,0 +1,495 @@
+% Group 20 — final presentation, IT4868E Web Mining (HUST)
+% Theme: metropolis (matze/mtheme) with light frame titles and the progress bar under the title.
+% Text: Fira Sans. Formulas: Latin Modern Math (classic Computer Modern look). Icons: fontawesome5.
+% Charts: the report's own figures (../figures/*.pdf). Photos: Wikimedia Commons (figures/web/CREDITS.md, credits on the slides).
+% Build: tectonic Group20_Slide_v2.tex (alternative deck; the submitted deck is Group20_Slide.tex)
+% Every number comes from report/final_report.tex and results/ in
+% github.com/phunggiahuy159/vn-comparative-opinion-ranking (state of 13/12/2026).
+\documentclass[aspectratio=169,11pt,t]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction,sectionpage=none]{metropolis}
+
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setsansfont{FiraSans}[Extension=.otf,UprightFont=*-Book,BoldFont=*-SemiBold,
+  ItalicFont=*-BookItalic,BoldItalicFont=*-SemiBoldItalic]
+\setmathfont{latinmodern-math.otf}
+\usepackage{fontawesome5}
+\usepackage{graphicx,booktabs,array,colortbl,tikz,qrcode}
+\graphicspath{{figures/}{../figures/}}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+% ------------------------------------------------------------------ colours (one meaning each)
+\definecolor{ink}{HTML}{1F2329}
+\definecolor{muted}{HTML}{5B6470}
+\definecolor{faint}{HTML}{9AA2AD}
+\definecolor{rule}{HTML}{E2E5E9}
+\definecolor{soft}{HTML}{F3F5F7}
+\definecolor{cExp}{HTML}{D0761C}   % expectation from price and brand
+\definecolor{cQual}{HTML}{2452B5}  % latent quality; EDR (ours)
+\definecolor{cSent}{HTML}{11907A}  % sentiment
+\definecolor{cComp}{HTML}{8B3B98}  % comparisons
+\definecolor{cWarn}{HTML}{B5402C}  % problems, limitations
+
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamercolor{progress bar}{fg=cQual,bg=rule}
+\setbeamercolor{progress bar in head/foot}{fg=cQual,bg=rule}
+\setbeamercolor{alerted text}{fg=cQual}
+\setbeamercolor{page number in head/foot}{fg=faint}
+\setbeamercolor{subtitle}{fg=muted}
+\setbeamercolor{institute}{fg=muted}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{author}{size=\small}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{page number in head/foot}{size=\scriptsize}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{title separator}{\textcolor{cQual}{\rule{38mm}{0.8pt}}\par}
+
+% ------------------------------------------------------------------ helpers
+\newcommand{\Q}[1][p,a]{{\color{cQual}\theta_{#1}}}
+\newcommand{\E}[1][p,a]{{\color{cExp}\hat{e}_{#1}}}
+\newcommand{\G}[1][a]{{\color{cExp}\gamma_{#1}}}
+\newcommand{\qual}[1]{\textcolor{cQual}{#1}}
+\newcommand{\expc}[1]{\textcolor{cExp}{#1}}
+\newcommand{\sent}[1]{\textcolor{cSent}{#1}}
+\newcommand{\comp}[1]{\textcolor{cComp}{#1}}
+\newcommand{\warn}[1]{\textcolor{cWarn}{#1}}
+\newcommand{\mut}[1]{\textcolor{muted}{#1}}
+\newcommand{\cit}[1]{{\scriptsize\color{faint}#1}}
+\newcommand{\credit}[1]{{\fontsize{6.5}{8}\selectfont\color{faint}#1}}
+\newcommand{\lbl}[2][muted]{{\scriptsize\bfseries\color{#1}\addfontfeatures{LetterSpace=6}#2}}
+\newcommand{\yes}[1]{\leavevmode{\color{#1}\faCheck}}
+\newcommand{\no}{\leavevmode{\color{faint}–}}
+\newcommand{\hd}[2]{{\scriptsize\bfseries\color{#1}#2}}
+% one-line takeaway at the bottom of every content slide
+\newcommand{\takeaway}[1]{\par\vfill\noindent{\color{cQual}\rule[-0.4ex]{2.2pt}{1.2em}}\hspace{0.7em}%
+  {\bfseries #1}\par\vspace{1.2mm}}
+% a pipeline step: icon, title, detail
+\newcommand{\step}[4]{\begin{minipage}[t]{23mm}\centering
+  {\color{#1}\fontsize{22}{24}\selectfont #2}\par\vspace{1.6mm}
+  {\small\bfseries #3}\par\vspace{0.6mm}{\footnotesize\color{muted}#4}\end{minipage}}
+\newcommand{\stepgap}{\begin{minipage}[t]{5mm}\centering\vspace{3mm}{\color{faint}\faAngleRight}\end{minipage}}
+\newcommand{\bignum}[3]{\begin{minipage}[t]{33mm}{\color{#1}\fontsize{22}{24}\selectfont\bfseries #2}\par\vspace{0.8mm}{\footnotesize\color{muted}#3}\end{minipage}}
+\renewcommand{\arraystretch}{1.25}
+\tikzset{>={Stealth[length=2.4mm,width=1.8mm]}}
+\makeatletter
+\setlength{\metropolis@frametitle@padding}{1.7ex}
+\makeatother
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.6ex,leftskip=8mm,rightskip=5mm]{footline}%
+  \usebeamerfont{page number in head/foot}\hfill\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}
+% photo credits, bottom left, level with the page number
+\newcommand{\creditline}[1]{\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0pt] at ([xshift=8mm,yshift=1.9mm]current page.south west) {\credit{#1}};
+  \end{tikzpicture}}
+
+% ================================================================== 1
+\begin{document}
+\arrayrulecolor{rule}
+\begin{frame}[plain,c,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+  \begin{scope}
+    \clip ([xshift=-50mm]current page.north east) rectangle (current page.south east);
+    \node[anchor=north east,inner sep=0pt] at ([xshift=36mm]current page.north east)
+      {\includegraphics[height=\paperheight]{web/store02.jpg}};
+  \end{scope}
+  \node[anchor=south east,inner sep=1mm,fill=white,fill opacity=0.8,text opacity=1]
+    at (current page.south east) {\credit{Photo: HendrixHammer, CC0, Wikimedia Commons}};
+\end{tikzpicture}%
+\begin{minipage}{101mm}
+{\Large\bfseries Vietnamese Aspect-Based Opinion Mining\\[0.5mm] and Comparative Product Ranking\par}
+\vspace{2.5mm}
+{\color{muted}Expectation–Disconfirmation Ranking (EDR)\\for smartphones\par}
+\vspace{3.5mm}{\color{cQual}\rule{38mm}{0.8pt}}\par\vspace{3.5mm}
+{\small Phùng Gia Huy \cit{20235506}\qquad Vũ Hải An \cit{20235468}\\[0.5mm]
+Chu Xuân Minh \cit{20235527}\qquad Nguyễn Bình Anh \cit{20235470}\par}
+\vspace{3.5mm}
+{\small\color{muted}IT4868E Web Mining \,·\, Group 20\\[0.5mm]Hanoi University of Science and Technology\par}
+\end{minipage}
+\end{frame}
+
+% ================================================================== 2
+\begin{frame}{Buyer sentiment is not product quality}
+\begin{columns}[T,onlytextwidth]
+\column{0.27\textwidth}\centering
+\lbl{BUDGET PHONE}\par\vspace{1.5mm}
+\includegraphics[height=31mm,trim=150 40 200 20,clip]{web/redminote12.jpg}\par\vspace{1.8mm}
+{\small “ngon trong tầm giá”}\par\vspace{0.3mm}
+{\small\bfseries\sent{praised}}
+\column{0.29\textwidth}\centering
+\lbl{FLAGSHIP}\par\vspace{1.5mm}
+\includegraphics[height=31mm,trim=150 0 390 110,clip]{web/iphone16pro.jpg}\par\vspace{1.8mm}
+{\small “pin yếu so với giá”}\par\vspace{0.3mm}
+{\small\bfseries\warn{criticised}}
+\column{0.38\textwidth}\raggedright
+\lbl{IN OUR DATA}\par\vspace{1.5mm}
+{\fontsize{20}{22}\selectfont\bfseries\color{cExp}−0.98}\par\vspace{0.5mm}
+{\footnotesize log-odds of praise for \textbf{performance} per s.d.\ of log price, chip held fixed\par}
+\cit{GLM, 27 phones, $p=0.02$ ($\approx0.07$ Bonferroni)}\par\vspace{3mm}
+{\fontsize{20}{22}\selectfont\bfseries\color{cSent}0.82–0.90}\par\vspace{0.5mm}
+{\footnotesize positive share in the \textbf{press}, vs.\ 0.46–0.62 for buyers on the same phones\par}
+\end{columns}
+\creditline{Quotes illustrative. Photos: Maksdroider (CC BY-SA 4.0), Jakub CA (CC BY 4.0), Wikimedia Commons.}
+\takeaway{Averaging sentiment ranks value for money, not quality.}
+\end{frame}
+
+% ================================================================== 3
+\begin{frame}{Prior work has the pieces, not the combination}
+\vspace{2mm}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{62mm}*{5}{>{\centering\arraybackslash}p{14mm}}@{}}
+ & \hd{cSent}{Sentiment} & \hd{cComp}{Comparison} & \hd{cQual}{Ranking} & \hd{cExp}{Price exp.} & \hd{ink}{Vietnamese}\\
+\midrule
+Vietnamese ABSA \cit{UIT-ViSFD, PhoBERT} & \yes{cSent} & \no & \no & \no & \yes{ink}\\
+Vietnamese comparative mining \cit{ComOM} & \no & \yes{cComp} & \no & \no & \yes{ink}\\
+pRank: PageRank on comparisons & \yes{cSent} & \yes{cComp} & \yes{cQual} & \no & \no\\
+Paired comparisons \cit{Bradley–Terry} & \no & \yes{cComp} & \yes{cQual} & \no & \no\\
+Price effects in reviews & \no & \no & \no & \yes{cExp} & \no\\
+\midrule
+\rowcolor{cQual!7}\textbf{\qual{EDR (ours)}} & \yes{cSent} & \yes{cComp} & \yes{cQual} & \yes{cExp} & \yes{ink}\\
+\end{tabular}}\par\vspace{2mm}
+\cit{Phan+ 2021; Nguyen \& Nguyen 2020 \,·\, Le+ 2024 \,·\, Zhang+ 2010 \,·\, Bradley \& Terry 1952; Tkachenko \& Lauw 2014 \,·\, Li \& Hitt 2010; Oliver 1980}
+\takeaway{Gap: no ranker separates “good for the price” from good quality.}
+\end{frame}
+
+% ================================================================== 4
+\begin{frame}{From Vietnamese opinions to per-aspect rankings}
+\vspace{3mm}
+\noindent
+\step{muted}{\faGlobeAsia}{Crawl}{reviews +\\tech press}\stepgap
+\step{cSent}{\faComments}{Sentiment}{PhoBERT +\\Qwen}\stepgap
+\step{cComp}{\faBalanceScale}{Comparisons}{rules + Qwen,\\entity linking}\stepgap
+\step{cQual}{\faTrophy}{Ranking}{pRank, HITS\\vs.\ \textbf{EDR}}\stepgap
+\step{ink}{\faChartLine}{Evaluation}{Spearman $\rho$\\vs.\ spec sheets}
+\par\vspace{7mm}
+\noindent
+\bignum{cSent}{1,879}{buyer reviews}\hfill
+\bignum{cSent!55!ink}{424}{press articles, 2025–26}\hfill
+\bignum{cComp}{250}{linked comparisons}\hfill
+\bignum{cQual}{35}{ranked smartphones}
+\par\vspace{5mm}
+{\footnotesize\mut{\faShoppingCart\ thegioididong, CellphoneS \quad\textbf{·}\quad \faNewspaper\ VnExpress, GenK \quad\textbf{·}\quad
+\faBook\ UIT-ViSFD trains ABSA}}
+\takeaway{Ground truth: mAh, peak nits, camera MP, chip rank, never star ratings.}
+\end{frame}
+
+% ================================================================== 5
+\begin{frame}{Buyers rarely compare two current phones}
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\lbl{ONE REVIEW, TWO KINDS OF EVIDENCE}\par\vspace{3mm}
+{\large \sent{Pin trâu} \comp{hơn con A50}, nhưng \sent{camera chụp đêm kém}.\par}\vspace{3mm}
+{\small
+\begin{tabular}{@{}l@{\hspace{3mm}}l@{}}
+\sent{\faComment}\ \sent{\textbf{battery +}} & aspect sentiment\\
+\comp{\faBalanceScale}\ \comp{\textbf{this phone $\succ$ A50}} & comparison on battery\\
+\sent{\faComment}\ \sent{\textbf{camera −}} & aspect sentiment\\
+\end{tabular}}\par\vspace{2.5mm}
+{\footnotesize\mut{“A50” is an old phone outside the catalogue, so this edge is lost. Cues: \textit{hơn, không bằng, thua, ngang, nhất}.}}
+\column{0.42\textwidth}
+\lbl{ALL 7 USABLE COMPARISONS, REAL DATA}\par\vspace{1mm}
+\begin{tikzpicture}[x=1mm,y=0.9mm]
+  \tikzset{ph/.style={circle,fill=cQual!12,draw=cQual,line width=0.7pt,minimum size=4.6mm,inner sep=0pt},
+           nm/.style={font=\scriptsize},
+           e/.style={->,cComp,line width=1pt},
+           el/.style={font=\scriptsize\bfseries,text=cComp,fill=white,inner sep=0.6pt}}
+  \node[ph] (pm) at (21,40) {}; \node[nm,above=0.3mm of pm] {iPhone 17 Pro Max};
+  \node[ph] (xu) at (4,27) {};  \node[nm,below=0.5mm of xu] {Xiaomi 17 Ultra};
+  \node[ph] (pr) at (21,23) {}; \node[nm,right=0.8mm of pr] {17 Pro};
+  \node[ph] (i7) at (21,5) {};  \node[nm,below=0.4mm of i7] {iPhone 17};
+  \node[ph] (a) at (50,38) {};  \node[nm,above=0.3mm of a] {iPhone 16};
+  \node[ph] (b) at (50,8) {};   \node[nm,below=0.4mm of b] {16 Plus};
+  \draw[e] (pr) -- node[el,right] {S} (pm);
+  \draw[e] (pm) -- node[el,above left=-0.4mm] {C} (xu);
+  \draw[e] (i7) to[bend left=28] node[el,left] {P} (pr);
+  \draw[e] (i7) to[bend right=28] node[el,right] {C} (pr);
+  \draw[e] (a) to[bend left=20] node[el,right] {S ×2} (b);
+  \draw[e] (b) to[bend left=20] node[el,left] {S} (a);
+\end{tikzpicture}\par\vspace{0.5mm}
+{\scriptsize\mut{arrow points to the winner; S screen, C camera, P performance}}
+\end{columns}
+\takeaway{Of 250 linked comparisons, only 7 join two ranked phones on a ranked aspect.}
+\end{frame}
+
+% ================================================================== 6
+\begin{frame}{Satisfaction is quality relative to what the price promised}
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[faint,line width=0.5pt,->] (0,3) -- (76,3) node[below left,font=\scriptsize,text=muted] {price};
+  \draw[faint,line width=0.5pt,->] (0,3) -- (0,50) node[below right,font=\scriptsize,text=muted] {quality};
+  \draw[cExp,line width=1.6pt] (3,9) -- (72,43) node[right,font=\normalsize] {$\hat e$};
+  \node[anchor=north,font=\scriptsize,text=cExp,rotate=26.2] at (30,21.6) {expectation from price};
+  \foreach \x/\q/\n in {14/27/A, 60/31/B}{
+    \pgfmathsetmacro{\e}{9+(\x-3)*34/69}
+    \draw[cSent,->,line width=1.7pt] (\x,\e) -- (\x,\q);
+    \fill[cExp] (\x,\e) circle (0.9mm);
+    \fill[cQual] (\x,\q) circle (1.6mm);
+    \node[text=cQual,font=\small\bfseries,anchor=east] at (\x-2,\q) {\n};
+  }
+  \node[anchor=east,font=\footnotesize,text=cSent] at (12.6,19) {praise};
+  \node[anchor=west,font=\footnotesize,text=cSent] at (61.8,33.5) {complaints};
+  \node[anchor=north west,font=\scriptsize,text=muted,align=left] at (43,22)
+    {B is better than A,\\yet A is praised};
+\end{tikzpicture}
+\column{0.42\textwidth}
+\lbl{EXPECTATION–DISCONFIRMATION}\par\cit{Oliver 1980}\par\vspace{2.5mm}
+{\small buyers report}\par\vspace{0.6mm}
+{\Large$\displaystyle {\color{cSent}s}\;\approx\;\Q[]-\G[]\,\E[]$}\par\vspace{3.5mm}
+{\small EDR adds the expectation back}\par\vspace{0.6mm}
+{\Large$\displaystyle \Q[]\;\approx\;{\color{cSent}s}+\G[]\,\E[]$}\par\vspace{4mm}
+{\small $\gamma_a\in[0,1]$: price-relativity of aspect $a$}\par
+{\footnotesize\mut{0 = absolute judge, \;1 = “good for the price”}}
+\end{columns}
+\takeaway{EDR adds back the expectation that buyers subtracted, weighted by $\gamma$.}
+\end{frame}
+
+% ================================================================== 7
+\begin{frame}{One latent quality explains both sentiment and comparisons}
+\vspace{1.5mm}
+\begin{center}
+{\small
+\colorbox{soft}{\expc{\faTag\ price, brand}}\ \ \faLongArrowAltRight\ \
+\colorbox{cExp!12}{\expc{expectation $\hat e$}}\ \ \faLongArrowAltRight\ \
+\colorbox{cQual!10}{\qual{\textbf{quality $\theta$}}}\ \ \faLongArrowAltRight\ \
+\colorbox{cSent!12}{\sent{sentiment}}\ \ +\ \
+\colorbox{cComp!12}{\comp{comparisons}}}
+\end{center}
+\vspace{4mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\lbl[cExp]{EXPECTATION (HEDONIC PRICE CURVE)}\par\vspace{1mm}
+$\E=x_p^{\top}c_a$\par\vspace{6mm}
+\lbl[cQual]{LATENT QUALITY}\par\vspace{1mm}
+$\Q\sim\mathcal N\big(\mu_p+\E,\ \tau^2\big)$
+\column{0.52\textwidth}
+\lbl[cSent]{SENTIMENT = DISCONFIRMATION}\par\vspace{1mm}
+$P(+\mid p,a)=\sigma\big(\alpha_a(\Q-\G\,\E)+b_a\big)$\par\vspace{6mm}
+\lbl[cComp]{COMPARISONS = NOISY BRADLEY–TERRY}\par\vspace{1mm}
+$P(w\succ l)=(1-\varepsilon)\,\sigma(\theta_w-\theta_l)+\varepsilon\,\sigma(\theta_l-\theta_w)$
+\end{columns}
+\vspace{6mm}
+{\footnotesize\mut{MAP by L-BFGS; a Laplace posterior gives $P(\theta_i>\theta_j)$ and rank intervals. The Bradley–Terry term is the BPR loss of recommender systems.}}
+\takeaway{Sentiment measures $\theta-\gamma\hat e$; comparisons measure $\theta$ itself.}
+\end{frame}
+
+% ================================================================== 8
+\begin{frame}{Buyer data cannot pin down $\gamma$, so we average over it}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}\raggedright
+\lbl{WHY}\par\vspace{1.2mm}
+{\small price enters the sentiment logit only via}\par\vspace{1mm}
+\hspace*{4mm}{\Large$\alpha_a\,(1-\G)\,{\color{cExp}c_a}$}\par\vspace{1mm}
+{\small $\gamma{=}0,\,c{=}0.5$ and $\gamma{=}0.75,\,c{=}2$ fit equally well}\par\vspace{4mm}
+\lbl{HOW}\par\vspace{1.2mm}
+{\small Laplace evidence per aspect,}\par\vspace{0.6mm}
+$\log p(\mathcal D\mid\gamma)\approx-\mathcal L(\hat\theta_\gamma)-\tfrac12\log\det H_\gamma$\par\vspace{1mm}
+{\small then average rankings by $p(\gamma\mid\mathcal D)$}
+\column{0.54\textwidth}\centering
+\includegraphics[height=50mm,trim=250 0 0 0,clip]{multisource.pdf}\par\vspace{0.5mm}
+{\scriptsize\mut{simulation; grey diagonal = perfect recovery}}
+\end{columns}
+\takeaway{Point estimates of $\gamma$ are biased; averaging plus a second source fixes it.}
+\end{frame}
+
+% ================================================================== 9
+\begin{frame}{Extensions add information without adding risk}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\vspace{1mm}
+{\small
+\begin{tabular}{@{}c@{\hspace{3.5mm}}>{\raggedright\arraybackslash}p{58mm}@{}}
+{\color{cSent}\Large\faUsers} & \textbf{Buyers}: price-relative, $\gamma_b$ learned\\[4mm]
+{\color{cSent!55!ink}\Large\faNewspaper} & \textbf{Press} (EDR-MS): experts judge the device, not the deal, so $\gamma_x=0$\\[4mm]
+{\color{cComp}\Large\faRobot} & \textbf{Comparisons}: flip rate $\varepsilon$ from Dawid–Skene over rules and three Qwen models, no gold labels\\
+\end{tabular}}
+\column{0.46\textwidth}\raggedright
+\lbl[cWarn]{RELEVANCE GATE}\par\vspace{1mm}
+{\small trust the press only if it tracks buyer-only $\hat\theta$: \;$w=\sigma(\log\mathrm{BF})$}\par\vspace{3mm}
+{\small
+\begin{tabular}{@{}lr@{}}
+\multicolumn{2}{@{}l}{\scriptsize\mut{simulation where press labels are pure noise}}\\
+\midrule
+EDR, buyers only & 0.70\\
+EDR-MS, no gate & \warn{\textbf{0.51}}\\
+\rowcolor{cQual!7}EDR-MS + gate ($w=0.03$) & \qual{\textbf{0.68}}\\
+\end{tabular}}\par\vspace{2.5mm}
+{\footnotesize\mut{real data: $w$ = 0.59 camera, 0.25 battery, 0 for performance and screen}}
+\end{columns}
+\takeaway{The gate keeps the press when it helps and drops it when it is noise.}
+\end{frame}
+
+% ================================================================== 10
+\begin{frame}{Sparse phones borrow strength from their product line}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\begin{tikzpicture}[x=0.92mm,y=0.92mm]
+  % real iPhone line: node area ~ reviews, edge width ~ w_ij = exp(-|dlog p|/0.5)
+  \foreach \k/\ang/\r/\l in {a/90/66/16e,b/38.6/154/15,c/-12.9/73/16,d/-64.3/41/16 Plus,e/-115.7/51/17,f/-167.1/54/17 Pro,g/141.4/117/17 Pro Max}
+    \coordinate (\k) at ($(19,25)+(\ang:12)$);
+  \foreach \u/\v/\w in {a/b/0.41,a/c/0.41,a/d/0.33,a/e/0.30,a/f/0.25,a/g/0.21,b/c/1,b/d/0.80,b/e/0.74,b/f/0.61,b/g/0.51,c/d/0.80,c/e/0.74,c/f/0.61,c/g/0.51,d/e/0.93,d/f/0.77,d/g/0.64,e/f/0.82,e/g/0.69,f/g/0.84}
+    \draw[cQual!30,line width=0.2pt+1.2pt*\w] (\u) -- (\v);
+  \node[font=\scriptsize\bfseries,text=muted,fill=white,inner sep=0.8pt] at (19,25) {iPhone};
+  \foreach \k/\ang/\r/\l in {a/90/66/16e,b/38.6/154/15,c/-12.9/73/16,d/-64.3/41/16 Plus,e/-115.7/51/17,f/-167.1/54/17 Pro,g/141.4/117/17 Pro Max}{
+    \fill[white] (\k) circle ({0.18mm*sqrt(\r)}); \fill[cQual!15] (\k) circle ({0.18mm*sqrt(\r)});
+    \draw[cQual,line width=0.7pt] (\k) circle ({0.18mm*sqrt(\r)});
+    \node[font=\scriptsize] at ($(19,25)+(\ang:18.6)$) {\l};}
+  % real Redmi Note line
+  \foreach \k/\x/\y in {p/44/35,q/44/17,s/61/35,t/61/17} \coordinate (\k) at (\x,\y);
+  \foreach \u/\v/\w in {p/q/1,p/s/0.57,p/t/0.34,q/s/0.57,q/t/0.34,s/t/0.60}
+    \draw[cQual!30,line width=0.2pt+1.2pt*\w] (\u) -- (\v);
+  \foreach \k/\r/\l/\pos in {p/15/15 5G/above,q/10/15 Pro/below,s/43/15 Pro 5G/above,t/17/17 Pro 5G/below}{
+    \fill[white] (\k) circle ({0.18mm*sqrt(\r)}); \fill[cQual!15] (\k) circle ({0.18mm*sqrt(\r)});
+    \draw[cQual,line width=0.7pt] (\k) circle ({0.18mm*sqrt(\r)});
+    \node[\pos=1mm,font=\scriptsize] at (\k) {\l};}
+  \node[font=\scriptsize\bfseries,text=muted] at (52.5,45) {Redmi Note};
+\end{tikzpicture}\par
+{\scriptsize\mut{real graph: 35 phones, 40 edges, 9 lines; node area $\propto$ reviews}}
+\column{0.51\textwidth}\raggedright
+\vspace{1mm}
+{\small edges from \textbf{names only}, weighted by price gap: no specs, so no leakage\par}\vspace{3.5mm}
+\lbl{PRIOR ON THE RESIDUAL $\mathbf r_a=\theta_{\cdot a}-\mu-\hat e_{\cdot a}$}\par\vspace{1mm}
+$\mathbf r_a\sim\mathcal N\big(0,\ \tau^2(I+\lambda L)^{-1}\big)$\par\vspace{0.8mm}
+$L=I-D^{-1/2}WD^{-1/2}$ \;\cit{GCN normalisation}\par\vspace{3.5mm}
+\lbl{POSTERIOR MEAN = GRAPH FILTER}\par\vspace{1mm}
+$\hat{\mathbf r}_a=(\Lambda+I+\lambda L)^{-1}\Lambda\,\mathbf y_a$\par\vspace{1.2mm}
+{\small few reviews: pulled to the line\\many reviews: barely moves}
+\end{columns}
+\takeaway{A GCN-style smoothing prior, with $\lambda$ averaged by evidence.}
+\end{frame}
+
+% ================================================================== 11
+\begin{frame}{Sentiment extraction is reliable; comparisons are noisy}
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.3\textwidth}
+\lbl[cSent]{ASPECT SENTIMENT}\par\cit{UIT-ViSFD test, aspect\#polarity F1}\par\vspace{1.5mm}
+{\small
+\begin{tabular}{@{}lr@{}}
+TF-IDF + SVM & 0.71\\
+XLM-R-base & 0.80\\
+PhoBERT-base-v2 & 0.81\\
+PhoBERT-large & 0.82\\
+\rowcolor{cSent!10}XLM-R-large & \textbf{0.82}\\
+\end{tabular}}
+\column{0.37\textwidth}
+\lbl[cComp]{COMPARISONS}\par\cit{buyer text, vs.\ Qwen2.5-14B (no human gold)}\par\vspace{1.5mm}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+ & \scriptsize pair F1 & \scriptsize strict F1 & \scriptsize $\varepsilon$\\
+Rules & 0.23 & 0.07 & 0.20\\
+Qwen 3B & 0.34 & 0.17 & 0.20\\
+\rowcolor{cComp!10}Qwen 7B & \textbf{0.49} & \textbf{0.31} & \textbf{0.08}\\
+\end{tabular}}
+\column{0.28\textwidth}
+\lbl[cSent]{PRESS LABELS}\par\cit{100-sentence stratified sample}\par\vspace{1.5mm}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+ & \scriptsize recall & \scriptsize precision\\
+few-shot & 0.66 & 0.31\\
+zero-shot & 0.82 & 0.31\\
+\rowcolor{cSent!10}three-hop & \textbf{0.96} & 0.31\\
+\end{tabular}}
+\end{columns}
+\vspace{5mm}
+{\footnotesize\mut{Transformers beat TF-IDF by about 0.10 F1. Requiring the same phones, aspect and winner (strict) roughly halves comparison F1. Press reference labels come from a single annotator.}}
+\takeaway{Noise is real, so EDR models it: flip rates for edges and a gate for the press.}
+\end{frame}
+
+% ================================================================== 12
+\begin{frame}{In simulation, price-relative praise breaks sentiment and pRank, not EDR}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}\raggedright
+\lbl{EXPECTATION BIAS}\par\cit{Spearman $\rho$ vs.\ true quality; $\varepsilon=0.1$, 20 seeds}\par\vspace{1.5mm}
+{\small
+\begin{tabular}{@{}lccc@{}}
+true $\gamma$ & 0 & 0.5 & 0.8\\
+\midrule
+price only & 0.63 & 0.63 & 0.63\\
+sentiment & 0.84 & 0.78 & \warn{0.66}\\
+pRank & 0.84 & 0.78 & \warn{0.66}\\
+\rowcolor{cQual!7}\qual{\textbf{EDR}} & \textbf{0.86} & \textbf{0.83} & \textbf{0.82}\\
+\end{tabular}}\par\vspace{3mm}
+{\footnotesize\mut{PageRank 0.14 and HITS 0.10: they rank popularity. With the press as a second source, EDR-MS keeps 0.91–0.93 at every $\gamma$.}}
+\column{0.55\textwidth}
+\lbl{BREAK-EVEN WITH EXTRACTION NOISE}\par\cit{$\gamma=0.8$; mean $\pm$ s.e.}\par\vspace{0.5mm}
+\includegraphics[width=0.94\linewidth]{breakeven.pdf}
+\end{columns}
+\takeaway{EDR stays above the price baseline up to $\varepsilon=0.3$.}
+\end{frame}
+
+% ================================================================== 13
+\begin{frame}{On real phones EDR ranks closest to spec sheets, not yet significantly}
+\begin{columns}[T,onlytextwidth]
+\column{0.62\textwidth}
+\lbl{SPEARMAN $\rho$ VS.\ SPEC PROXY}\par\cit{35 phones, $\geq$10 reviews; proxies: mAh, nits, camera MP, chip rank}\par\vspace{1.5mm}
+{\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccc>{\columncolor{cQual!7}}cc@{}}
+ & \scriptsize price & \scriptsize sentiment & \scriptsize pRank & \scriptsize\qual{\textbf{EDR}} & \scriptsize EDR-MS\\
+\midrule
+Battery & $-$0.10 & 0.06 & 0.07 & 0.09 & 0.14\\
+Screen & 0.63 & 0.66 & 0.71 & 0.70 & 0.70\\
+Camera & $-$0.30 & 0.24 & 0.22 & \textbf{0.37} & 0.37\\
+Performance & \textbf{0.84} & 0.56 & 0.56 & 0.62 & 0.62\\
+\midrule
+\textbf{Mean} & 0.27 & 0.38 & 0.39 & \qual{\textbf{0.45}} & \qual{\textbf{0.46}}\\
+\end{tabular}}\par\vspace{1.5mm}
+{\scriptsize\mut{gain over sentiment, 95\% CI: EDR +0.06 [$-$0.01, 0.13]; EDR-MS +0.08 [0.00, 0.14]}}
+\column{0.34\textwidth}\raggedright
+\lbl{ABLATIONS \textnormal{(mean $\rho$)}}\par\vspace{1.5mm}
+{\small
+\begin{tabular}{@{}lr@{}}
+one $\gamma$ for all aspects & \warn{0.34}\\
+EDR-MS, no gate & \warn{0.37}\\
+no press comparisons & 0.45\\
+\end{tabular}}\par\vspace{3mm}
+{\footnotesize\mut{$\gamma$ posterior means are 0.12–0.24: most of the gain comes from the price–brand prior on phones with few reviews.}}
+\end{columns}
+\takeaway{+0.06 to +0.08 over sentiment, but every interval touches zero.}
+\end{frame}
+
+% ================================================================== 14
+\begin{frame}{Graph evidence helps only where data are thin}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\lbl{GRAPH PRIOR UNDER SPARSITY}\par\cit{half the phones thinned, 30 repetitions}\par\vspace{0.5mm}
+\includegraphics[width=\linewidth]{graph_prior.pdf}
+\column{0.46\textwidth}\raggedright
+\vspace{1mm}
+{\small
+\textbf{Graph prior}: +0.01 to +0.02 with 10–50\% of reviews kept, +0.00 on full data\par\vspace{2mm}
+\textbf{PageRank, HITS} on real edges: $\rho\le0.35$\par\vspace{2mm}
+\textbf{LLM judge} \cit{pre-registered}: 100 new edges lower EDR \warn{0.45 → 0.28}\par}\vspace{3.5mm}
+\lbl[cWarn]{LIMITATIONS}\par\vspace{0.8mm}
+{\footnotesize
+\warn{\faAngleRight}\ spec proxies are not lab tests\\
+\warn{\faAngleRight}\ 21–35 phones per aspect\\
+\warn{\faAngleRight}\ only 7 comparisons can referee $\gamma$\\
+\warn{\faAngleRight}\ extraction scored by an LLM, not humans}
+\end{columns}
+\takeaway{Head-to-head evidence must be written as a comparison.}
+\end{frame}
+
+% ================================================================== 15
+\begin{frame}{EDR separates a good phone from good value}
+\begin{columns}[T,onlytextwidth]
+\column{0.33\textwidth}\raggedright
+{\small
+\sent{\faComments}\ \textbf{Pipeline}: Vietnamese ABSA and comparison mining\par\vspace{2.5mm}
+\qual{\faTrophy}\ \textbf{Model}: one latent quality; $\gamma$ averaged, press gated\par\vspace{2.5mm}
+\faChartLine\ \textbf{Evidence}: $\rho$ 0.45–0.46 vs.\ 0.38 for sentiment\par\vspace{2.5mm}
+\warn{\faFlask}\ \textbf{Next}: human labels, lab benchmarks, more comparisons\par}
+\column{0.48\textwidth}
+\lbl{DEMO: BATTERY, RANKED BY EDR}\par\vspace{1.2mm}
+\fcolorbox{rule}{white}{\includegraphics[width=0.96\linewidth,trim=0 371 261 0,clip]{demo_ranking.png}}\par\vspace{0.6mm}
+{\scriptsize\mut{interactive demo with 90\% rank intervals}}
+\column{0.15\textwidth}\raggedright
+\lbl{\faGithub\ CODE}\par\vspace{1.2mm}
+\qrcode[height=19mm,nolink]{https://github.com/phunggiahuy159/vn-comparative-opinion-ranking}\par\vspace{1.2mm}
+{\scriptsize\mut{github.com/\\phunggiahuy159/\\vn-comparative-\\opinion-ranking}}
+\end{columns}
+\takeaway{Rank phones by latent quality, not by how pleased buyers were for the price.}
+\end{frame}
+
+\end{document}
