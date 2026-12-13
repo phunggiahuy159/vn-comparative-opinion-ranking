@@ -34,6 +34,11 @@
 \definecolor{base2}{RGB}{150,156,168}
 \definecolor{tint}{RGB}{219,234,254}     % light blue
 \definecolor{graybox}{RGB}{245,245,245}
+\colorlet{oursc}{accent}                % names used by the figures shared with the report
+\colorlet{basec}{cgray}
+\definecolor{softbg}{HTML}{F3F5F8}
+\pgfplotsset{oursbar/.style={fill=oursc, draw=none}, basebar/.style={fill=basec!70, draw=none}}
+\tikzset{flow/.style={-{Stealth[length=3.5pt]}, semithick}}
 
 % ---------------------------------------------------------------- beamer look
 \setbeamertemplate{navigation symbols}{}
@@ -134,27 +139,60 @@
 
 %==================================================================================================== 3
 \begin{frame}{Data and pipeline}
-\vspace{0.2cm}
+\vspace{0.25cm}
 \centering
-\begin{tikzpicture}[node distance=0.32cm, every node/.style={font=\scriptsize},
-  box/.style={draw=navy, fill=tint, rounded corners=2pt, align=center, minimum height=1.0cm, text width=1.9cm, inner sep=2pt},
-  arr/.style={-{Stealth[length=4pt]}, thick, navy}]
-\node[box] (a) {Crawl\\reviews, press};
-\node[box, right=of a] (b) {Aspect sentiment\\PhoBERT};
-\node[box, right=of b] (c) {Comparisons\\LLM};
-\node[box, right=of c] (d) {Comparison\\graph};
-\node[box, right=of d, draw=accent, very thick, fill=white] (e) {\textbf{Ranking}\\\textbf{EDR}};
-\node[box, right=of e] (f) {Evaluate\\vs.\ spec sheets};
-\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
-\end{tikzpicture}
+\resizebox{!}{6.3cm}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize}, node distance=0.25cm,
+  src/.style={draw, rounded corners=2pt, fill=softbg, align=center, text width=2.1cm, minimum height=0.8cm},
+  nlp/.style={draw, align=center, text width=2.25cm, minimum height=0.7cm},
+  obs/.style={draw, align=center, text width=2.2cm, minimum height=0.7cm, fill=gray!12},
+  core/.style={draw=oursc, very thick, align=center, text width=2.3cm, minimum height=1.0cm},
+  ext/.style={draw=oursc, dashed, align=center, text width=2.3cm, minimum height=0.75cm},
+  outb/.style={draw, align=center, text width=2.2cm, minimum height=0.75cm},
+  grp/.style={font=\scriptsize\bfseries, text=oursc}]
+% sources
+\node[src] (br) {Buyer reviews\\thegioididong, CellphoneS};
+\node[src, below=of br] (pr) {Press articles\\VnExpress, GenK};
+\node[src, below=of pr] (cat) {Catalogue\\price, brand, specs};
+% NLP
+\node[nlp, right=0.5cm of br, yshift=0.35cm] (absa) {Aspect sentiment\\PhoBERT (buyers)};
+\node[nlp, below=0.15cm of absa] (cmp) {Comparative extraction\\rules + LLM};
+\node[nlp, below=0.15cm of cmp] (psent) {Press opinions\\LLM, one phone per sentence};
+\node[nlp, below=0.15cm of psent] (link) {Entity linking, spam filter,\\\(\varepsilon\) by Dawid--Skene};
+% observations
+\node[obs, right=0.5cm of absa, yshift=-0.1cm] (o1) {Buyer counts \(n^\pm_{p,a,b}\)};
+\node[obs, below=0.15cm of o1] (o2) {Comparisons \(S_w\succ S_l\), \(\varepsilon_k\)};
+\node[obs, below=0.15cm of o2] (o3) {Press counts \(n^\pm_{p,a,x}\)};
+\node[obs, below=0.15cm of o3] (o4) {Metadata \(\mathbf x_p\);\\product-line graph};
+% model
+\node[core, right=0.55cm of o2, yshift=0.1cm] (edr) {\textbf{Core EDR}\\expectation, quality,\\sentiment, comparisons};
+\node[ext, below=0.3cm of edr] (gp) {+ graph prior\\(EDR + graph)};
+\node[ext, below=0.2cm of gp] (ms) {+ press source, gate\\(EDR-MS)};
+\node[outb, right=0.5cm of edr, yshift=0.2cm] (rank) {Per-aspect ranking by \(\theta\), rank intervals};
+\node[outb, below=0.2cm of rank] (val) {Value \(\theta-\hat e\)\\(not evaluated)};
+\node[outb, below=0.45cm of val, fill=softbg] (ev) {Evaluation vs.\ spec-sheet proxies};
+% arrows
+\draw[flow] (br.east) -- (absa.west); \draw[flow] (br.east) -- (cmp.west);
+\draw[flow] (pr.east) -- (cmp.west); \draw[flow] (pr.east) -- (psent.west);
+\draw[flow] (cat.east) -- (link.west);
+\draw[flow] (absa.east) -- (o1.west); \draw[flow] (cmp.east) -- (o2.west); \draw[flow] (psent.east) -- (o3.west); \draw[flow] (link.east) -- (o4.west);
+\draw[flow] (o1.east) -- (edr.west); \draw[flow] (o2.east) -- (edr.west); \draw[flow] (o4.east) -- (edr.west);
+\draw[flow, dashed] (o4.east) -- (gp.west); \draw[flow, dashed] (o3.east) -- (ms.west);
+\draw[flow] (edr.east) -- (rank.west); \draw[flow] (edr.east) -- (val.west);
+\draw[flow, dashed] (gp.east) -- (rank.west); \draw[flow, dashed] (ms.east) -- (rank.west);
+\draw[flow] (rank.east) -- ++(0.3,0) |- (ev.east);
+\coordinate (low) at ([yshift=-0.3cm]link.south);
+\draw[flow, dotted] (cat.south) |- (low -| o4.east) -| (ev.south);
+\node[font=\tiny, text=gray, anchor=north] at (low -| o4.south) {spec sheets: evaluation only};
+% group labels
+\node[grp, above=0.05cm of br] {Sources};
+\node[grp, above=0.05cm of absa] {Opinion mining};
+\node[grp, above=0.05cm of o1, yshift=0.15cm] {Observations};
+\node[grp, above=0.05cm of edr, yshift=0.65cm] {Ranking model};
+\node[grp, above=0.05cm of rank] {Outputs};
+\end{tikzpicture}}
 
-\vspace{0.9cm}
-\begin{columns}[T,onlytextwidth]
-\column{0.24\textwidth}\centering\stat{\NReviews}{buyer reviews}
-\column{0.24\textwidth}\centering\stat{\NProducts}{phones}
-\column{0.24\textwidth}\centering\stat{1{,}698}{press articles}
-\column{0.24\textwidth}\centering\stat{11{,}122}{labelled comments\\(ABSA training)}
-\end{columns}
+
 
 \end{frame}
 
@@ -359,29 +397,9 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
 %==================================================================================================== 11
 \begin{frame}{Exp.\ 3: ranking \NFitted{} real phones}
 \vspace{0.1cm}
-\begin{columns}[T,onlytextwidth]
-\column{0.47\textwidth}
-\hd{Mean Spearman $\rho$ vs.\ spec sheets}\\[2pt]
-\begin{tikzpicture}
-\begin{axis}[hbars, width=3.8cm, height=3.0cm, xmax=0.6, ytick={0,...,5},
-  yticklabels={EDR + graph, EDR, pRank, Sentiment, {EDR, one $\gamma$}, Price only}]
-\addplot[ours, bar shift=0pt] coordinates {(\RhoGraph,0) (\RhoEDR,1)};
-\addplot[other, bar shift=0pt] coordinates {(\RhopRank,2) (\RhoSent,3) (\RhoOne,4) (\RhoPrice,5)};
-\end{axis}
-\end{tikzpicture}
-\column{0.5\textwidth}
-\hd{Per aspect}\\[2pt]
-\begin{tikzpicture}
-\begin{axis}[hbars, width=3.6cm, height=2.8cm, xmax=0.8, bar width=5.5pt, ytick={0,...,3},
-  yticklabels={Battery, Screen, Camera, Performance},
-  legend style={font=\tiny, draw=none, at={(0.5,-0.2)}, anchor=north, legend columns=2}, legend cell align=left]
-\addplot[ours] coordinates {(\AspEDRBat,0) (\AspEDRScr,1) (\AspEDRCam,2) (\AspEDRPerf,3)};
-\addplot[second] coordinates {(\AspSentBat,0) (\AspSentScr,1) (\AspSentCam,2) (\AspSentPerf,3)};
-\legend{EDR, Sentiment}
-\end{axis}
-\end{tikzpicture}
-\end{columns}
-\vspace{0.3cm}
+\centering
+\resizebox{0.93\linewidth}{!}{\input{../report/tables/fig_real_mean}}
+\vspace{0.1cm}
 \begin{itemize}\small
 \item EDR best on every aspect; gain over sentiment \RhoEDRDiff, 95\% CI \RhoEDRCI: \textbf{promising, not yet significant}
 \end{itemize}
