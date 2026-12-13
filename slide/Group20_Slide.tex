@@ -228,15 +228,12 @@ P(+\mid p,a) &= \sigma\big(\alpha_a(\theta_{p,a}-{\color{accent}\gamma_a}\,\hat 
 P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(\theta_B-\theta_A) && \text{comparisons}
 \end{align*}
 \vspace{0.2cm}
-\begin{center}
-\begin{tikzpicture}
-\node[anchor=east, font=\small\bfseries, text=navy] at (-0.3,0) {Price-relativity $\gamma_a$};
-\shade[left color=base, right color=accent, rounded corners=1.5pt] (0,-0.09) rectangle (7,0.09);
-\foreach \x/\v in {0/0, 7/1} {\fill[navy] (\x,0) circle (2.2pt); \node[font=\scriptsize, above=2pt] at (\x,0.05) {$\v$};}
-\node[font=\footnotesize, text=soft, below=3pt, anchor=north west] at (-0.1,-0.05) {judged absolutely};
-\node[font=\footnotesize, text=soft, below=3pt, anchor=north east] at (7.1,-0.05) {judged ``for the price''};
-\end{tikzpicture}
-\end{center}
+\vspace{0.25cm}
+\hd{Price-relativity} ${\color{accent}\gamma_a}\in[0,1]$
+\begin{itemize}\small
+\item $\gamma=0$: judged absolutely
+\item $\gamma=1$: judged ``for the price''
+\end{itemize}
 \end{frame}
 
 %==================================================================================================== 7
