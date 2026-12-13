@@ -25,6 +25,7 @@
 \definecolor{base}{HTML}{C9CED6}
 \definecolor{base2}{HTML}{9CA3AF}
 \definecolor{tint}{HTML}{EEF2F8}
+\definecolor{warm}{HTML}{C2410C}
 
 % ---------------------------------------------------------------- beamer look
 \setbeamertemplate{navigation symbols}{}
@@ -54,6 +55,9 @@
 \newcommand{\hl}[1]{\textcolor{accent}{\textbf{#1}}}
 \newcommand{\stat}[2]{{\color{accent}\fontsize{22}{24}\selectfont\bfseries #1}\\[2pt]{\small #2}}
 \newcommand{\vn}[1]{\textit{“#1”}}
+\newcommand{\hd}[1]{{\color{accent}\bfseries #1}}     % inline heading (blue)
+\newcommand{\hdw}[1]{{\color{warm}\bfseries #1}}      % inline heading (orange)
+\newcommand{\aside}[1]{{\scriptsize\color{soft}#1}}
 \pgfplotsset{
   every axis/.append style={/pgf/number format/assume math mode=true},
   hbars/.style={xbar, scale only axis, bar width=7pt, xmin=0, axis x line*=bottom, axis y line*=left,
@@ -100,76 +104,74 @@
 %==================================================================================================== 2
 \section{Problem}
 \begin{frame}{Which phone has the best battery?}
-Reviews answer this only implicitly. They carry three kinds of signal:
-\vspace{0.3cm}
+\vspace{0.2cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.31\textwidth}
 \begin{block}{Aspect opinion}
-\vn{pin trâu nhưng camera chụp đêm kém}\\[2pt]{\scriptsize\color{soft}strong battery, weak night photos}
+\vn{pin trâu nhưng camera chụp đêm kém}\\[2pt]\aside{strong battery, weak night photos}
 \end{block}
 \column{0.31\textwidth}
 \begin{block}{Comparison}
-\vn{pin trâu hơn con A50}\\[2pt]{\scriptsize\color{soft}battery lasts longer than the A50}
+\vn{pin trâu hơn con A50}\\[2pt]\aside{battery lasts longer than the A50}
 \end{block}
 \column{0.31\textwidth}
 \begin{block}{Expectation}
-\vn{ngon trong tầm giá}\\[2pt]{\scriptsize\color{soft}good for the price}
+\vn{ngon trong tầm giá}\\[2pt]\aside{good for the price}
 \end{block}
 \end{columns}
-\vspace{0.45cm}
+\vspace{0.7cm}
 \begin{itemize}
-\item Averaging sentiment ranks \emph{which phone pleased its buyers for what they paid}, not \emph{which phone is best}.
-\item \textbf{Goal:} per-aspect rankings (battery, camera, performance, screen) that agree with objective specifications.
-\item \textbf{Course topics used:} opinion mining (aspects, comparatives, spam), link analysis (PageRank, HITS), web crawling.
+\item \hdw{Problem:} average sentiment rewards ``good for the price'', not ``best''.
+\item \hd{Goal:} per-aspect rankings that agree with spec sheets.
 \end{itemize}
 \end{frame}
 
 %==================================================================================================== 3
 \begin{frame}{Data and pipeline}
+\vspace{0.2cm}
 \centering
 \begin{tikzpicture}[node distance=0.32cm, every node/.style={font=\scriptsize},
   box/.style={draw=navy, fill=tint, rounded corners=2pt, align=center, minimum height=1.0cm, text width=1.9cm, inner sep=2pt},
   arr/.style={-{Stealth[length=4pt]}, thick, navy}]
-\node[box] (a) {Crawl + filter\\reviews, press};
+\node[box] (a) {Crawl\\reviews, press};
 \node[box, right=of a] (b) {Aspect sentiment\\PhoBERT};
-\node[box, right=of b] (c) {Comparisons\\+ entity linking};
-\node[box, right=of c] (d) {Per-aspect\\comparison graph};
-\node[box, right=of d, draw=accent, very thick, fill=white] (e) {\textbf{Ranking}\\PageRank, pRank\\\textbf{EDR}};
-\node[box, right=of e] (f) {Evaluation\\vs.\ spec sheets};
+\node[box, right=of b] (c) {Comparisons\\LLM};
+\node[box, right=of c] (d) {Comparison\\graph};
+\node[box, right=of d, draw=accent, very thick, fill=white] (e) {\textbf{Ranking}\\\textbf{EDR}};
+\node[box, right=of e] (f) {Evaluate\\vs.\ spec sheets};
 \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
 \end{tikzpicture}
 
-\vspace{0.55cm}
+\vspace{0.9cm}
 \begin{columns}[T,onlytextwidth]
-\column{0.24\textwidth}\centering\stat{\NReviews}{buyer reviews of \NProducts{} phones\\thegioididong, CellphoneS}
-\column{0.24\textwidth}\centering\stat{1{,}698}{press articles\\VnExpress (\NVnECrawled), GenK (\NGenKCrawled)}
-\column{0.24\textwidth}\centering\stat{11{,}122}{labelled comments\\UIT-ViSFD (ABSA training)}
-\column{0.24\textwidth}\centering\stat{4}{proxies: mAh, peak nits,\\camera MP, chip benchmark rank}
+\column{0.24\textwidth}\centering\stat{\NReviews}{buyer reviews}
+\column{0.24\textwidth}\centering\stat{\NProducts}{phones}
+\column{0.24\textwidth}\centering\stat{1{,}698}{press articles}
+\column{0.24\textwidth}\centering\stat{11{,}122}{labelled comments\\(ABSA training)}
 \end{columns}
 
-\vspace{0.5cm}
-\raggedright\footnotesize\color{soft}
-Crawlers follow robots.txt with an identifying user agent and 5\,s between pages; no reviewer names are stored, and only code and
-derived statistics are published.
+\vspace{0.8cm}
+\aside{thegioididong, CellphoneS, VnExpress, GenK \textbar{} robots.txt, 5\,s delay, no reviewer names}
 \end{frame}
 
 %==================================================================================================== 4
 \section{Opinion mining}
-\begin{frame}{Opinion mining: aspect sentiment and comparisons}
+\begin{frame}{Opinion mining}
+\vspace{0.1cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-\textbf{Aspect sentiment} \hfill{\scriptsize micro-F1, UIT-ViSFD test}\\[2pt]
+\hd{Aspect sentiment} \hfill\aside{micro-F1}\\[2pt]
 \begin{tikzpicture}
 \begin{axis}[hbars, width=3.4cm, height=3.0cm, xmax=1, ytick={0,...,4},
-  yticklabels={TF-IDF + SVM, XLM-R-base, PhoBERT-base-v2 (used), PhoBERT-large, XLM-R-large}]
+  yticklabels={TF-IDF + SVM, XLM-R-base, PhoBERT-base (used), PhoBERT-large, XLM-R-large}]
 \addplot[other, bar shift=0pt] coordinates {(0.713,0) (0.800,1) (0.820,3) (0.822,4)};
 \addplot[ours, bar shift=0pt] coordinates {(0.814,2)};
 \end{axis}
 \end{tikzpicture}
 \column{0.48\textwidth}
-\textbf{Comparative extraction} \hfill{\scriptsize F1 vs.\ 14B}\\[2pt]
+\hdw{Comparison extraction} \hfill\aside{F1 vs.\ 14B}\\[2pt]
 \begin{tikzpicture}
-\begin{axis}[hbars, width=4.2cm, height=3.0cm, xmax=1, bar width=6pt, ytick={0,...,2},
+\begin{axis}[hbars, width=4.0cm, height=3.0cm, xmax=1, bar width=6pt, ytick={0,...,2},
   yticklabels={Rules, Qwen2.5-3B, Qwen2.5-7B},
   legend style={font=\tiny, draw=none, at={(0.98,0.98)}, anchor=north east}, legend cell align=left]
 \addplot[second] coordinates {(0.23,0) (0.34,1) (0.49,2)};
@@ -178,86 +180,85 @@ derived statistics are published.
 \end{axis}
 \end{tikzpicture}
 \end{columns}
-\vspace{0.2cm}
+\vspace{0.3cm}
 \begin{itemize}\small
-\item PhoBERT beats TF-IDF by about 0.10; larger encoders add little. Press sentences are labelled by Qwen2.5-7B.
-\item Rules are precise but find few comparisons and none in press prose. Strict F1 (same phones, aspect, winner) is 0.31 for the 7B.
-\item No human gold set yet, so extraction is scored against the strongest LLM.
+\item PhoBERT: \hl{+0.10} over TF-IDF; bigger encoders add little.
+\item Rules miss most comparisons; the LLM finds them.
 \end{itemize}
 \end{frame}
 
 %==================================================================================================== 5
-\begin{frame}{The comparison graph and link-analysis baselines}
+\begin{frame}{Comparison graph and link-analysis baselines}
+\vspace{0.1cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.5\textwidth}
-\textbf{Head-to-head evidence is scarce}\\[6pt]
+\hd{Head-to-head evidence is scarce}\\[6pt]
 \begin{tikzpicture}[every node/.style={font=\small}, lvl/.style={fill=accent, text=white, align=center, minimum height=0.75cm, rounded corners=2pt}]
-\node[lvl, minimum width=6.2cm] (a) {\textbf{\NLinkedComps} linked comparisons};
-\node[lvl, minimum width=4.4cm, fill=accent!70, below=0.18cm of a] (b) {\textbf{\NEdgesCatCat} between two catalogue phones};
+\node[lvl, minimum width=6.2cm] (a) {\textbf{\NLinkedComps} comparisons};
+\node[lvl, minimum width=4.4cm, fill=accent!70, below=0.18cm of a] (b) {\textbf{\NEdgesCatCat} between two phones};
 \node[lvl, minimum width=2.6cm, fill=navy, below=0.18cm of b] (c) {\textbf{\GammaUsable} usable};
 \end{tikzpicture}\\[6pt]
-{\small Buyers compare with their \emph{previous} phone or a \emph{brand} (\NEdgesCatCatBuyer{} of \NBuyerComps{} links two current phones);
-almost all usable edges come from the press, mostly iPhone vs.\ iPhone.}
+\aside{Buyers compare with their old phone, not current ones.}
 \column{0.46\textwidth}
-\textbf{Baselines from link analysis}
+\hd{Baselines}
 \begin{itemize}\small
-\item \textbf{PageRank, HITS} on the per-aspect comparison graph.
-\item \textbf{pRank} (Zhang et al., 2010): PageRank weighted by each phone's ratio of positive to negative mentions; the proposal's baseline.
+\item PageRank, HITS on the graph
+\item pRank: PageRank $\times$ sentiment
 \end{itemize}
-\vspace{0.25cm}
-\begin{block}{Two failure modes}
-\small Popular phones collect more edges whatever their quality.\\[3pt]
-Node weights inherit price-relative praise: a cheap phone that is ``good for the price'' outranks a better flagship.
-\end{block}
+\vspace{0.3cm}
+\hdw{Two failure modes}
+\begin{itemize}\small
+\item Popular $\neq$ good
+\item ``Good for the price'' beats a better flagship
+\end{itemize}
 \end{columns}
 \end{frame}
 
 %==================================================================================================== 6
 \section{EDR model}
 \begin{frame}{EDR: Expectation--Disconfirmation Ranking}
-{\small Consumer theory (Oliver, 1980): satisfaction is performance \emph{relative to expectation}. EDR separates what buyers
-\emph{expect}, what the phone \emph{is}, and what they \emph{say}.}
-\vspace{0.25cm}
-\begin{align*}
-\hat e_{p,a} &= \mathbf{x}_p^{\top}\mathbf{c}_a && \text{expectation from price and brand}\\
-\theta_{p,a} &\sim \mathcal N(\mu_p + \hat e_{p,a},\,\tau^2) && \text{latent quality}\\
-P(+\mid p,a) &= \sigma\big(\alpha_a(\theta_{p,a}-{\color{accent}\gamma_a}\,\hat e_{p,a}) + b_a\big) && \text{sentiment vs.\ expectation}\\
-P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(\theta_B-\theta_A) && \text{noisy comparisons}
-\end{align*}
 \vspace{0.1cm}
-\begin{block}{Price-relativity index ${\gamma_a\in[0,1]}$}
-\small $\gamma=0$: buyers judge absolutely. \quad $\gamma=1$: buyers judge ``for the price''.
-\quad $\varepsilon$: rate at which an extractor reverses a comparison.
+\hd{Idea} (Oliver, 1980): satisfaction = performance $-$ expectation.
+\vspace{0.3cm}
+\begin{align*}
+\hat e_{p,a} &= \mathbf{x}_p^{\top}\mathbf{c}_a && \text{expectation (price, brand)}\\
+\theta_{p,a} &\sim \mathcal N(\mu_p + \hat e_{p,a},\,\tau^2) && \text{true quality}\\
+P(+\mid p,a) &= \sigma\big(\alpha_a(\theta_{p,a}-{\color{accent}\gamma_a}\,\hat e_{p,a}) + b_a\big) && \text{sentiment}\\
+P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(\theta_B-\theta_A) && \text{comparisons}
+\end{align*}
+\vspace{0.2cm}
+\begin{block}{Price-relativity ${\gamma_a\in[0,1]}$}
+\small $\gamma=0$: judged absolutely \qquad $\gamma=1$: judged ``for the price''
 \end{block}
 \end{frame}
 
 %==================================================================================================== 7
 \begin{frame}{Fitting EDR}
-\textbf{Joint optimisation.} For a given $\gamma$, one log posterior over all parameters, maximised with L-BFGS:
+\vspace{0.1cm}
+\hd{Joint MAP} (L-BFGS), Laplace intervals for ranks:
 \[
 \sum_{p,a}\big[n^+_{p,a}\log P(+) + n^-_{p,a}\log P(-)\big] \;+\; \sum_{(A,B)}\log P(A\succ B) \;+\; \log p(\theta,\mu)
 \]
-{\small Sentiment counts and comparisons share one quality $\theta$; a Gaussian (Laplace) approximation gives rank intervals.}
-
-\vspace{0.15cm}
+\vspace{0.2cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-\begin{block}{Why $\gamma$ is hard to learn}
-\small Sentiment alone sees only the product $\alpha(1-\gamma)c$, so any $\gamma$ fits. Comparisons pin down $\theta$,
-but choosing $\gamma$ needs ${\geq}15$ usable ones; we have \GammaUsable.
-\end{block}
+\hdw{Problem}
+\begin{itemize}\small
+\item Sentiment alone cannot identify $\gamma$
+\item Needs ${\geq}15$ comparisons; we have \hl{\GammaUsable}
+\end{itemize}
 \column{0.48\textwidth}
-\begin{block}{What we do}
-\small Fit $\gamma\in\{0,0.2,\dots,1\}$ per aspect and average the rankings by evidence. $\varepsilon$ comes from
-the disagreement of four extractors.
-\end{block}
+\hd{Solution}
+\begin{itemize}\small
+\item Grid $\gamma\in\{0,0.2,\dots,1\}$ per aspect
+\item Average rankings by evidence
+\end{itemize}
 \end{columns}
-\vspace{0.1cm}
-{\scriptsize\color{soft}Details (model averaging, Dawid--Skene, the press-based EDR-MS) are in the report appendices.}
 \end{frame}
 
 %==================================================================================================== 8
 \begin{frame}{Graph prior over product lines}
+\vspace{0.1cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.42\textwidth}
 \centering
@@ -273,25 +274,23 @@ the disagreement of four extractors.
 \node[ph2] (s3) at (3.0,0) {}; \node[lab, below=0.05cm of s3] {Galaxy A17 5G};
 \draw[ed, line width=1.2pt] (s1) -- (s2); \draw[ed, line width=2pt] (s2) -- (s3);
 \end{tikzpicture}\\[4pt]
-{\scriptsize Same brand and line, read from the name; thicker edge = closer price. No specification enters the graph.}
+\aside{Edges: same brand and line; thicker = closer price}
 \column{0.54\textwidth}
-{\small\textbf{Idea.} Siblings share engineering: how far one phone sits above its price expectation says something about the others.}
-\vspace{0.05cm}
+\hd{Idea:} siblings share engineering.
 \[
 \mathbf r = \theta - \mu - \hat e \;\sim\; \mathcal N\big(\mathbf 0,\ \tau^2 (I+\lambda L)^{-1}\big)
 \]
-\vspace{-0.1cm}
 \begin{itemize}\small
-\item $L$: normalised graph Laplacian, as in a GCN layer.
-\item Posterior mean $(\Lambda+I+\lambda L)^{-1}\Lambda\mathbf y$: a graph filter like label propagation.
-\item Few reviews $\Rightarrow$ pulled towards the line; many reviews $\Rightarrow$ barely moves. $\lambda$ is averaged by evidence.
+\item $L$: graph Laplacian, like label propagation
+\item Few reviews $\Rightarrow$ pulled towards siblings
+\item Many reviews $\Rightarrow$ barely moves
 \end{itemize}
 \end{columns}
 \end{frame}
 
 %==================================================================================================== 9
 \section{Experiments}
-\begin{frame}{Experiment 1: does EDR fix price-relative praise? (simulation)}
+\begin{frame}{Exp.\ 1: simulation}
 \begin{columns}[T,onlytextwidth]
 \column{0.58\textwidth}
 \begin{tikzpicture}
@@ -308,33 +307,35 @@ the disagreement of four extractors.
 \end{axis}
 \end{tikzpicture}
 \column{0.39\textwidth}
-{\scriptsize 40 phones, 6 brands, 300 comparisons per aspect, 20 seeds, extraction error $\varepsilon=0.1$.}
+\vspace{0.5cm}
 \begin{itemize}\small
-\item \textbf{PageRank} measures popularity: \hl{0.14} at every $\gamma$.
-\item \textbf{pRank} follows sentiment: \hl{0.84 $\to$ 0.66} as praise becomes price-relative.
-\item \textbf{EDR} stays at \hl{0.82} or above.
-\item Ablation: fixing $\gamma=0$ drops EDR to 0.68 at $\gamma=0.8$.
-\item Break-even: EDR beats price up to $\varepsilon\approx0.3$.
+\item PageRank: \hl{0.14} (popularity)
+\item pRank: \hl{0.84 $\to$ 0.66}
+\item EDR: \hl{$\geq$0.82} at every $\gamma$
 \end{itemize}
+\vspace{0.4cm}
+\aside{40 phones, 300 comparisons, 20 seeds}
 \end{columns}
 \end{frame}
 
 %==================================================================================================== 10
-\begin{frame}{Experiment 2: do Vietnamese buyers judge ``for the price''?}
+\begin{frame}{Exp.\ 2: do buyers judge ``for the price''?}
+\vspace{0.1cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.47\textwidth}
-\textbf{Direct test on real reviews}\\[3pt]
-{\small Regress each phone's positive share on its spec proxy and log price.}
+\hd{Real reviews}
 \begin{itemize}\small
-\item \textbf{Performance:} at the same chip, one s.d.\ more log price lowers praise (coefficient \hl{\PerfPriceCoef}, $p=0.02$; about 0.07 after
-correcting for four aspects).
-\item Battery, camera, screen: no clear price effect.
-\item $\Rightarrow$ each aspect gets its own $\gamma$.
+\item Performance: pricier $\Rightarrow$ less praise\\\aside{(coef.\ \PerfPriceCoef, $p=0.02$)}
+\item Other aspects: no clear effect
+\item $\Rightarrow$ one $\gamma$ per aspect
 \end{itemize}
-\vspace{0.15cm}
-\textbf{Loss aversion} (UIT-ViSFD): a negative mention costs up to \hl{2.7$\times$} the stars a positive one adds.
+\vspace{0.2cm}
+\hdw{Loss aversion}
+\begin{itemize}\small
+\item A complaint costs \hl{2.7$\times$} a compliment
+\end{itemize}
 \column{0.5\textwidth}
-\textbf{Press vs.\ buyers} \hfill{\scriptsize positive share, same phones}\\[2pt]
+\hd{Press vs.\ buyers} \hfill\aside{positive share}\\[2pt]
 \begin{tikzpicture}
 \begin{axis}[hbars, width=4.6cm, height=3.4cm, xmax=1, bar width=6pt, ytick={0,...,3},
   yticklabels={Battery, Camera, Performance, Screen},
@@ -342,18 +343,18 @@ correcting for four aspects).
 % values: report/tables/findings.tex (results/price_relativity.json)
 \addplot[ours] coordinates {(0.90,0) (0.89,1) (0.82,2) (0.90,3)};
 \addplot[second] coordinates {(0.46,0) (0.53,1) (0.48,2) (0.62,3)};
-\legend{{Press (VnExpress, GenK)}, Buyers}
+\legend{Press, Buyers}
 \end{axis}
-\end{tikzpicture}\\
-{\scriptsize The press is far more positive, so it needs its own offset; it cannot be pooled with buyers.}
+\end{tikzpicture}
 \end{columns}
 \end{frame}
 
 %==================================================================================================== 11
-\begin{frame}{Experiment 3: ranking \NFitted{} real phones against spec sheets}
+\begin{frame}{Exp.\ 3: ranking \NFitted{} real phones}
+\vspace{0.1cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.47\textwidth}
-\textbf{Mean Spearman $\rho$ over four aspects}\\[2pt]
+\hd{Mean Spearman $\rho$ vs.\ spec sheets}\\[2pt]
 \begin{tikzpicture}
 \begin{axis}[hbars, width=3.8cm, height=3.0cm, xmax=0.6, ytick={0,...,5},
   yticklabels={EDR + graph, EDR, pRank, Sentiment, {EDR, one $\gamma$}, Price only}]
@@ -362,10 +363,10 @@ correcting for four aspects).
 \end{axis}
 \end{tikzpicture}
 \column{0.5\textwidth}
-\textbf{Per aspect} \hfill{\scriptsize $n$ = 21--35 phones per aspect}\\[2pt]
+\hd{Per aspect}\\[2pt]
 \begin{tikzpicture}
 \begin{axis}[hbars, width=3.6cm, height=2.8cm, xmax=0.8, bar width=5.5pt, ytick={0,...,3},
-  yticklabels={Battery (mAh), Screen (nits), Camera (MP), Performance (chip)},
+  yticklabels={Battery, Screen, Camera, Performance},
   legend style={font=\tiny, draw=none, at={(0.5,-0.2)}, anchor=north, legend columns=2}, legend cell align=left]
 \addplot[ours] coordinates {(\AspEDRBat,0) (\AspEDRScr,1) (\AspEDRCam,2) (\AspEDRPerf,3)};
 \addplot[second] coordinates {(\AspSentBat,0) (\AspSentScr,1) (\AspSentCam,2) (\AspSentPerf,3)};
@@ -373,30 +374,29 @@ correcting for four aspects).
 \end{axis}
 \end{tikzpicture}
 \end{columns}
-\vspace{0.1cm}
-\begin{block}{}
-\small EDR \hl{\RhoEDR} vs.\ sentiment \RhoSent{} and pRank \RhopRank; it is at least as good on every aspect and gains most on camera.
-Gain over sentiment \RhoEDRDiff, 95\% CI \RhoEDRCI: \textbf{consistent with the simulation, not yet established.}
-\end{block}
+\vspace{0.3cm}
+\begin{itemize}\small
+\item EDR best on every aspect; gain over sentiment \RhoEDRDiff, 95\% CI \RhoEDRCI: \hdw{promising, not yet significant}
+\end{itemize}
 \end{frame}
 
 %==================================================================================================== 12
 \begin{frame}{Ablations and a case study}
+\vspace{0.1cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.46\textwidth}
-\textbf{EDR mean $\rho$ under each change}\\[2pt]
+\hd{EDR mean $\rho$ under each change}\\[2pt]
 \begin{tikzpicture}
 \begin{axis}[hbars, width=2.6cm, height=3.4cm, xmax=0.6, ytick={0,...,5},
-  yticklabels={EDR (full), {One $\gamma$, all aspects}, No press comparisons, + press sentiment (EDR-MS), Opinion spam removed, + LLM-judge comparisons}]
+  yticklabels={EDR (full), {One $\gamma$, all aspects}, No press comparisons, + press sentiment, Spam removed, + LLM-judge comparisons}]
 % no press comparisons: results/press_ablation.json (per-aspect row); spam removed: results/real_eval_clean.json
 \addplot[ours, bar shift=0pt] coordinates {(\RhoEDR,0)};
 \addplot[other, bar shift=0pt] coordinates {(\RhoOne,1) (0.45,2) (\RhoMS,3) (0.44,4)};
 \addplot[second, bar shift=0pt] coordinates {(\LlmWith,5)};
 \end{axis}
-\end{tikzpicture}\\
-{\scriptsize LLM judge: Qwen2.5-14B compares two phones from separate press text; pre-registered test, \LlmDiffCI.}
+\end{tikzpicture}
 \column{0.51\textwidth}
-\textbf{Camera case: largest rank moves}\\[4pt]
+\hdw{Camera: largest rank moves}\\[4pt]
 {\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -406,63 +406,52 @@ Phone & +/$-$ & Camera & Rank\\
 \CaseDownName & \CaseDownPos/\CaseDownNeg & \CaseDownMP\,MP & \CaseDownFrom{} $\to$ \hl{\CaseDownTo}\\
 \bottomrule
 \end{tabular}}\\[3pt]
-{\scriptsize Rank among \CaseN{} phones: sentiment $\to$ EDR.}
+\aside{Rank among \CaseN{} phones: sentiment $\to$ EDR}
 \begin{itemize}\footnotesize
-\item \textbf{No mentions, no comparisons}: EDR falls back on price and brand and moves the 200\,MP phone up.
-\item \textbf{Mixed praise at a flagship price}, and it loses both of its camera comparisons: it moves down.
-\item Megapixels say little about photo quality; a lab benchmark would settle it.
+\item No reviews: price prior lifts it
+\item Mixed praise, lost both comparisons
 \end{itemize}
 \end{columns}
 \end{frame}
 
 %==================================================================================================== 13
-\begin{frame}{Experiment 4: graph prior when reviews are sparse}
+\begin{frame}{Exp.\ 4: graph prior when reviews are sparse}
+\vspace{0.1cm}
 \begin{columns}[T,onlytextwidth]
-\column{0.52\textwidth}
+\column{0.55\textwidth}
 \centering
-\includegraphics[width=\linewidth]{graph_prior.pdf}\\
-{\scriptsize Half of the phones keep only a share of their reviews; $\rho$ on those phones, \GraphSparseReps{} random splits.}
-\column{0.45\textwidth}
+\includegraphics[width=\linewidth]{graph_prior.pdf}
+\column{0.42\textwidth}
+\vspace{0.5cm}
 \begin{itemize}\small
-\item Full data: EDR + graph matches EDR (\RhoGraph).
-\item Keeping \textbf{10--50\%} of reviews: graph prior ahead by \hl{\GraphSparseMidMinDiff--\GraphSparseMidMaxDiff}, better in
-\GraphSparseMidMinShare--\GraphSparseMidMaxShare\% of splits.
-\item No reviews at all: price and brand rank the phones (\GraphSparseZeroEDR); siblings add almost nothing (\GraphSparseZeroG).
+\item 10--50\% of reviews: \hl{+\GraphSparseMidMinDiff--\GraphSparseMidMaxDiff}, wins \GraphSparseMidMinShare--\GraphSparseMidMaxShare\% of splits
+\item Full data: no change
 \end{itemize}
-\vspace{0.2cm}
-\begin{block}{Takeaway}
-\small Siblings help phones with a little evidence of their own. The gain is consistent but small.
-\end{block}
+\vspace{0.4cm}
+\hdw{Small but consistent gain}
 \end{columns}
 \end{frame}
 
 %==================================================================================================== 14
 \section{Conclusion}
 \begin{frame}{Limitations and next steps}
+\vspace{0.4cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.48\textwidth}
-\begin{block}{Not yet validated}
+\hdw{Limitations}
 \begin{itemize}\small
-\item \textbf{No human gold set}: extraction is scored against Qwen2.5-14B; the annotation kit is ready.
-\item \textbf{Press-label checks} were made by an AI assistant and await the team's verification.
-\item \textbf{No lab benchmarks}: spec sheets stand in for battery and camera tests.
+\item No human gold set yet
+\item Press labels by AI, unverified
+\item Spec sheets, not lab tests
+\item Only \GammaUsable{} usable comparisons
 \end{itemize}
-\end{block}
 \column{0.48\textwidth}
-\begin{block}{Statistical limits}
+\hd{Next steps}
 \begin{itemize}\small
-\item 21--35 phones per aspect: no real-data gain is established.
-\item Only \GammaUsable{} comparisons can choose $\gamma$.
+\item Annotate the gold set
+\item Lab benchmarks for battery, camera
+\item More head-to-head text
 \end{itemize}
-\end{block}
-\vspace{0.1cm}
-\begin{block}{Next steps}
-\begin{itemize}\small
-\item Annotate the gold set; verify the press labels.
-\item Lab benchmarks for battery and camera.
-\item More text that compares phones directly.
-\end{itemize}
-\end{block}
 \end{columns}
 \end{frame}
 
@@ -472,20 +461,18 @@ Phone & +/$-$ & Camera & Rank\\
 \column{0.44\textwidth}
 \centering
 \includegraphics[width=\linewidth, height=5.9cm, keepaspectratio]{demo_ranking.png}\\
-{\scriptsize Demo: EDR ranking, 90\% rank intervals}
+\aside{Demo: EDR ranking with 90\% intervals}
 \column{0.53\textwidth}
-\begin{enumerate}\small
-\item A Vietnamese web-mining pipeline turns reviews and press into a per-aspect comparison graph.
-\item Link-analysis rankers reward popularity and price-relative praise.
-\item \textbf{EDR} models the buyer's expectation: robust in simulation; \hl{\RhoEDR} vs.\ \RhoSent{} on real data.
-\item A product-line \textbf{graph prior} helps phones with few reviews, slightly.
-\end{enumerate}
-\vspace{0.2cm}
-{\small Code, results and report:}\\
-{\tiny\url{https://github.com/phunggiahuy159/vn-comparative-opinion-ranking}}
-
 \vspace{0.3cm}
-{\color{navy}\Large\bfseries Thank you! Questions?}
+\begin{itemize}\small
+\item Reviews + press $\to$ comparison graph
+\item Link analysis rewards popularity
+\item \textbf{EDR}: robust in simulation; \hl{\RhoEDR} vs.\ \RhoSent{} on real data
+\item \textbf{Graph prior}: helps sparse phones
+\end{itemize}
+\vspace{0.5cm}
+{\color{navy}\Large\bfseries Thank you! Questions?}\\[6pt]
+{\tiny\url{https://github.com/phunggiahuy159/vn-comparative-opinion-ranking}}
 \end{columns}
 \end{frame}
 
