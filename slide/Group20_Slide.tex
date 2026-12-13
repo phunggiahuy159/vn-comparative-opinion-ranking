@@ -19,7 +19,6 @@
 
 % ---------------------------------------------------------------- colours (EMNLP-style palette)
 \definecolor{navy}{RGB}{43,49,70}        % title bars, structure
-\definecolor{navyL}{RGB}{70,78,105}      % middle footline segment
 \definecolor{red}{RGB}{210,35,47}        % emphasis
 \definecolor{accent}{RGB}{66,133,244}    % blue: our method, main headings
 \definecolor{warm}{RGB}{234,67,53}       % red-orange: problems, limitations
@@ -39,10 +38,11 @@
 \setbeamercolor{frametitle}{fg=white,bg=navy}
 \setbeamercolor{block title}{fg=white,bg=navy}
 \setbeamercolor{block body}{fg=ink,bg=graybox}
-\setbeamercolor{item}{fg=navy}
-\setbeamerfont{frametitle}{size=\large}
-\setbeamertemplate{itemize items}[circle]
-\setbeamertemplate{enumerate items}[default]
+\setbeamercolor{footline}{fg=soft,bg=graybox}
+\setbeamercolor{item}{fg=accent}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamertemplate{itemize items}{\raisebox{0.15ex}{\scriptsize$\blacksquare$}}
 \setbeamertemplate{blocks}[rounded][shadow=false]
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
@@ -50,12 +50,10 @@
     \usebeamerfont{frametitle}\insertframetitle
   \end{beamercolorbox}\vspace{0.1cm}}
 \setbeamertemplate{footline}{%
-  \leavevmode\hbox{\tiny\color{white}%
-  \begin{beamercolorbox}[wd=.333\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=0.55cm]{frametitle}Group 20 \textbar{} HUST\hfill\end{beamercolorbox}%
-  \setbeamercolor{fmid}{fg=white,bg=navyL}%
-  \begin{beamercolorbox}[wd=.334\paperwidth,ht=2.6ex,dp=1.1ex,center]{fmid}\insertsectionhead\end{beamercolorbox}%
-  \begin{beamercolorbox}[wd=.333\paperwidth,ht=2.6ex,dp=1.1ex,rightskip=0.55cm]{frametitle}\hfill IT4868E Web Mining
-    \quad\insertframenumber\,/\,\inserttotalframenumber\end{beamercolorbox}}}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=0.55cm,rightskip=0.55cm]{footline}%
+    \usebeamerfont{footline}Group 20 \textbar{} IT4868E Web Mining \textbar{} HUST\hfill
+    \insertsectionhead\hfill\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}}
 
 % ---------------------------------------------------------------- helpers
 \newcommand{\hl}[1]{\textcolor{accent}{\textbf{#1}}}
@@ -82,25 +80,25 @@
 \begin{document}
 
 %==================================================================================================== 1
-\begin{frame}[plain]
-\centering
-\begin{beamercolorbox}[wd=0.9\textwidth,sep=10pt,center,rounded=true]{frametitle}
-{\fontsize{20}{24}\selectfont Expectation--Disconfirmation Ranking}\\[4pt]
-{\normalsize Mining Vietnamese reviews to rank smartphones by aspect}
-\end{beamercolorbox}
+\begin{frame}[plain,t]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-0.75cm]current page.north east);
+  \fill[red] ([yshift=-0.75cm]current page.north west) rectangle ([yshift=-0.82cm]current page.north east);
+  \node[anchor=west, text=white, font=\footnotesize] at ([xshift=0.55cm,yshift=-0.375cm]current page.north west)
+    {Hanoi University of Science and Technology \textbar{} School of Information and Communication Technology};
+  \node[anchor=west, text=soft, font=\footnotesize] at ([xshift=1cm,yshift=-1.35cm]current page.north west)
+    {IT4868E Web Mining \textbar{} Final project, Group 20};
+\end{tikzpicture}
+\vspace*{2.3cm}
 
-\vspace{0.8cm}
-\begin{tabular}{cccc}
-Phùng Gia Huy & Vũ Hải An & Chu Xuân Minh & Nguyễn Bình Anh\\
-{\scriptsize\color{soft}20235506} & {\scriptsize\color{soft}20235468} & {\scriptsize\color{soft}20235527} & {\scriptsize\color{soft}20235470}
+{\color{navy}\fontsize{22}{26}\selectfont\bfseries Expectation--Disconfirmation Ranking}\\[6pt]
+{\large Mining Vietnamese reviews to rank smartphones by aspect}
+
+\vspace{1.0cm}
+\begin{tabular}{@{}llll@{}}
+\textbf{Phùng Gia Huy} & \textbf{Vũ Hải An} & \textbf{Chu Xuân Minh} & \textbf{Nguyễn Bình Anh}\\
+{\small 20235506} & {\small 20235468} & {\small 20235527} & {\small 20235470}
 \end{tabular}
-
-\vspace{0.6cm}
-{\footnotesize Hanoi University of Science and Technology \textbar{} School of Information and Communication Technology}
-
-\vspace{0.6cm}
-{\color{red}\bfseries IT4868E Web Mining}\\[2pt]
-{\small Final project, Group 20}
 \end{frame}
 
 %==================================================================================================== 2
