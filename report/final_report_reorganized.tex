@@ -6,6 +6,11 @@
 \iclrfinalcopy
 \input{common}
 \input{tables/numbers}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{oursc}{HTML}{1F4E9A}
+\definecolor{basec}{HTML}{8A8A8A}
+\pgfplotsset{oursbar/.style={fill=oursc, draw=none}, basebar/.style={fill=basec!70, draw=none}}
 
 \title{Expectation--Disconfirmation Ranking:\\Mining Vietnamese Reviews to Rank\\Smartphones by Aspect}
 \author{\groupauthors}
@@ -69,6 +74,16 @@ expectation, and prospect theory \citep{kt1979} adds loss aversion. \citet{lihit
 for money. EDR turns this into a ranking model.
 \paragraph{Graph learning.} Graph convolutional networks average features over neighbourhoods with a normalised adjacency \citep{kipf2017},
 and label propagation \citep{zhou2004} has the closed form $(I+\lambda L)^{-1}$ of the same smoothing. Our graph prior uses this operator.
+
+%==================================================================================================
+\section{Problem formulation}\label{sec:problem}
+We are given a catalogue of phones $p\in\mathcal P$, each with metadata $\mathbf x_p$ (price and brand), and Vietnamese text about them:
+buyer reviews and press articles. For each aspect $a\in\{\text{battery},\text{camera},\text{performance},\text{screen}\}$, the text yields
+two kinds of observation: counts $n^{\pm}_{p,a}$ of positive and negative aspect mentions, and comparisons $S_w\succ S_l$ between phones or
+brand sets, extracted with some error rate. The task is to output, per aspect, a ranking of the phones by a latent quality $\theta_{p,a}$,
+with its uncertainty. Two obstacles make this harder than averaging sentiment: praise is relative to what buyers expected for the price,
+and head-to-head comparisons are scarce. No true quality is observed, so a ranking is evaluated by its Spearman correlation $\rho$ with
+spec-sheet proxies on the \NFitted{} smartphones with at least 10 reviews.
 
 %==================================================================================================
 \section{Data}
@@ -253,8 +268,14 @@ closer to absolutely, which is why each aspect gets its own $\gamma$.
 ranking. EDR: buyer sentiment and all comparisons, $\gamma$ averaged per aspect; EDR + graph adds the product-line prior. Further
 rankers are in Table~\ref{tab:realfull}.}\label{tab:real}
 \resizebox{\linewidth}{!}{\input{tables/real_main}}\end{table}
+\begin{figure}[h]\centering
+\input{tables/fig_real_mean}
+\caption{Real data, \NFitted{} phones. Left: mean Spearman $\rho$ with the spec-sheet proxies over four aspects (blue: EDR variants). Right:
+paired-bootstrap 95\% interval of each ranker's gain over buyer-sentiment ranking; every interval reaches or crosses zero, so no gain is
+established.}\label{fig:real}
+\end{figure}
 
-\paragraph{Results.} EDR reaches a mean correlation of \RhoEDR, against \RhoSent{} for sentiment ranking and \RhopRank{} for pRank
+\paragraph{Results.} EDR reaches a mean correlation of \RhoEDR{} (Figure~\ref{fig:real}), against \RhoSent{} for sentiment ranking and \RhopRank{} for pRank
 (gain over sentiment \RhoEDRDiff, CI \RhoEDRCI). It is at least as good as sentiment on every aspect and gains most on camera
 (\AspEDRCam{} vs.\ \AspSentCam). The evidence favours low price-relativity on every aspect (posterior means \GammaMeanMin--\GammaMeanMax),
 so most of the gain comes from the price-and-brand prior of Eq.~(2), which places phones with few reviews where their price and brand
