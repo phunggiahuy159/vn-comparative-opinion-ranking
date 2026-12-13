@@ -73,7 +73,7 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python src/real_rank.py      #
 3. Verify both press-label spot-checks; Claude did them, not a team member. The PhoBERT one found about 1/3 correct; the 7B one found 16/30 opinions correct (fill the `team_*` columns of `data/press_label_spotcheck_review.csv`). The report quotes both numbers.
    Also check the 100-sentence press-label sample: fill `team_gold` in `data/press_eval_review.csv` (format `CAMERA+;BATTERY-` or `none`; Claude's blind labels are in `claude_gold`), then run `src/press_label_eval.py score`, `report/make_tables.py` and recompile. The press-label table updates by itself (the scorer uses team labels only once all 100 are filled, and never mixes them with Claude's).
 4. Lab benchmarks (GSMArena battery hours, DXOMARK) for the phones covered, if available. Template: `data/benchmarks_template.csv`.
-5. Slides: a 19-slide draft (with the graph-prior and three-hop slides) is in the owner's private Claude deck "Group 20 final presentation", with speaker notes; it exports to PowerPoint and PDF. Review it, add presenter names per section, and rehearse (about 15 minutes).
+5. Slides: 15 slides for a 10-minute talk (course limit: 15 pages, submitted as `Group20_Slide.pdf`), in the owner's Claude deck "Group 20 final presentation", with the explanations in the speaker notes. Export it as PDF from the deck page, name it `Group20_Slide.pdf`, add presenter names per section and rehearse.
 
 ## 5. Conventions
 - **No local GPU** (owner's request). Use Kaggle (account `phunggiahuy`) or CPU.
