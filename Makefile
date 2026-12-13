@@ -1,7 +1,7 @@
 # One-command reproduction. CPU-only targets run locally; GPU training goes through Kaggle (see kaggle/push.sh).
 PY := .venv/bin/python
 
-.PHONY: all env absa-baseline synthetic findings data expert extraction real press-labels llm-judge snapshot demo test report
+.PHONY: all env absa-baseline synthetic findings data expert extraction real press-labels llm-judge snapshot demo test report slides
 
 all: absa-baseline synthetic findings real demo report
 
@@ -72,3 +72,7 @@ test:                     ## regression tests for metrics, linking, extraction s
 report:                   ## tables from results/ (report/make_tables.py) and the final report; the submitted progress report is frozen and never rebuilt
 	$(PY) report/make_tables.py
 	cd report && tectonic final_report.tex && cp final_report.pdf Group20_Finalreport.pdf
+
+slides:                   ## Beamer deck slide/Group20_Slide.pdf (numbers from report/tables/numbers.tex)
+	$(PY) report/make_tables.py
+	cd slide && tectonic Group20_Slide.tex
