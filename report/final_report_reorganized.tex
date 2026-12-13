@@ -17,7 +17,7 @@
 \begin{abstract}
 We turn Vietnamese smartphone reviews into per-aspect rankings (battery, camera, performance, screen) and check them against
 objective specifications. A web-mining pipeline crawls buyer reviews and tech-press articles, extracts aspect sentiment with a
-multi-task PhoBERT model (0.814 aspect\#polarity micro-F1 on UIT-ViSFD, against 0.710 for TF-IDF), extracts comparative opinions with
+multi-task PhoBERT model (0.814 aspect\#polarity micro-F1 on UIT-ViSFD, against 0.713 for the best TF-IDF baseline), extracts comparative opinions with
 rules and LLMs, and links phone mentions to a catalogue, which gives a per-aspect comparison graph. Ranking that graph with PageRank-style
 methods (pRank) confuses popularity and \emph{price-relative} praise (``ngon trong tầm giá'', good for the price) with quality.
 We propose \textbf{Expectation--Disconfirmation Ranking (EDR)}: a latent quality per phone and aspect explains both comparisons
@@ -80,7 +80,7 @@ is matched to a thegioididong model by name; six pages serve two variants of one
 \item \textbf{Expert articles}: \NVnECrawled{} phone articles from VnExpress (phone-section listing pages) and \NGenKCrawled{} from GenK
 (dated sitemaps, filtered by phone names and evaluative words in the URL; magazine-layout pages, which include sponsored content, are skipped).
 The \NExpertArticles{} articles from 2025--26 that mention a catalogue phone give \NExpertSents{} sentences about a single phone (\NExpertPhones{} phones).
-\item \textbf{Ground truth}: spec-sheet proxies (battery capacity, peak brightness, main-camera resolution) and, for performance, the
+\item \textbf{Evaluation proxies} (not ground truth): spec-sheet values (battery capacity, peak brightness, main-camera resolution) and, for performance, the
 chipset's rank in Notebookcheck's smartphone-SoC benchmark list. Lab benchmarks (GSMArena, DXOMARK) cover too few of the reviewed phones
 to evaluate against (Section~\ref{sec:limits}).
 \end{itemize}
@@ -143,7 +143,7 @@ overrule sentiment and vice versa. A Gaussian (Laplace) approximation around the
 sentiment logit varies with price through $\alpha_a(1-\gamma_a)c_a$, so $\gamma_a$ and the price slope $c_a$ enter only as a product.
 Head-to-head comparisons pin down $\theta$ directly and break this tie. With at least 15 usable comparisons (two catalogue phones, a
 ranked aspect, not a tie) we choose $\gamma$ by held-out comparison likelihood. Our data have only \GammaUsable, so we fit a grid
-$\gamma\in\{0,0.2,\dots,1\}$ per aspect and average the rankings, weighted by how well each value explains the data
+$\gamma\in\{0,0.2,\dots,1\}$ per aspect and average the posterior mean qualities $\theta$ (not the ranks), weighted by how well each value explains the data
 (the Laplace evidence; Appendix~\ref{app:bma}). This is the ``EDR'' of all real-data results. A second remedy, the press as an absolute
 second source (EDR-MS), is described in Appendix~\ref{app:ms}.
 \paragraph{Extraction noise.} Without a gold set, $\varepsilon_s$ is estimated from the disagreement of four extractors with a
@@ -155,7 +155,7 @@ Dawid--Skene model (Appendix~\ref{app:ds}).
 given aspect at all. For them, Eq.~(2) falls back on price and brand. Phones of one line (Galaxy A, Redmi Note, Reno, the numbered iPhones)
 share engineering, so how far one sits above its price expectation says something about its siblings.
 \paragraph{Product graph.} We link two phones of the same brand and line, read from the name only, with weight
-$w_{ij}=\exp(-|\log\text{price}_i-\log\text{price}_j|/0.5)$. No specification enters the graph, so it cannot leak the ground truth.
+$w_{ij}=\exp(-|\log\text{price}_i-\log\text{price}_j|/0.5)$. No specification enters the graph, so it cannot leak the evaluation proxies.
 \paragraph{Prior.} The residuals $\mathbf r_a=\boldsymbol\theta_{\cdot,a}-\boldsymbol\mu-\hat{\mathbf e}_{\cdot,a}$ get the Gaussian
 Markov random-field prior
 \begin{equation}
@@ -424,7 +424,7 @@ coverage per phone, not label quality, limits the press source.
 The joint MAP estimate of $\gamma$ is biased in simulation: with $P\times A$ latent qualities fitted jointly it lands near 0.75 whatever
 the truth. We therefore integrate $\theta$ out with the Laplace approximation,
 $\log p(\mathcal D\mid\gamma)\approx -\mathcal L(\hat\theta_\gamma)-\tfrac12\log\det H_\gamma+\text{const}$, evaluate it on the grid
-$\gamma\in\{0,0.2,\dots,1\}$ per aspect, and average the rankings with the posterior weights $p(\gamma\mid\mathcal D)$ (Bayesian model
+$\gamma\in\{0,0.2,\dots,1\}$ per aspect, and average the posterior means of $\theta$ with the posterior weights $p(\gamma\mid\mathcal D)$ (Bayesian model
 averaging); rank intervals are drawn from the resulting mixture of Gaussians. Fitting aspects separately gives each its own $\gamma$ but loses
 the shared phone effect $\mu_p$, which is why we also report the joint model averaged over one $\gamma$ (``EDR, one $\gamma$''). With at least
 15 usable comparisons, $\gamma$ is instead chosen by 5-fold held-out comparison likelihood (comparisons from one article stay in one fold),
