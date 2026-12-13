@@ -178,13 +178,14 @@ def multisource_inf():
     return "\n".join(out)
 
 
-def real():
+def real(keep=None, ci_cols=("sentiment", "EDR", "EDR-MS")):
+    """Real-data table; keep: subset of ranker keys (the reorganised report shows a slimmer table)."""
     ev = load("real_eval.json") or {}
     proxy_name = {"BATTERY": "Battery & mAh", "SCREEN": "Screen & peak nits", "CAMERA": "Camera & main MP",
                   "PERFORMANCE": "Performance & chip rank"}
     cols = [("price only", "Price only"), ("sentiment", "Sentiment"), ("pRank", "pRank"), ("pooled sentiment", "Pooled"),
             ("EDR, one γ", "EDR, one $\\gamma$"), ("EDR", "EDR"), ("EDR + graph", "EDR + graph"), ("EDR-MS", "EDR-MS")]
-    cols = [(k, c) for k, c in cols if any(k in ((ev.get(a) or {}).get("proxy") or {}) for a in ev)]
+    cols = [(k, c) for k, c in cols if any(k in ((ev.get(a) or {}).get("proxy") or {}) for a in ev) and (keep is None or k in keep)]
     rows = [r"\begin{tabular}{@{}ll" + "c" * len(cols) + "@{}}", r"\toprule", "Aspect & Proxy ($n$) & " + " & ".join(c for _, c in cols) + r" \\",
             r"\midrule"]
     for a in ["BATTERY", "SCREEN", "CAMERA", "PERFORMANCE"]:
@@ -195,7 +196,7 @@ def real():
         for k, _ in cols:
             x = p.get(k) or {}
             lo, hi = (x.get("ci95") or [None, None])
-            show_ci = k in ("sentiment", "EDR", "EDR-MS")
+            show_ci = k in ci_cols
             cells.append(f"{f(x.get('spearman'), 2)}" + (f" {{\\tiny[{f(lo, 2)}, {f(hi, 2)}]}}" if show_ci else ""))
         asp, prox = proxy_name[a].split(" & ")
         rows.append(f"{asp} & {prox} ({p['n']}) & " + " & ".join(cells) + r" \\")
@@ -212,6 +213,44 @@ def real():
                  r"\multicolumn{2}{@{}l}{\quad {\tiny gain over sentiment, 95\% CI}} & " + " & ".join(cis) + r" \\"]
     rows += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(rows)
+
+
+def pretty_phone(n):
+    """'xiaomi redmi note 15 pro 5g' -> 'Xiaomi Redmi Note 15 Pro 5G'."""
+    w = [x.upper() if x in ("5g", "4g", "fe") else ("iPhone" if x == "iphone" else x[:1].upper() + x[1:]) for x in n.split()]
+    return " ".join(w)
+
+
+def camera_case_rows(k=6):
+    """Phones whose camera rank moves most between sentiment ranking and EDR (results/real_rankings.json + snapshot)."""
+    rk = load("real_rankings.json") or {}
+    gp = ROOT / "snapshot" / "real_graph.json"
+    if "CAMERA" not in rk or not gp.exists():
+        return []
+    g = json.loads(gp.read_text())
+    by_name = {v["name"]: (pid, v) for pid, v in g["products"].items()}
+    sent, edr = rk["CAMERA"]["sentiment"], rk["CAMERA"]["EDR"]
+    rows = []
+    for n in edr:
+        pid, v = by_name[n]
+        c = g["senti"].get(f"{pid}|CAMERA", {})
+        rows.append(dict(name=pretty_phone(n), price=v["price"] / 1e6, pos=c.get("pos", 0), neg=c.get("neg", 0),
+                         mp=v["proxies"].get("main_camera_mp"), r_sent=sent.index(n) + 1, r_edr=edr.index(n) + 1, n=len(edr)))
+    rows.sort(key=lambda r: (-abs(r["r_sent"] - r["r_edr"]), r["r_edr"]))
+    return rows[:k]
+
+
+def case_camera():
+    rows = camera_case_rows()
+    if not rows:
+        return "% real_rankings.json or snapshot missing"
+    L = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
+         r"Phone & Price (M VND) & Camera mentions (+/$-$) & Main camera (MP) & Rank, sentiment & Rank, EDR \\", r"\midrule"]
+    for r in rows:
+        mp = "--" if r["mp"] is None else f"{r['mp']:.0f}"
+        L.append(f"{r['name']} & {r['price']:.1f} & {r['pos']}/{r['neg']} & {mp} & {r['r_sent']} & {r['r_edr']} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(L)
 
 
 def press_ablation():
@@ -550,12 +589,23 @@ def numbers():
     m["NEdgesCatCat"] = str(ek.get("cat-cat", 0))
     m["NEdgesOld"] = str(ek.get("cat-ext", 0) + ek.get("ext-cat", 0))
     m["NEdgesBrand"] = str(sum(v for k, v in ek.items() if "group" in k))
+    cr = camera_case_rows(k=1000)
+    if cr:   # camera case study: largest move up and largest move down from sentiment ranking to EDR
+        up = max(cr, key=lambda r: (r["r_sent"] - r["r_edr"], -r["r_edr"]))
+        dn = max(cr, key=lambda r: (r["r_edr"] - r["r_sent"], -r["r_edr"]))
+        for tag, r in [("Up", up), ("Down", dn)]:
+            m[f"Case{tag}Name"] = r["name"]
+            m[f"Case{tag}MP"] = f"{r['mp']:.0f}"
+            m[f"Case{tag}Price"] = f"{r['price']:.1f}"
+            m[f"Case{tag}Pos"], m[f"Case{tag}Neg"] = str(r["pos"]), str(r["neg"])
+            m[f"Case{tag}From"], m[f"Case{tag}To"] = str(r["r_sent"]), str(r["r_edr"])
+        m["CaseN"] = str(cr[0]["n"])
     return "\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in m.items())
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, fn in [("absa", absa), ("absa_full", absa_full), ("synthetic", synthetic), ("multisource", multisource), ("multisource_inf", multisource_inf), ("real", real), ("findings", findings), ("extraction", extraction), ("press_ablation", press_ablation), ("llm_pairwise", llm_pairwise), ("numbers", numbers)]:
+    for name, fn in [("absa", absa), ("absa_full", absa_full), ("synthetic", synthetic), ("multisource", multisource), ("multisource_inf", multisource_inf), ("real", real), ("real_main", lambda: real(keep=("price only", "sentiment", "pRank", "EDR", "EDR + graph"), ci_cols=("sentiment", "EDR"))), ("case_camera", case_camera), ("findings", findings), ("extraction", extraction), ("press_ablation", press_ablation), ("llm_pairwise", llm_pairwise), ("numbers", numbers)]:
         (OUT / f"{name}.tex").write_text(f"% generated by report/make_tables.py from results/ — do not edit\n{fn()}\n")
         print("wrote", OUT / f"{name}.tex")
 
