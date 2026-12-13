@@ -38,3 +38,6 @@ data/genk_urls.txt
 data/*_review.csv
 data/gold_*.csv
 results/llm_expert_thor_trace.jsonl
+
+# LLM pairwise judge: prompts and raw outputs quote press text
+results/llm_pairwise_raw.jsonl

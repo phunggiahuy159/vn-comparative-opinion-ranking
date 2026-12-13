@@ -40,6 +40,11 @@ Extensions:
 | Opinion filtering | 96 reviews flagged (near-repeated five-star reviews of one phone on a day with ≥ 3 of them; 24 identical in 2.5 h); not verified as manipulation. Unverified CellphoneS reviewers are more positive: 0.95 vs 0.67 (+0.28, CI 0.10–0.48). Removing them moves 29 of 43 phones in a star ranking but aspect rankings by ≤ 0.02 ρ | `results/opinion_spam.json`, `real_eval_clean.json` |
 | Press-label spot-check (by Claude, to re-check) | 7B: 16 of 30 opinions with the right aspect and polarity (12 also the right phone), 10 of 10 "no opinion" correct; errors are mostly specs read as praise | `results/press_label_spotcheck.json`; review sheet `data/press_label_spotcheck_review.csv` (git-ignored) |
 
+## 2b. Pre-registered: LLM pairwise judge (written 13/12/2026 before the run)
+- **Method:** Qwen2.5-14B-Instruct (Modal, greedy) reads the press sentences about phone A and about phone B (anonymised: names, brands, chips, brand features and all numbers masked; at most 8 per phone and aspect) and answers which is better on the aspect. Both orders are asked; only verdicts consistent across orders become comparisons, with ε from Dawid–Skene over the 3 anonymised prompts × 2 orders. They enter EDR's Bradley–Terry term as source `llm_pairwise`.
+- **Primary outcome:** mean Spearman ρ over the four aspects of EDR (buyer sentiment + buyer and press comparisons + LLM comparisons from the three-hop prompt) against the same EDR without the LLM comparisons, γ averaged per aspect in both (procedure held fixed), paired bootstrap 95% CI. Reported whatever the sign.
+- **Secondary:** (i) the main rule (γ chosen on held-out comparisons when ≥ 15 are usable, folds by phone pair) applied with the LLM comparisons; (ii) zero-shot vs few-shot vs three-hop; (iii) anonymised vs named (leakage); (iv) pairwise vs pointwise (1–5 score per phone); (v) position inconsistency.
+
 ## 3. How to reproduce (CPU; GPU work runs on Kaggle via `kaggle/push.sh`)
 Without any crawled data: `.venv/bin/python src/real_rank.py --snapshot` re-runs every ranker on `snapshot/real_graph.json`
 (catalogue, spec proxies, aspect counts, comparisons without text, article ids hashed) and reproduces `results/real_eval.json` exactly.
