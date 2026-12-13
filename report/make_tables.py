@@ -606,12 +606,93 @@ def numbers():
             m[f"Case{tag}Pos"], m[f"Case{tag}Neg"] = str(r["pos"]), str(r["neg"])
             m[f"Case{tag}From"], m[f"Case{tag}To"] = ordinal(r["r_sent"]), ordinal(r["r_edr"])
         m["CaseN"] = str(cr[0]["n"])
+    m.update(data_counts())
     return "\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in m.items())
 
 
+
+# ---- figures for the final report (complete tikzpictures, values read from results/) ---------------------------
+FIG_RANKERS = [("price only", "Price only"), ("expert sentiment", "Press sentiment only"), ("sentiment", "Buyer sentiment"),
+               ("pooled sentiment", "Pooled sentiment"), ("pRank", "pRank"), ("EDR, one γ", "EDR, one $\\gamma$"),
+               ("EDR", "EDR"), ("EDR + graph", "EDR + graph"), ("EDR-MS, ungated", "EDR-MS, ungated"), ("EDR-MS", "EDR-MS (gated)")]
+OURS = {"EDR", "EDR + graph", "EDR-MS", "EDR, one γ", "EDR-MS, ungated"}
+
+
+def fig_real_mean():
+    """Two panels: mean Spearman ρ over the four aspects, and the paired-bootstrap 95% CI of the gain over buyer sentiment."""
+    ov = (load("real_eval.json") or {}).get("_overall") or {}
+    rk = [(k, n) for k, n in FIG_RANKERS if k in ov]
+    n = len(rk)
+    yt = ",".join(str(i) for i in range(n))
+    lab = ",".join("{" + nm + "}" for _, nm in rk)
+    bars = []
+    for i, (k, _) in enumerate(rk):
+        sty = "oursbar" if k in OURS else "basebar"
+        bars.append(f"\\addplot[{sty}] coordinates {{({ov[k]['mean_spearman']:.3f},{i})}};")
+    pts = []
+    for i, (k, _) in enumerate(rk):
+        if k == "sentiment":
+            continue
+        x, (lo, hi) = ov[k]["diff_vs_sentiment"], ov[k]["ci95"]
+        col = "oursc" if k in OURS else "basec"
+        pts.append(f"\\addplot[{col}, only marks, mark=*, mark size=1.7pt, error bars/.cd, x dir=both, x explicit, "
+                   f"error bar style={{line width=0.9pt, {col}}}] coordinates {{({x:.3f},{i}) -= ({x - lo:.3f},0) += ({hi - x:.3f},0)}};")
+    common = (f"y dir=reverse, ytick={{{yt}}}, ymin=-0.6, ymax={n - 0.4}, scale only axis, height={0.42 * n:.2f}cm, "
+              "tick label style={font=\\scriptsize}, axis x line*=bottom, axis y line*=left, xmajorgrids, grid style={gray!25}")
+    return "\n".join([
+        r"\begin{tikzpicture}",
+        r"\begin{axis}[" + common + f", yticklabels={{{lab}}}, width=4.2cm, xmin=0, xmax=0.6, xbar, bar width=7pt, bar shift=0pt,"
+        r" xlabel={\footnotesize mean Spearman $\rho$ over four aspects}, nodes near coords, nodes near coords style={font=\tiny},"
+        r" every node near coord/.append style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2}, point meta=x]",
+        *bars,
+        r"\end{axis}",
+        r"\begin{axis}[" + common + r", xshift=6.9cm, yticklabels={}, width=3.9cm, xmin=-0.4, xmax=0.2, clip=false,"
+        r" xlabel={\footnotesize gain over buyer sentiment, 95\% CI}, extra x ticks={0}, extra x tick style={grid=major, grid style={black!60, line width=0.6pt}}]",
+        r"\addplot[draw=none] coordinates {(0,0)};",
+        *pts,
+        r"\end{axis}",
+        r"\end{tikzpicture}"])
+
+
+def fig_real_heat():
+    """Per-aspect Spearman ρ as a table of shaded cells (blue: positive, orange: negative), numbers printed in each cell."""
+    ev = load("real_eval.json") or {}
+    aspects = [("BATTERY", "Battery"), ("CAMERA", "Camera"), ("PERFORMANCE", "Performance"), ("SCREEN", "Screen")]
+    rk = [(k, nm) for k, nm in FIG_RANKERS if all(k in (((ev.get(a) or {}).get("proxy") or {})) for a, _ in aspects)]
+    W, H = 1.45, 0.42
+    out = [r"\begin{tikzpicture}[x=1cm, y=1cm, every node/.style={font=\scriptsize}]"]
+    for j, (a, an) in enumerate(aspects):
+        nprox = ev[a]["proxy"].get("n")
+        out.append(f"\\node[anchor=south, align=center] at ({(j + 0.5) * W:.2f},0.05) {{{an}\\\\[-1pt]$n={nprox}$}};")
+    for i, (k, nm) in enumerate(rk):
+        y = -(i + 1) * H
+        out.append(f"\\node[anchor=east] at (-0.08,{y + H / 2:.2f}) {{{nm}}};")
+        for j, (a, _) in enumerate(aspects):
+            v = ev[a]["proxy"][k]["spearman"]
+            pct = int(round(min(abs(v), 0.9) / 0.9 * 70))
+            fill = f"heatpos!{pct}!white" if v >= 0 else f"heatneg!{pct}!white"
+            txt = "white" if pct > 50 else "black"
+            out.append(f"\\fill[{fill}] ({j * W:.2f},{y:.2f}) rectangle ({(j + 1) * W:.2f},{y + H:.2f});"
+                       f"\\node[text={txt}] at ({(j + 0.5) * W:.2f},{y + H / 2:.2f}) {{{f(v, 2)}}};")
+    out.append(f"\\draw[white, line width=1pt] (0,0) grid[xstep={W}, ystep={H}] ({len(aspects) * W:.2f},{-len(rk) * H:.2f});")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out)
+
+
+def data_counts():
+    """Counts for the dataset overview, from the text-free snapshot (aspect mentions on the four ranked aspects)."""
+    g = json.loads((ROOT / "snapshot" / "real_graph.json").read_text())
+    fit = {k for k, v in g["products"].items() if v["n_reviews"] >= 10 and v["proxies"].get("smartphone")}
+    asp = lambda k: k.split("|")[1]
+    ranked = sum(v["pos"] + v["neg"] for k, v in g["senti"].items() if asp(k) in ASPECTS)
+    ranked_fit = sum(v["pos"] + v["neg"] for k, v in g["senti"].items() if asp(k) in ASPECTS and k.split("|")[0] in fit)
+    allm = sum(v["pos"] + v["neg"] + v.get("neu", 0) for k, v in g["senti"].items())
+    return {"NMentionsAll": f"{allm:,}".replace(",", "{,}"), "NMentionsRanked": f"{ranked:,}".replace(",", "{,}"),
+            "NMentionsFitted": f"{ranked_fit:,}".replace(",", "{,}")}
+
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, fn in [("absa", absa), ("absa_full", absa_full), ("synthetic", synthetic), ("multisource", multisource), ("multisource_inf", multisource_inf), ("real", real), ("real_main", lambda: real(keep=("price only", "sentiment", "pRank", "EDR", "EDR + graph"), ci_cols=("sentiment", "EDR"))), ("case_camera", case_camera), ("findings", findings), ("extraction", extraction), ("press_ablation", press_ablation), ("llm_pairwise", llm_pairwise), ("numbers", numbers)]:
+    for name, fn in [("absa", absa), ("absa_full", absa_full), ("synthetic", synthetic), ("multisource", multisource), ("multisource_inf", multisource_inf), ("real", real), ("real_main", lambda: real(keep=("price only", "sentiment", "pRank", "EDR", "EDR + graph"), ci_cols=("sentiment", "EDR"))), ("case_camera", case_camera), ("findings", findings), ("extraction", extraction), ("press_ablation", press_ablation), ("llm_pairwise", llm_pairwise), ("fig_real_mean", fig_real_mean), ("fig_real_heat", fig_real_heat), ("numbers", numbers)]:
         (OUT / f"{name}.tex").write_text(f"% generated by report/make_tables.py from results/ — do not edit\n{fn()}\n")
         print("wrote", OUT / f"{name}.tex")
 
