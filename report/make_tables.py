@@ -215,6 +215,12 @@ def real(keep=None, ci_cols=("sentiment", "EDR", "EDR-MS")):
     return "\n".join(rows)
 
 
+def ordinal(k):
+    """1st, 2nd, 3rd, 4th, 11th, 22nd."""
+    suf = "th" if 10 <= k % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th")
+    return f"{k}{suf}"
+
+
 def pretty_phone(n):
     """'xiaomi redmi note 15 pro 5g' -> 'Xiaomi Redmi Note 15 Pro 5G'."""
     w = [x.upper() if x in ("5g", "4g", "fe") else ("iPhone" if x == "iphone" else x[:1].upper() + x[1:]) for x in n.split()]
@@ -598,7 +604,7 @@ def numbers():
             m[f"Case{tag}MP"] = f"{r['mp']:.0f}"
             m[f"Case{tag}Price"] = f"{r['price']:.1f}"
             m[f"Case{tag}Pos"], m[f"Case{tag}Neg"] = str(r["pos"]), str(r["neg"])
-            m[f"Case{tag}From"], m[f"Case{tag}To"] = str(r["r_sent"]), str(r["r_edr"])
+            m[f"Case{tag}From"], m[f"Case{tag}To"] = ordinal(r["r_sent"]), ordinal(r["r_edr"])
         m["CaseN"] = str(cr[0]["n"])
     return "\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in m.items())
 

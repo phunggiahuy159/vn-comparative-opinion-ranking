@@ -275,18 +275,18 @@ Appendix~\ref{app:llm}): comparisons cannot be recovered from separate descripti
 \item \textbf{Removing likely opinion spam} moves aspect rankings by at most \SpamMaxShiftRho{} in mean $\rho$: the spam is generic praise
 without an aspect (Section~\ref{sec:findings}).
 \end{itemize}
-NDCG@5 tells the same story: EDR \NdcgEDR{} and EDR + graph \NdcgGraph, ahead of pRank (\NdcgpRank), sentiment (\NdcgSent) and price
-(\NdcgPrice); with five phones per aspect this measure is noisy.
+NDCG@5 (relevance: the proxy's percentile) tells the same story: EDR \NdcgEDR, EDR + graph \NdcgGraph{} and Borda aggregation of the
+sources \NdcgBorda{} are close, ahead of pRank (\NdcgpRank), sentiment (\NdcgSent) and price (\NdcgPrice); with five phones per aspect it is noisy.
 
 \paragraph{Case study: camera.} Table~\ref{tab:case} lists the phones whose camera rank moves most between sentiment ranking and EDR.
 \begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{4pt}
 \caption{Camera case study: the six phones whose rank (out of \CaseN) moves most from sentiment ranking to EDR, with price, buyer camera
 mentions and the proxy (main-camera megapixels).}\label{tab:case}
 \input{tables/case_camera}\end{table}
-\CaseUpName{} has no camera mentions and no comparisons, so sentiment ranking can only place it near the middle (\CaseUpFrom{}th); EDR
-ranks it by the expectation of its price and brand and moves it to \CaseUpTo{}th, closer to what its \CaseUpMP{}\,MP camera predicts.
+\CaseUpName{} has no camera mentions and no comparisons, so sentiment ranking can only place it near the middle (\CaseUpFrom); EDR
+ranks it by the expectation of its price and brand and moves it to \CaseUpTo, closer to what its \CaseUpMP{}\,MP camera predicts.
 \CaseDownName{} has \CaseDownPos{} positive and \CaseDownNeg{} negative camera mentions, and it loses both of its camera comparisons (to the
-Xiaomi 17 Ultra in a press article and to Samsung in a buyer review); EDR moves it from \CaseDownFrom{}th to \CaseDownTo{}th. Both moves
+Xiaomi 17 Ultra in a press article and to Samsung in a buyer review); EDR moves it from \CaseDownFrom{} to \CaseDownTo. Both moves
 agree with the megapixel proxy, but megapixels say little about photo quality: whether the iPhone really belongs lower needs a lab camera
 benchmark. The case shows what the model does and why the proxy, not the model, limits what we can conclude.
 
@@ -471,6 +471,5 @@ EDR-MS: press sentiment through the relevance gate (Appendix~\ref{app:ms}). Brac
 When $\gamma$ is averaged, the press comparisons change nothing. At a fixed $\gamma$ they help only when $\gamma$ is high
 (\AblFixedDiffMin{} to \AblFixedDiffMax), and joint EDR at $\gamma=\AblBestFixedGamma$ reaches \AblBestFixedRho; the data give no way to
 choose that value. Without the press comparisons EDR-MS reaches \BuyerMSRho{} (CI against sentiment \BuyerMSCI), so its gain comes from press
-sentiment. For NDCG@5, relevance is the proxy's percentile, and tied scores share the mean relevance of their positions; Borda aggregation of
-buyer sentiment, comparison Bradley--Terry and press sentiment reaches \NdcgBorda.
+sentiment.
 \end{document}
