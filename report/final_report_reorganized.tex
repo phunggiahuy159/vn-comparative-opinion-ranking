@@ -202,16 +202,14 @@ $\alpha_a>0$ is how strongly sentiment responds to quality, $b_a$ is the baselin
 $\gamma_a\in[0,1]$ is a \emph{price-relativity index}: $\gamma=0$ means buyers judge absolutely, $\gamma=1$ means they judge ``for the
 price''. Eq.~(4) uses the comparisons; $S_w$ is the winning and $S_l$ the losing side, each a product or a brand set ($\bar\theta$ its
 mean), and $\varepsilon_s$ is the rate at which extractor $s$ reverses a comparison's direction.
-\paragraph{Joint optimisation.} For a given $\gamma_a$, all parameters are fitted together by maximising one log posterior given the data $\mathcal D$ (all
-counts and comparisons),
+\paragraph{Joint optimisation.} For a given $\gamma_a$, let $\Theta=(\symbf\theta,\symbf\mu,\mathbf c,\symbf\alpha,\mathbf b)$ collect all parameters and
+$\mathcal D$ all counts and comparisons. All parameters are fitted together by maximising one log posterior,
 \begin{equation}
-\begin{aligned}
-\log p(\boldsymbol\theta,\boldsymbol\mu,\mathbf c,\boldsymbol\alpha,\mathbf b\mid\mathcal D)
-={}& \sum_{p,a}\big[n^+_{p,a}\log P(+\mid p,a) + n^-_{p,a}\log P(-\mid p,a)\big]\\
-&+ \sum_{(w,l)}\log P(S_w\succ S_l) + \log p(\boldsymbol\theta,\boldsymbol\mu,\mathbf c,\boldsymbol\alpha,\mathbf b) + \text{const},
-\end{aligned}
+\log p(\Theta\mid\mathcal D)=\underbrace{\sum_{p,a}\log\mathrm{Bin}\big(n^+_{p,a}\mid n_{p,a},P(+\mid p,a)\big)}_{\text{sentiment}}
++\underbrace{\sum_{k}\log P(S_{w_k}\succ S_{l_k})}_{\text{comparisons}}+\underbrace{\log p(\Theta)}_{\text{priors}}+\text{const},
 \end{equation}
-with L-BFGS; the last term holds Eq.~(2) and weak priors $\mathbf c\sim\mathcal N(0,1)$, $\log\alpha\sim\mathcal N(0,1)$, $b\sim\mathcal N(0,2^2)$. Sentiment counts enter through the binomial term and comparisons through the Bradley--Terry term, so a comparison can
+where $n_{p,a}=n^+_{p,a}+n^-_{p,a}$, $\mathrm{Bin}$ is the binomial probability and $k$ runs over the extracted comparisons. We maximise
+it with L-BFGS; the prior term holds Eq.~(2) and weak priors $\mathbf c\sim\mathcal N(0,1)$, $\log\alpha\sim\mathcal N(0,1)$, $b\sim\mathcal N(0,2^2)$. Sentiment counts enter through the binomial term and comparisons through the Bradley--Terry term, so a comparison can
 overrule sentiment and vice versa. A Gaussian (Laplace) approximation around the optimum gives, for any two phones $i,j$,
 $P(\theta_i>\theta_j)$, and rank intervals.
 \paragraph{Choosing $\gamma$.} Buyer sentiment alone cannot tell how price-relative it is: because $\theta$ is centred on $\hat e$, the
