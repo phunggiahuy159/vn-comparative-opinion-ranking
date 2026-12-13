@@ -7,6 +7,7 @@
 \usepackage{fontspec}
 \setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
   ItalicFont=*-italic, BoldItalicFont=*-bolditalic]            % Helvetica clone with Vietnamese glyphs
+\newfontfamily\titlefont{lmsans10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, Ligatures=TeX]  % Latin Modern Sans, as in the EMNLP deck
 \usefonttheme[onlymath]{serif}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,array}
@@ -40,7 +41,7 @@
 \setbeamercolor{block body}{fg=ink,bg=graybox}
 \setbeamercolor{footline}{fg=soft,bg=graybox}
 \setbeamercolor{item}{fg=accent}
-\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{frametitle}{size=\Large,family=\titlefont}
 \setbeamerfont{footline}{size=\tiny}
 \setbeamertemplate{itemize items}{\raisebox{0.15ex}{\scriptsize$\blacksquare$}}
 \setbeamertemplate{blocks}[rounded][shadow=false]
@@ -91,7 +92,7 @@
 \end{tikzpicture}
 \vspace*{2.3cm}
 
-{\color{navy}\fontsize{22}{26}\selectfont\bfseries Expectation--Disconfirmation Ranking}\\[6pt]
+{\color{navy}\titlefont\fontsize{24}{28}\selectfont Expectation--Disconfirmation Ranking}\\[6pt]
 {\large Mining Vietnamese reviews to rank smartphones by aspect}
 
 \vspace{1.0cm}
