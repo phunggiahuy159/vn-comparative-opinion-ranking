@@ -15,3 +15,5 @@ playwright
 pypdf
 pypdfium2
 pillow
+# tests
+pytest

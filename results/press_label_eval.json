@@ -1,8 +1,11 @@
 {
  "n_labelled": 100,
- "gold_by": {
-  "team": 0,
-  "claude": 100
+ "gold_column": "claude_gold",
+ "provisional": true,
+ "team_labels_done": 0,
+ "strata_complete": {
+  "opinion": true,
+  "empty": true
  },
  "gold_opinion_sentences": 24,
  "systems": {

@@ -1,23 +1,41 @@
 {
-  "reviews": 1798,
+  "complete": true,
+  "expert_candidates": 239,
+  "absa_checkpoint": "results/absa_phobert-base-v2",
+  "press_tuples": "results/llm_expert_tuples_7b.jsonl",
+  "reviews": 1783,
   "reviews_by_source": {
     "tgdd": 1411,
-    "cellphones": 387
+    "cellphones": 372
   },
   "products": 102,
   "products_with_price": 102,
   "products_>=20_reviews": 27,
-  "rule_tuples_with_object": 23,
-  "linked_comparisons": 249,
+  "rule_tuples_with_object": 24,
+  "linked_comparisons": 250,
   "expert_llm_comparisons": 226,
   "edge_kinds": {
     "cat-group": 6,
-    "group-cat": 8,
-    "cat-ext": 43,
-    "cat-cat": 138,
-    "ext-cat": 37,
+    "group-cat": 9,
+    "ext-cat": 39,
+    "cat-cat": 131,
+    "cat-ext": 47,
     "group-group": 1,
-    "ext-ext": 16
+    "ext-ext": 17
+  },
+  "edge_kinds_by_source": {
+    "buyer:cat-group": 2,
+    "buyer:group-cat": 7,
+    "buyer:ext-cat": 11,
+    "buyer:cat-cat": 1,
+    "buyer:cat-ext": 2,
+    "buyer:group-group": 1,
+    "expert:cat-ext": 45,
+    "expert:ext-cat": 28,
+    "expert:cat-cat": 130,
+    "expert:ext-ext": 17,
+    "expert:cat-group": 4,
+    "expert:group-cat": 2
   },
   "by_aspect": {
     "SCREEN": 15,
@@ -25,19 +43,19 @@
     "CAMERA": 47,
     "BATTERY": 43,
     "PERFORMANCE": 41,
-    "FEATURES": 7,
+    "FEATURES": 8,
     "PRICE": 37,
     "DESIGN": 29
   },
   "top_unresolved_objects": [],
   "absa_aspect_mentions": {
-    "BATTERY": 411,
+    "BATTERY": 409,
     "CAMERA": 163,
-    "PERFORMANCE": 446,
+    "PERFORMANCE": 444,
     "SCREEN": 113,
     "DESIGN": 215,
-    "PRICE": 174,
-    "GENERAL": 677,
+    "PRICE": 172,
+    "GENERAL": 670,
     "FEATURES": 382
   }
 }

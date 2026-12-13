@@ -77,21 +77,26 @@ def prf(ids, gold, pred, w):
     return p, r, 2 * p * r / (p + r) if p + r else 0.0
 
 
-def score(n_boot, seed):
+def score(n_boot, seed, gold_from="auto", allow_missing=False):
+    """gold_from: 'team' (team_gold only), 'claude' (claude_gold only, provisional) or 'auto' (team when every row has a team
+    label, else claude). The two are never mixed in one score."""
     meta = json.loads(SAMPLE.read_text())
     stratum = {r["id"]: r["stratum"] for r in meta["rows"]}
-    gold, source = {}, {}
-    for row in csv.DictReader(open(SHEET, encoding="utf-8-sig")):
-        g = parse_gold(row["team_gold"])
-        source[row["id"]] = "team" if g is not None else "claude"
-        g = g if g is not None else parse_gold(row["claude_gold"])
-        if g is not None:
-            gold[row["id"]] = g
+    if not SHEET.exists():
+        raise SystemExit(f"{SHEET.relative_to(ROOT)} not found (git-ignored: it quotes article text); run `sample` first")
+    rows = list(csv.DictReader(open(SHEET, encoding="utf-8-sig")))
+    team_done = sum(parse_gold(r["team_gold"]) is not None for r in rows)
+    col = {"auto": "team_gold" if team_done == len(rows) else "claude_gold", "team": "team_gold", "claude": "claude_gold"}[gold_from]
+    gold = {r["id"]: parse_gold(r[col]) for r in rows if parse_gold(r[col]) is not None}
     ids = [i for i in stratum if i in gold]
+    missing_sys = [n for n, p in SYSTEMS.items() if not (ROOT / p).exists()]
+    if missing_sys and not allow_missing:
+        raise SystemExit(f"system outputs missing: {missing_sys} (use --allow_missing to score the others)")
     w = {i: meta["stratum_sizes"][stratum[i]] / meta["n_per_stratum"] for i in ids}
     rng = np.random.default_rng(seed)
     by_s = {s: [i for i in ids if stratum[i] == s] for s in meta["stratum_sizes"]}
-    res = {"n_labelled": len(ids), "gold_by": {k: sum(1 for i in ids if source[i] == k) for k in ("team", "claude")},
+    res = {"n_labelled": len(ids), "gold_column": col, "provisional": col != "team_gold", "team_labels_done": team_done,
+           "strata_complete": {s: sum(1 for i in ids if stratum[i] == s) == meta["n_per_stratum"] for s in meta["stratum_sizes"]},
            "gold_opinion_sentences": sum(1 for i in ids if gold[i]), "systems": {}}
     preds = {name: load_labels(p) for name, p in SYSTEMS.items() if (ROOT / p).exists()}
     boots = []
@@ -127,8 +132,10 @@ def main():
     ap.add_argument("--n_per", type=int, default=50)
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--n_boot", type=int, default=2000)
+    ap.add_argument("--gold", choices=["auto", "team", "claude"], default="auto")
+    ap.add_argument("--allow_missing", action="store_true")
     args = ap.parse_args()
-    sample(args.n_per, args.seed) if args.cmd == "sample" else score(args.n_boot, args.seed)
+    sample(args.n_per, args.seed) if args.cmd == "sample" else score(args.n_boot, args.seed, args.gold, args.allow_missing)
 
 
 if __name__ == "__main__":

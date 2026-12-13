@@ -26,7 +26,7 @@ report measures the extractors' accuracy and their direction-error rate ε.
 ## What to label
 
 Label only **pairwise** comparisons: one entity is better than, worse than, or equal to another named entity.
-A sentence can hold up to three comparisons. Use slots `c1_…`, `c2_…` and `c3_…`.
+A sentence can hold up to five comparisons. Use slots `c1_…` to `c5_…`; if a sentence holds more, add a note.
 
 | Column | Value |
 |---|---|
@@ -48,6 +48,12 @@ A sentence can hold up to three comparisons. Use slots `c1_…`, `c2_…` and `c
 - **Press articles:** the title phone is `THIS`. Specification differences count as comparisons only when the writer evaluates them.
   - *"pin 5.000 mAh so với 4.500 mAh của bản cũ"*: label it only if the writer says which is better.
 - **When in doubt**, leave the slot empty and write a short reason in `note`.
+- **Comparisons with the phone's own price** (*"đáng tiền so với giá"*) get no label. The LLM prompt asks for them, but they
+  never link to a catalogue phone and are dropped before ranking.
+- **What this gold set measures.** A record has four fields (subject, object, aspect, label). It scores pair, aspect and
+  direction, but not the comparative predicate, so it cannot measure full quintuple extraction.
+- **Agreement.** Two annotators agree on a sentence only if they give the same comparisons: same pair, same aspect and
+  same winner. Any other difference needs a decision in the `final` column before the gold file is written.
 
 ### Examples (constructed)
 

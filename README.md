@@ -12,11 +12,15 @@ sentiment. It corrects the popularity and price-relative-sentiment biases of Pag
 - **Current status, open items and next steps: [STATUS.md](STATUS.md)** ← start here
 - Full plan, design decisions, related work: [PLAN.md](PLAN.md)
 
-**Results in one paragraph.** On 1,894 buyer reviews and 554 press articles, EDR ranks phones closest to spec-sheet proxies:
-mean Spearman ρ = 0.48 over battery, camera, performance and screen. That compares with 0.38 for sentiment ranking, 0.39 for pRank and
-0.27 for price. The paired 95% CI of the gain over sentiment is [−0.02, 0.23], with 21–35 phones per aspect. The gain comes from
-head-to-head comparisons extracted from press articles by Qwen2.5-7B: without them EDR reaches 0.40. A product-line graph prior (phones of one line share how far they sit above their price expectation) raises EDR to 0.51 and ranks phones with few or no reviews better in 70–87% of resampled sparse settings. Three-hop chain-of-thought labelling of press sentences raises recall (0.96 vs 0.66 on a stratified sample) but not the gated ranking. In simulation, multi-source EDR
-keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls to 0.64.
+**Results in one paragraph.** On 1,879 buyer reviews and 424 press articles, EDR ranks the 35 smartphones with at least ten
+reviews closer to spec-sheet proxies than sentiment ranking and pRank: mean Spearman ρ = 0.45 over battery, camera, performance and
+screen, against 0.38 and 0.39 (paired 95% CI of the gain over sentiment [−0.01, 0.13]; 21–35 phones per aspect). With press sentiment
+through a relevance gate (EDR-MS) it reaches 0.46. Only 7 extracted press comparisons involve two ranked phones, too few to choose the
+price-relativity γ on held-out data, so γ is averaged per aspect by its evidence; a controlled ablation shows the press comparisons then
+change almost nothing. A product-line graph prior matches EDR on the full data and helps phones with few or no reviews. Three-hop
+chain-of-thought labelling of press sentences raises recall (0.96 vs 0.66 on a stratified sample) but not the gated ranking. In simulation,
+multi-source EDR keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls to 0.64.
+`make snapshot` reproduces the real-data table from a text-free snapshot in `snapshot/`, without any crawled data.
 - Reports (LaTeX, official ICLR 2027 template): [progress report](report/progress_report.tex) → `report/Group20_ProgressReport.pdf`; [final report](report/final_report.tex) → `report/final_report.pdf`. Shared preamble `report/common.tex`, references `report/refs.bib`; every table and quoted number is generated from `results/` by `report/make_tables.py` (`make report`).
 
 ## Layout
@@ -32,7 +36,7 @@ keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls 
 | `src/extractor_ds.py` | Dawid–Skene latent-class EM over extractors (rules, Qwen2.5-3B/7B/14B): per-extractor confusion matrices, direction-error ε and per-edge flip probability without gold labels |
 | `src/expert_sentiment.py`, `src/llm_aspect_sentiment.py` | press aspect sentiment per phone (second source of EDR-MS): sentences about one phone from VnExpress/GenK, labelled by Qwen2.5-7B on Kaggle (ABSA labels kept for comparison) |
 | `src/price_relativity.py` | direct test of price-relative buyer sentiment (binomial GLM, quasi-binomial SEs) and buyer vs. press positivity |
-| `src/opinion_spam.py` | opinion filtering: duplicate and same-day burst hype spam, verified vs. unverified reviewers; `pipeline_real.py --exclude results/spam_flags.json --tag clean` + `real_rank.py --tag clean` for the robustness run |
+| `src/opinion_spam.py` | opinion filtering: near-repeated five-star reviews on burst days, verified vs. unverified reviewers; `pipeline_real.py --exclude results/spam_flags.json --tag clean` + `real_rank.py --tag clean` for the robustness run |
 | `src/phone_graph.py`, `experiments/graph_prior.py` | product-line graph from names and prices (no specs); sparsity test: half the phones thinned to a share of their reviews → `results/graph_prior.json`, `figures/graph_prior.pdf` |
 | `src/llm_aspect_thor.py`, `src/press_label_eval.py` | three-hop chain-of-thought press labels (target and aspect → opinion or fact → polarity; Kaggle) and their evaluation on a blind, stratified 100-sentence sample against one-step few-shot and zero-shot prompts |
 | `src/gold_kit.py`, `docs/annotation_guidelines.md` | human gold set for comparative extraction: annotation sheets, inter-annotator κ, conversion for `extractor_agreement.py --ref` |
@@ -43,7 +47,7 @@ keeps ρ ≥ 0.91 at every level of price-relative sentiment, where pRank falls 
 | `src/make_demo.py` | static demo page: aspect → phones ranked by EDR with rank intervals and the evidence behind each comparison (`make demo` → `demo/index.html`) |
 | `src/aspect_importance.py` | real-data finding: star ratings vs aspect polarity (loss aversion) |
 | `src/run_suite.py`, `configs/`, `kaggle/push.sh` | run GPU experiment suites on Kaggle via the CLI |
-| `Makefile` | `make synthetic`, `make real`, `make demo`, `make report`, `make all` |
+| `Makefile` | `make synthetic`, `make real`, `make press-labels`, `make snapshot`, `make demo`, `make test`, `make report`, `make all` |
 | `results/`, `figures/` | metrics, study outputs, figures (checkpoints and crawled text are git-ignored) |
 
 ## Setup

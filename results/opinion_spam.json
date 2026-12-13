@@ -1,5 +1,5 @@
 {
- "reviews": 1894,
+ "reviews": 1879,
  "flagged": 96,
  "flags": {
   "duplicate": 66,
@@ -57,37 +57,37 @@
    "reviews": 15
   }
  ],
- "cps_unverified": 375,
- "cps_reviews": 480,
+ "cps_unverified": 365,
+ "cps_reviews": 465,
  "positive_star_share": {
   "flagged": 0.99,
-  "not_flagged": 0.582,
+  "not_flagged": 0.579,
   "cps_star_values": {
-   "5": 440,
-   "4": 40
+   "5": 426,
+   "4": 39
   }
  },
  "positive_aspect_opinion_share": {
   "cps_verified": [
-   0.69,
-   29
+   0.667,
+   27
   ],
   "cps_unverified": [
    0.952,
-   126
+   124
   ],
   "unverified_minus_verified": [
-   0.263,
+   0.285,
    [
-    0.103,
-    0.443
+    0.1,
+    0.478
    ]
   ]
  },
  "star_ranking": {
   "phones": 43,
   "phones_after": 43,
-  "moved": 30,
+  "moved": 29,
   "largest_shifts": [
    {
     "product": "xiaomi redmi note 15 5g",

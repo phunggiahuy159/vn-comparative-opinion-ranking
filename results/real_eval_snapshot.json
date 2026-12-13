@@ -1,0 +1,1079 @@
+{
+  "BATTERY": {
+    "edr": {
+      "gamma": {
+        "BATTERY": 0.143,
+        "CAMERA": 0.241,
+        "PERFORMANCE": 0.123,
+        "SCREEN": 0.134
+      },
+      "gamma_mode": "averaged per aspect (Laplace evidence; 7 usable comparisons < 15)",
+      "gamma_selection": {
+        "usable": 7,
+        "by_aspect": {
+          "BATTERY": 0,
+          "CAMERA": 2,
+          "PERFORMANCE": 1,
+          "SCREEN": 4
+        },
+        "articles": 1,
+        "threshold": 15,
+        "gamma_posterior": {
+          "BATTERY": {
+            "0.0": 0.537,
+            "0.2": 0.288,
+            "0.4": 0.121,
+            "0.6": 0.038,
+            "0.8": 0.01,
+            "1.0": 0.005
+          },
+          "CAMERA": {
+            "0.0": 0.391,
+            "0.2": 0.278,
+            "0.4": 0.171,
+            "0.6": 0.088,
+            "0.8": 0.041,
+            "1.0": 0.031
+          },
+          "PERFORMANCE": {
+            "0.0": 0.576,
+            "0.2": 0.279,
+            "0.4": 0.107,
+            "0.6": 0.031,
+            "0.8": 0.006,
+            "1.0": 0.001
+          },
+          "SCREEN": {
+            "0.0": 0.575,
+            "0.2": 0.261,
+            "0.4": 0.105,
+            "0.6": 0.039,
+            "0.8": 0.013,
+            "1.0": 0.006
+          }
+        },
+        "one_gamma_posterior": {
+          "0.0": 0.877,
+          "0.2": 0.116,
+          "0.4": 0.007,
+          "0.6": 0.0,
+          "0.8": 0.0,
+          "1.0": 0.0
+        }
+      },
+      "hedonic": {
+        "log_price": -0.036,
+        "brand:honor": -0.007,
+        "brand:iphone": 0.086,
+        "brand:motorola": 0.379,
+        "brand:oppo": -0.104,
+        "brand:realme": -0.005,
+        "brand:samsung": -0.133,
+        "brand:vivo": 0.191,
+        "brand:xiaomi": -0.14
+      }
+    },
+    "edr_ms": {
+      "gamma_posterior_mean_ungated": 0.308,
+      "gamma_posterior_ungated": {
+        "0.0": 0.451,
+        "0.2": 0.249,
+        "0.4": 0.013,
+        "0.6": 0.039,
+        "0.8": 0.087,
+        "1.0": 0.16
+      },
+      "press_relevance": {
+        "weight": 0.25009723146380797,
+        "slope": 0.015368326570739898,
+        "lr": 0.001037001198327984,
+        "log_bf": -1.0980937880689459,
+        "phones": 9,
+        "mentions": 50,
+        "dispersion": 1.6342943848183178
+      },
+      "gamma_posterior_mean": 0.184,
+      "expert_mentions": 50,
+      "phones_with_expert": 9
+    },
+    "proxy": {
+      "target": "battery mAh",
+      "n": 23,
+      "sentiment": {
+        "spearman": 0.06,
+        "ci95": [
+          -0.342,
+          0.463
+        ]
+      },
+      "PageRank": {
+        "spearman": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "HITS": {
+        "spearman": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "Bradley-Terry": {
+        "spearman": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "pRank": {
+        "spearman": 0.074,
+        "ci95": [
+          -0.313,
+          0.458
+        ]
+      },
+      "EDR": {
+        "spearman": 0.091,
+        "ci95": [
+          -0.27,
+          0.442
+        ]
+      },
+      "EDR, one \u03b3": {
+        "spearman": 0.03,
+        "ci95": [
+          -0.334,
+          0.397
+        ]
+      },
+      "EDR + graph": {
+        "spearman": 0.091,
+        "ci95": [
+          -0.27,
+          0.442
+        ]
+      },
+      "Borda": {
+        "spearman": -0.017,
+        "ci95": [
+          -0.405,
+          0.375
+        ]
+      },
+      "expert sentiment": {
+        "spearman": 0.211,
+        "ci95": [
+          -0.107,
+          0.542
+        ]
+      },
+      "pooled sentiment": {
+        "spearman": 0.047,
+        "ci95": [
+          -0.35,
+          0.429
+        ]
+      },
+      "EDR-MS, ungated": {
+        "spearman": 0.261,
+        "ci95": [
+          -0.127,
+          0.593
+        ]
+      },
+      "EDR-MS": {
+        "spearman": 0.138,
+        "ci95": [
+          -0.215,
+          0.497
+        ]
+      },
+      "price only": {
+        "spearman": -0.097,
+        "ci95": [
+          -0.5,
+          0.352
+        ]
+      }
+    }
+  },
+  "CAMERA": {
+    "edr": {
+      "gamma": {
+        "BATTERY": 0.143,
+        "CAMERA": 0.241,
+        "PERFORMANCE": 0.123,
+        "SCREEN": 0.134
+      },
+      "gamma_mode": "averaged per aspect (Laplace evidence; 7 usable comparisons < 15)",
+      "gamma_selection": {
+        "usable": 7,
+        "by_aspect": {
+          "BATTERY": 0,
+          "CAMERA": 2,
+          "PERFORMANCE": 1,
+          "SCREEN": 4
+        },
+        "articles": 1,
+        "threshold": 15,
+        "gamma_posterior": {
+          "BATTERY": {
+            "0.0": 0.537,
+            "0.2": 0.288,
+            "0.4": 0.121,
+            "0.6": 0.038,
+            "0.8": 0.01,
+            "1.0": 0.005
+          },
+          "CAMERA": {
+            "0.0": 0.391,
+            "0.2": 0.278,
+            "0.4": 0.171,
+            "0.6": 0.088,
+            "0.8": 0.041,
+            "1.0": 0.031
+          },
+          "PERFORMANCE": {
+            "0.0": 0.576,
+            "0.2": 0.279,
+            "0.4": 0.107,
+            "0.6": 0.031,
+            "0.8": 0.006,
+            "1.0": 0.001
+          },
+          "SCREEN": {
+            "0.0": 0.575,
+            "0.2": 0.261,
+            "0.4": 0.105,
+            "0.6": 0.039,
+            "0.8": 0.013,
+            "1.0": 0.006
+          }
+        },
+        "one_gamma_posterior": {
+          "0.0": 0.877,
+          "0.2": 0.116,
+          "0.4": 0.007,
+          "0.6": 0.0,
+          "0.8": 0.0,
+          "1.0": 0.0
+        }
+      },
+      "hedonic": {
+        "log_price": 0.144,
+        "brand:honor": -0.064,
+        "brand:iphone": -0.173,
+        "brand:motorola": 0.138,
+        "brand:oppo": -0.141,
+        "brand:realme": 0.039,
+        "brand:samsung": 0.198,
+        "brand:vivo": -0.184,
+        "brand:xiaomi": 0.197
+      }
+    },
+    "edr_ms": {
+      "gamma_posterior_mean_ungated": 0.244,
+      "gamma_posterior_ungated": {
+        "0.0": 0.416,
+        "0.2": 0.267,
+        "0.4": 0.146,
+        "0.6": 0.074,
+        "0.8": 0.048,
+        "1.0": 0.049
+      },
+      "press_relevance": {
+        "weight": 0.5873925054336104,
+        "slope": 0.40178091938768246,
+        "lr": 3.1912996399642566,
+        "log_bf": 0.3531964950881281,
+        "phones": 12,
+        "mentions": 97,
+        "dispersion": 0.3810637207744446
+      },
+      "gamma_posterior_mean": 0.242,
+      "expert_mentions": 97,
+      "phones_with_expert": 12
+    },
+    "proxy": {
+      "target": "main MP (weak)",
+      "n": 35,
+      "sentiment": {
+        "spearman": 0.242,
+        "ci95": [
+          -0.045,
+          0.483
+        ]
+      },
+      "PageRank": {
+        "spearman": 0.054,
+        "ci95": [
+          -0.405,
+          0.483
+        ]
+      },
+      "HITS": {
+        "spearman": 0.054,
+        "ci95": [
+          -0.405,
+          0.483
+        ]
+      },
+      "Bradley-Terry": {
+        "spearman": 0.42,
+        "ci95": [
+          -0.078,
+          0.711
+        ]
+      },
+      "pRank": {
+        "spearman": 0.224,
+        "ci95": [
+          -0.06,
+          0.48
+        ]
+      },
+      "EDR": {
+        "spearman": 0.374,
+        "ci95": [
+          0.09,
+          0.578
+        ]
+      },
+      "EDR, one \u03b3": {
+        "spearman": 0.062,
+        "ci95": [
+          -0.254,
+          0.374
+        ]
+      },
+      "EDR + graph": {
+        "spearman": 0.394,
+        "ci95": [
+          0.117,
+          0.596
+        ]
+      },
+      "Borda": {
+        "spearman": 0.278,
+        "ci95": [
+          -0.077,
+          0.561
+        ]
+      },
+      "expert sentiment": {
+        "spearman": 0.03,
+        "ci95": [
+          -0.488,
+          0.453
+        ]
+      },
+      "pooled sentiment": {
+        "spearman": 0.219,
+        "ci95": [
+          -0.137,
+          0.537
+        ]
+      },
+      "EDR-MS, ungated": {
+        "spearman": 0.389,
+        "ci95": [
+          0.116,
+          0.588
+        ]
+      },
+      "EDR-MS": {
+        "spearman": 0.373,
+        "ci95": [
+          0.108,
+          0.583
+        ]
+      },
+      "price only": {
+        "spearman": -0.298,
+        "ci95": [
+          -0.645,
+          0.091
+        ]
+      }
+    }
+  },
+  "PERFORMANCE": {
+    "edr": {
+      "gamma": {
+        "BATTERY": 0.143,
+        "CAMERA": 0.241,
+        "PERFORMANCE": 0.123,
+        "SCREEN": 0.134
+      },
+      "gamma_mode": "averaged per aspect (Laplace evidence; 7 usable comparisons < 15)",
+      "gamma_selection": {
+        "usable": 7,
+        "by_aspect": {
+          "BATTERY": 0,
+          "CAMERA": 2,
+          "PERFORMANCE": 1,
+          "SCREEN": 4
+        },
+        "articles": 1,
+        "threshold": 15,
+        "gamma_posterior": {
+          "BATTERY": {
+            "0.0": 0.537,
+            "0.2": 0.288,
+            "0.4": 0.121,
+            "0.6": 0.038,
+            "0.8": 0.01,
+            "1.0": 0.005
+          },
+          "CAMERA": {
+            "0.0": 0.391,
+            "0.2": 0.278,
+            "0.4": 0.171,
+            "0.6": 0.088,
+            "0.8": 0.041,
+            "1.0": 0.031
+          },
+          "PERFORMANCE": {
+            "0.0": 0.576,
+            "0.2": 0.279,
+            "0.4": 0.107,
+            "0.6": 0.031,
+            "0.8": 0.006,
+            "1.0": 0.001
+          },
+          "SCREEN": {
+            "0.0": 0.575,
+            "0.2": 0.261,
+            "0.4": 0.105,
+            "0.6": 0.039,
+            "0.8": 0.013,
+            "1.0": 0.006
+          }
+        },
+        "one_gamma_posterior": {
+          "0.0": 0.877,
+          "0.2": 0.116,
+          "0.4": 0.007,
+          "0.6": 0.0,
+          "0.8": 0.0,
+          "1.0": 0.0
+        }
+      },
+      "hedonic": {
+        "log_price": 0.192,
+        "brand:honor": 0.064,
+        "brand:iphone": -0.176,
+        "brand:motorola": 0.197,
+        "brand:oppo": -0.21,
+        "brand:realme": 0.035,
+        "brand:samsung": 0.066,
+        "brand:vivo": -0.233,
+        "brand:xiaomi": -0.191
+      }
+    },
+    "edr_ms": {
+      "gamma_posterior_mean_ungated": 0.909,
+      "gamma_posterior_ungated": {
+        "0.0": 0.02,
+        "0.2": 0.004,
+        "0.4": 0.026,
+        "0.6": 0.039,
+        "0.8": 0.185,
+        "1.0": 0.726
+      },
+      "press_relevance": {
+        "weight": 0.0,
+        "slope": -0.12126280606260705,
+        "lr": 0.040387983807541876,
+        "log_bf": -1.131098554593252,
+        "phones": 10,
+        "mentions": 51,
+        "dispersion": 2.6277453762265988
+      },
+      "gamma_posterior_mean": 0.123,
+      "expert_mentions": 51,
+      "phones_with_expert": 10
+    },
+    "proxy": {
+      "target": "chip perf. rank",
+      "n": 33,
+      "sentiment": {
+        "spearman": 0.564,
+        "ci95": [
+          0.26,
+          0.749
+        ]
+      },
+      "PageRank": {
+        "spearman": 0.339,
+        "ci95": [
+          0.122,
+          0.548
+        ]
+      },
+      "HITS": {
+        "spearman": 0.348,
+        "ci95": [
+          0.122,
+          0.57
+        ]
+      },
+      "Bradley-Terry": {
+        "spearman": 0.182,
+        "ci95": [
+          -0.279,
+          0.54
+        ]
+      },
+      "pRank": {
+        "spearman": 0.565,
+        "ci95": [
+          0.271,
+          0.748
+        ]
+      },
+      "EDR": {
+        "spearman": 0.619,
+        "ci95": [
+          0.346,
+          0.79
+        ]
+      },
+      "EDR, one \u03b3": {
+        "spearman": 0.601,
+        "ci95": [
+          0.311,
+          0.776
+        ]
+      },
+      "EDR + graph": {
+        "spearman": 0.616,
+        "ci95": [
+          0.343,
+          0.788
+        ]
+      },
+      "Borda": {
+        "spearman": 0.367,
+        "ci95": [
+          -0.014,
+          0.677
+        ]
+      },
+      "expert sentiment": {
+        "spearman": 0.505,
+        "ci95": [
+          0.193,
+          0.727
+        ]
+      },
+      "pooled sentiment": {
+        "spearman": 0.579,
+        "ci95": [
+          0.316,
+          0.755
+        ]
+      },
+      "EDR-MS, ungated": {
+        "spearman": 0.116,
+        "ci95": [
+          -0.217,
+          0.404
+        ]
+      },
+      "EDR-MS": {
+        "spearman": 0.619,
+        "ci95": [
+          0.346,
+          0.79
+        ]
+      },
+      "price only": {
+        "spearman": 0.836,
+        "ci95": [
+          0.643,
+          0.923
+        ]
+      }
+    }
+  },
+  "SCREEN": {
+    "edr": {
+      "gamma": {
+        "BATTERY": 0.143,
+        "CAMERA": 0.241,
+        "PERFORMANCE": 0.123,
+        "SCREEN": 0.134
+      },
+      "gamma_mode": "averaged per aspect (Laplace evidence; 7 usable comparisons < 15)",
+      "gamma_selection": {
+        "usable": 7,
+        "by_aspect": {
+          "BATTERY": 0,
+          "CAMERA": 2,
+          "PERFORMANCE": 1,
+          "SCREEN": 4
+        },
+        "articles": 1,
+        "threshold": 15,
+        "gamma_posterior": {
+          "BATTERY": {
+            "0.0": 0.537,
+            "0.2": 0.288,
+            "0.4": 0.121,
+            "0.6": 0.038,
+            "0.8": 0.01,
+            "1.0": 0.005
+          },
+          "CAMERA": {
+            "0.0": 0.391,
+            "0.2": 0.278,
+            "0.4": 0.171,
+            "0.6": 0.088,
+            "0.8": 0.041,
+            "1.0": 0.031
+          },
+          "PERFORMANCE": {
+            "0.0": 0.576,
+            "0.2": 0.279,
+            "0.4": 0.107,
+            "0.6": 0.031,
+            "0.8": 0.006,
+            "1.0": 0.001
+          },
+          "SCREEN": {
+            "0.0": 0.575,
+            "0.2": 0.261,
+            "0.4": 0.105,
+            "0.6": 0.039,
+            "0.8": 0.013,
+            "1.0": 0.006
+          }
+        },
+        "one_gamma_posterior": {
+          "0.0": 0.877,
+          "0.2": 0.116,
+          "0.4": 0.007,
+          "0.6": 0.0,
+          "0.8": 0.0,
+          "1.0": 0.0
+        }
+      },
+      "hedonic": {
+        "log_price": 0.338,
+        "brand:honor": -0.016,
+        "brand:iphone": -0.439,
+        "brand:motorola": 0.346,
+        "brand:oppo": -0.24,
+        "brand:realme": 0.151,
+        "brand:samsung": 0.129,
+        "brand:vivo": 0.0,
+        "brand:xiaomi": 0.067
+      }
+    },
+    "edr_ms": {
+      "gamma_posterior_mean_ungated": 0.142,
+      "gamma_posterior_ungated": {
+        "0.0": 0.57,
+        "0.2": 0.256,
+        "0.4": 0.106,
+        "0.6": 0.039,
+        "0.8": 0.013,
+        "1.0": 0.015
+      },
+      "press_relevance": {
+        "weight": 0.0,
+        "slope": -3.0638488589576216,
+        "lr": 2.2219242829206634,
+        "log_bf": 0.0712413706204138,
+        "phones": 8,
+        "mentions": 30,
+        "dispersion": 0.052159280869505976
+      },
+      "gamma_posterior_mean": 0.134,
+      "expert_mentions": 30,
+      "phones_with_expert": 8
+    },
+    "proxy": {
+      "target": "peak nits",
+      "n": 21,
+      "sentiment": {
+        "spearman": 0.663,
+        "ci95": [
+          0.402,
+          0.833
+        ]
+      },
+      "PageRank": {
+        "spearman": 0.269,
+        "ci95": [
+          0.056,
+          0.533
+        ]
+      },
+      "HITS": {
+        "spearman": 0.269,
+        "ci95": [
+          0.056,
+          0.53
+        ]
+      },
+      "Bradley-Terry": {
+        "spearman": 0.0,
+        "ci95": [
+          -0.354,
+          0.375
+        ]
+      },
+      "pRank": {
+        "spearman": 0.708,
+        "ci95": [
+          0.438,
+          0.878
+        ]
+      },
+      "EDR": {
+        "spearman": 0.701,
+        "ci95": [
+          0.381,
+          0.869
+        ]
+      },
+      "EDR, one \u03b3": {
+        "spearman": 0.68,
+        "ci95": [
+          0.338,
+          0.86
+        ]
+      },
+      "EDR + graph": {
+        "spearman": 0.698,
+        "ci95": [
+          0.39,
+          0.863
+        ]
+      },
+      "Borda": {
+        "spearman": 0.522,
+        "ci95": [
+          0.165,
+          0.756
+        ]
+      },
+      "expert sentiment": {
+        "spearman": 0.282,
+        "ci95": [
+          -0.13,
+          0.609
+        ]
+      },
+      "pooled sentiment": {
+        "spearman": 0.665,
+        "ci95": [
+          0.408,
+          0.834
+        ]
+      },
+      "EDR-MS, ungated": {
+        "spearman": 0.723,
+        "ci95": [
+          0.43,
+          0.861
+        ]
+      },
+      "EDR-MS": {
+        "spearman": 0.701,
+        "ci95": [
+          0.381,
+          0.869
+        ]
+      },
+      "price only": {
+        "spearman": 0.634,
+        "ci95": [
+          0.182,
+          0.912
+        ]
+      }
+    }
+  },
+  "_overall": {
+    "sentiment": {
+      "mean_spearman": 0.382,
+      "diff_vs_sentiment": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "aspects": 4
+    },
+    "pRank": {
+      "mean_spearman": 0.393,
+      "diff_vs_sentiment": 0.011,
+      "ci95": [
+        -0.016,
+        0.043
+      ],
+      "aspects": 4
+    },
+    "EDR": {
+      "mean_spearman": 0.446,
+      "diff_vs_sentiment": 0.064,
+      "ci95": [
+        -0.007,
+        0.128
+      ],
+      "aspects": 4
+    },
+    "EDR, one \u03b3": {
+      "mean_spearman": 0.343,
+      "diff_vs_sentiment": -0.039,
+      "ci95": [
+        -0.123,
+        0.029
+      ],
+      "aspects": 4
+    },
+    "EDR + graph": {
+      "mean_spearman": 0.45,
+      "diff_vs_sentiment": 0.068,
+      "ci95": [
+        -0.007,
+        0.132
+      ],
+      "aspects": 4
+    },
+    "Borda": {
+      "mean_spearman": 0.288,
+      "diff_vs_sentiment": -0.094,
+      "ci95": [
+        -0.204,
+        0.009
+      ],
+      "aspects": 4
+    },
+    "expert sentiment": {
+      "mean_spearman": 0.257,
+      "diff_vs_sentiment": -0.125,
+      "ci95": [
+        -0.352,
+        0.085
+      ],
+      "aspects": 4
+    },
+    "pooled sentiment": {
+      "mean_spearman": 0.377,
+      "diff_vs_sentiment": -0.005,
+      "ci95": [
+        -0.085,
+        0.074
+      ],
+      "aspects": 4
+    },
+    "EDR-MS, ungated": {
+      "mean_spearman": 0.372,
+      "diff_vs_sentiment": -0.01,
+      "ci95": [
+        -0.114,
+        0.09
+      ],
+      "aspects": 4
+    },
+    "EDR-MS": {
+      "mean_spearman": 0.458,
+      "diff_vs_sentiment": 0.076,
+      "ci95": [
+        0.0,
+        0.139
+      ],
+      "aspects": 4
+    },
+    "price only": {
+      "mean_spearman": 0.269,
+      "diff_vs_sentiment": -0.113,
+      "ci95": [
+        -0.319,
+        0.116
+      ],
+      "aspects": 4
+    }
+  },
+  "_graph_prior": {
+    "lam_posterior": {
+      "BATTERY": {
+        "0.0": 0.0,
+        "1.0": 0.0,
+        "3.0": 0.008,
+        "10.0": 0.991
+      },
+      "CAMERA": {
+        "0.0": 0.0,
+        "1.0": 0.003,
+        "3.0": 0.05,
+        "10.0": 0.947
+      },
+      "PERFORMANCE": {
+        "0.0": 0.0,
+        "1.0": 0.0,
+        "3.0": 0.004,
+        "10.0": 0.996
+      },
+      "SCREEN": {
+        "0.0": 0.002,
+        "1.0": 0.025,
+        "3.0": 0.147,
+        "10.0": 0.826
+      }
+    },
+    "gamma_mean": {
+      "BATTERY": 0.199,
+      "CAMERA": 0.308,
+      "PERFORMANCE": 0.166,
+      "SCREEN": 0.187
+    },
+    "graph": {
+      "phones": 35,
+      "edges": 40,
+      "lines": 16,
+      "lines_with_2plus": 9,
+      "isolated": 7
+    },
+    "vs_EDR": {
+      "diff": 0.004,
+      "ci95": [
+        -0.012,
+        0.02
+      ]
+    }
+  },
+  "_overall_extra": {
+    "sentiment": {
+      "ndcg@5": 0.719,
+      "by_aspect": {
+        "BATTERY": 0.538,
+        "CAMERA": 0.603,
+        "PERFORMANCE": 0.873,
+        "SCREEN": 0.86
+      }
+    },
+    "PageRank": {
+      "ndcg@5": 0.637,
+      "by_aspect": {
+        "BATTERY": 0.556,
+        "CAMERA": 0.561,
+        "PERFORMANCE": 0.75,
+        "SCREEN": 0.683
+      }
+    },
+    "HITS": {
+      "ndcg@5": 0.647,
+      "by_aspect": {
+        "BATTERY": 0.556,
+        "CAMERA": 0.561,
+        "PERFORMANCE": 0.789,
+        "SCREEN": 0.683
+      }
+    },
+    "Bradley-Terry": {
+      "ndcg@5": 0.633,
+      "by_aspect": {
+        "BATTERY": 0.556,
+        "CAMERA": 0.571,
+        "PERFORMANCE": 0.785,
+        "SCREEN": 0.618
+      }
+    },
+    "pRank": {
+      "ndcg@5": 0.728,
+      "by_aspect": {
+        "BATTERY": 0.539,
+        "CAMERA": 0.644,
+        "PERFORMANCE": 0.869,
+        "SCREEN": 0.86
+      }
+    },
+    "EDR": {
+      "ndcg@5": 0.75,
+      "by_aspect": {
+        "BATTERY": 0.584,
+        "CAMERA": 0.693,
+        "PERFORMANCE": 0.892,
+        "SCREEN": 0.831
+      }
+    },
+    "EDR, one \u03b3": {
+      "ndcg@5": 0.758,
+      "by_aspect": {
+        "BATTERY": 0.584,
+        "CAMERA": 0.693,
+        "PERFORMANCE": 0.892,
+        "SCREEN": 0.863
+      }
+    },
+    "EDR + graph": {
+      "ndcg@5": 0.757,
+      "by_aspect": {
+        "BATTERY": 0.584,
+        "CAMERA": 0.693,
+        "PERFORMANCE": 0.892,
+        "SCREEN": 0.859
+      }
+    },
+    "Borda": {
+      "ndcg@5": 0.758,
+      "by_aspect": {
+        "BATTERY": 0.562,
+        "CAMERA": 0.703,
+        "PERFORMANCE": 0.932,
+        "SCREEN": 0.836
+      }
+    },
+    "expert sentiment": {
+      "ndcg@5": 0.721,
+      "by_aspect": {
+        "BATTERY": 0.653,
+        "CAMERA": 0.709,
+        "PERFORMANCE": 0.825,
+        "SCREEN": 0.698
+      }
+    },
+    "pooled sentiment": {
+      "ndcg@5": 0.752,
+      "by_aspect": {
+        "BATTERY": 0.593,
+        "CAMERA": 0.699,
+        "PERFORMANCE": 0.853,
+        "SCREEN": 0.862
+      }
+    },
+    "EDR-MS, ungated": {
+      "ndcg@5": 0.706,
+      "by_aspect": {
+        "BATTERY": 0.621,
+        "CAMERA": 0.654,
+        "PERFORMANCE": 0.717,
+        "SCREEN": 0.831
+      }
+    },
+    "EDR-MS": {
+      "ndcg@5": 0.742,
+      "by_aspect": {
+        "BATTERY": 0.584,
+        "CAMERA": 0.659,
+        "PERFORMANCE": 0.892,
+        "SCREEN": 0.831
+      }
+    },
+    "price only": {
+      "ndcg@5": 0.646,
+      "by_aspect": {
+        "BATTERY": 0.312,
+        "CAMERA": 0.473,
+        "PERFORMANCE": 0.967,
+        "SCREEN": 0.833
+      }
+    }
+  }
+}

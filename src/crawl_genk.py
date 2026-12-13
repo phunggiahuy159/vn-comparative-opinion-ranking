@@ -49,7 +49,7 @@ def sitemap_urls(years):
     for y in years:
         for m in range(1, 13):
             for r in RANGES:
-                x = get(f"https://genk.vn/StaticSitemaps/sitemaps-{y}-{m}-{r}.xml", delay=1)
+                x = get(f"https://genk.vn/StaticSitemaps/sitemaps-{y}-{m}-{r}.xml", delay=5)
                 if x:
                     out += re.findall(r"<loc>([^<]+)</loc>", x)
     return list(dict.fromkeys(out))

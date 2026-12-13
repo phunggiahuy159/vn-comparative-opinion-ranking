@@ -4,7 +4,12 @@ Writes report/tables/{absa,synthetic,real}.tex (complete tabular environments) a
 (\newcommand macros used in the text). Run from anywhere:  python report/make_tables.py
 """
 import json
+import sys
 import math
+
+import numpy as np
+
+ASPECTS = ["BATTERY", "CAMERA", "PERFORMANCE", "SCREEN"]
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +22,19 @@ def f(x, d=3):
         return "--"
     s = f"{abs(x):.{d}f}"
     return f"$-${s}" if x < 0 and float(s) != 0 else s
+
+
+def signed(x, d=2):
+    """+0.05 / $-$0.05 / 0.00 (no sign on values that round to zero)."""
+    if abs(x) < 0.5 * 10 ** -d:
+        return f"{0:.{d}f}"
+    return f"{x:+.{d}f}".replace("+", "$+$").replace("-", "$-$")
+
+
+def ci(lo, hi):
+    """'[lo, hi]' with two decimals, or three when an endpoint is non-zero but rounds to 0.00 (so the sign stays visible)."""
+    d = 3 if any(x is not None and x != 0 and abs(x) < 0.005 for x in (lo, hi)) else 2
+    return f"[{f(lo, d)}, {f(hi, d)}]"
 
 
 def load(p):
@@ -64,18 +82,16 @@ def absa_full():
     best = max((float(r["pair_microF1_mean"]) for r in runs), default=None)
 
     def c(r, key):
-        m, sd = float(r[key + "_mean"]), r.get(key + "_std")
+        m, sd = float(r[key + "_mean"]), r.get(key + "_std") or None
         txt = f(m)
         if key == "pair_microF1" and abs(m - best) < 5e-5:
             txt = rf"\textbf{{{txt}}}"
         return txt + (rf"{{\scriptsize$\pm${f(float(sd), 3)}}}" if sd else "")
-    for r in runs:
-        rows.append(f"{label.get(r['model'], r['model'])}, multi-task & {r['n_seeds']} & {c(r, 'det_microF1')} & {c(r, 'pair_microF1')} & "
+    for r in sorted(runs, key=lambda r: (r["model"], -int(r.get("segment", 1)))):
+        name = label.get(r["model"], r["model"])
+        name = rf"\quad {name}, no word segmentation" if "phobert" in r["model"] and r.get("segment") == "0" else f"{name}, multi-task"
+        rows.append(f"{name} & {r['n_seeds']} & {c(r, 'det_microF1')} & {c(r, 'pair_microF1')} & "
                     + " & ".join(c(r, a + '_pair') for a in asp) + r" \\")
-    ns = load("absa_phobert-base-v2-noseg_s42/metrics.json")
-    if ns:
-        rows.append(rf"\quad PhoBERT-base-v2, no word segmentation & 1 & {f(ns['aspect_detection_microF1'])} & "
-                    rf"{f(ns['aspect_polarity_microF1'])} & -- & -- & -- & -- \\")
     rows += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(rows)
 
@@ -167,7 +183,7 @@ def real():
     proxy_name = {"BATTERY": "Battery & mAh", "SCREEN": "Screen & peak nits", "CAMERA": "Camera & main MP",
                   "PERFORMANCE": "Performance & chip rank"}
     cols = [("price only", "Price only"), ("sentiment", "Sentiment"), ("pRank", "pRank"), ("pooled sentiment", "Pooled"),
-            ("EDR", "EDR"), ("EDR + graph", "EDR + graph"), ("EDR-MS", "EDR-MS")]
+            ("EDR, one γ", "EDR, one $\\gamma$"), ("EDR", "EDR"), ("EDR + graph", "EDR + graph"), ("EDR-MS", "EDR-MS")]
     cols = [(k, c) for k, c in cols if any(k in ((ev.get(a) or {}).get("proxy") or {}) for a in ev)]
     rows = [r"\begin{tabular}{@{}ll" + "c" * len(cols) + "@{}}", r"\toprule", "Aspect & Proxy ($n$) & " + " & ".join(c for _, c in cols) + r" \\",
             r"\midrule"]
@@ -179,8 +195,8 @@ def real():
         for k, _ in cols:
             x = p.get(k) or {}
             lo, hi = (x.get("ci95") or [None, None])
-            ci = k in ("sentiment", "EDR", "EDR + graph", "EDR-MS")
-            cells.append(f"{f(x.get('spearman'), 2)}" + (f" {{\\tiny[{f(lo, 2)}, {f(hi, 2)}]}}" if ci else ""))
+            show_ci = k in ("sentiment", "EDR", "EDR-MS")
+            cells.append(f"{f(x.get('spearman'), 2)}" + (f" {{\\tiny[{f(lo, 2)}, {f(hi, 2)}]}}" if show_ci else ""))
         asp, prox = proxy_name[a].split(" & ")
         rows.append(f"{asp} & {prox} ({p['n']}) & " + " & ".join(cells) + r" \\")
     ov = ev.get("_overall") or {}
@@ -191,11 +207,26 @@ def real():
             if not x:
                 cells.append("--"); cis.append(""); continue
             cells.append(f(x['mean_spearman'], 2))
-            cis.append("" if k == "sentiment" else f"{{\\tiny[{f(x['ci95'][0], 2)}, {f(x['ci95'][1], 2)}]}}")
+            cis.append("" if k == "sentiment" else f"{{\\tiny{ci(*x['ci95'])}}}")
         rows += [r"\midrule", r"\multicolumn{2}{@{}l}{Mean over aspects} & " + " & ".join(cells) + r" \\",
                  r"\multicolumn{2}{@{}l}{\quad {\tiny gain over sentiment, 95\% CI}} & " + " & ".join(cis) + r" \\"]
     rows += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(rows)
+
+
+def press_ablation():
+    """Controlled test of the press comparisons (experiments/press_ablation.py): each row fixes the fitting procedure."""
+    r = load("press_ablation.json")
+    if not r:
+        return "% press_ablation.json missing"
+    L = [r"\begin{tabular}{@{}lccc@{}}", r"\toprule",
+         r"Fitting procedure (held fixed in a row) & Buyer comparisons only & Buyer + press comparisons & Difference, 95\% CI \\", r"\midrule"]
+    for name, x in r["rows"].items():
+        lab = name.replace("γ", "$\\gamma$")
+        d = f"{signed(x['diff'])} {ci(*x['ci95'])}"
+        L.append(f"{lab} & {f(x['buyer only'], 2)} & {f(x['buyer + press'], 2)} & {d} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(L)
 
 
 def extraction():
@@ -205,21 +236,21 @@ def extraction():
     if not ag:
         return "% extractor_agreement.json missing"
     names = {"rules": "Rules", "3B": "Qwen2.5-3B", "7B": "Qwen2.5-7B", "14B": "Qwen2.5-14B"}
-    out = [r"\begin{tabular}{@{}lcccccccc@{}}", r"\toprule",
-           r" & \multicolumn{3}{c}{Buyer reviews (vs.\ 14B)} & \multicolumn{3}{c}{Press (vs.\ 14B)} & \multicolumn{2}{c}{Dawid--Skene $\varepsilon$} \\",
-           r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}",
-           r"Extractor & sent.\ F1 & pair F1 & $\varepsilon$ & sent.\ F1 & pair F1 & $\varepsilon$ & 3 extr. & 4 extr. \\", r"\midrule"]
+    out = [r"\begin{tabular}{@{}lcccccccccc@{}}", r"\toprule",
+           r" & \multicolumn{4}{c}{Buyer reviews (vs.\ 14B)} & \multicolumn{4}{c}{Press (vs.\ 14B)} & \multicolumn{2}{c}{Dawid--Skene $\varepsilon$} \\",
+           r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-11}",
+           r"Extractor & sent.\ F1 & pair F1 & strict F1 & $\varepsilon$ & sent.\ F1 & pair F1 & strict F1 & $\varepsilon$ & 3 extr. & 4 extr. \\", r"\midrule"]
     for k in ["rules", "3B", "7B", "14B"]:
         a = ag["systems"].get(k)
         cells = [names[k]]
         for part in ("buyer", "expert"):
             x = (a or {}).get(part)
             if k == "14B":
-                cells += ["\\textit{ref.}", "--", "--"]
+                cells += ["\\textit{ref.}", "--", "--", "--"]
             elif x:
-                cells += [f(x["sentence_F1"], 2), f(x["pair_F1"], 2), f(x["epsilon"], 2) if x["epsilon"] is not None else "--"]
+                cells += [f(x["sentence_F1"], 2), f(x["pair_F1"], 2), f(x["strict_F1"], 2), f(x["epsilon"], 2) if x["epsilon"] is not None else "--"]
             else:
-                cells += ["--"] * 3
+                cells += ["--"] * 4
         cells.append(f((ds3 or {}).get("per_extractor", {}).get(k, {}).get("epsilon"), 2) if k in (ds3 or {}).get("per_extractor", {}) else "--")
         cells.append(f((ds4 or {}).get("per_extractor", {}).get(k, {}).get("epsilon"), 2) if k in (ds4 or {}).get("per_extractor", {}) else "--")
         out.append(" & ".join(cells) + r" \\")
@@ -266,8 +297,9 @@ def numbers():
     m["NProducts"] = str(st.get("products", 0))
     m["NLinkedComps"] = str(st.get("linked_comparisons", 0))
     m["NExpertEdges"] = str(st.get("expert_llm_comparisons", 0))
-    cand = ROOT / "data" / "expert_candidates.jsonl"
-    m["NExpertCandidates"] = str(sum(1 for _ in open(cand))) if cand.exists() else "0"
+    if st.get("expert_candidates") is None:   # tracked in results/, so a clean checkout reproduces the number
+        sys.exit("results/real_pipeline_stats.json has no expert_candidates count: rerun src/pipeline_real.py")
+    m["NExpertCandidates"] = str(st["expert_candidates"])
     sp, cl = load("opinion_spam.json"), load("real_eval_clean.json")
     if sp:
         m["NSpam"] = str(sp["flagged"])
@@ -284,12 +316,14 @@ def numbers():
         m["SpamStarPhones"] = str(sp["star_ranking"]["phones"]); m["SpamStarMoved"] = str(sp["star_ranking"]["moved"])
     if cl and (load("real_eval.json") or {}).get("_overall"):
         full = load("real_eval.json")["_overall"]
-        m["SpamMaxShiftRho"] = f"{max(abs(cl['_overall'][n]['mean_spearman'] - full[n]['mean_spearman']) for n in full if n in cl['_overall'] and n != 'EDR + graph'):.2f}"
+        shifts = {n: abs(cl['_overall'][n]['mean_spearman'] - full[n]['mean_spearman']) for n in full if n in cl['_overall']}
+        m["SpamMaxShiftRho"] = f"{max(shifts.values()):.2f}"
+        m["SpamMaxShiftRanker"] = max(shifts, key=shifts.get).replace("γ", "$\\gamma$")
         g_cl = cl["_overall"].get("EDR + graph")
         if g_cl:
             m["GraphCleanRho"] = f(g_cl["mean_spearman"], 2)
-            m["GraphCleanCI"] = f"[{f(g_cl['ci95'][0], 2)}, {f(g_cl['ci95'][1], 2)}]"
-            m["GraphCleanVsEDR"] = f"{cl['_graph_prior']['vs_EDR']['diff']:+.2f} [{f(cl['_graph_prior']['vs_EDR']['ci95'][0], 2)}, {f(cl['_graph_prior']['vs_EDR']['ci95'][1], 2)}]".replace("+", "$+$")
+            m["GraphCleanCI"] = ci(*g_cl["ci95"])
+            m["GraphCleanVsEDR"] = (f"{cl['_graph_prior']['vs_EDR']['diff']:+.2f} ".replace("+", "$+$") + ci(*cl["_graph_prior"]["vs_EDR"]["ci95"]))
     e2 = load("synthetic/e2_breakeven.json")
     if e2:
         edr, price = e2["series"]["EDR (ours)"][0], e2["series"]["price only"][0]
@@ -307,10 +341,13 @@ def numbers():
         g = gp["graph"]
         m["GraphEdges"], m["GraphLines"], m["GraphIsolated"] = str(g["edges"]), str(g["lines_with_2plus"]), str(g["isolated"])
         lp = gp["lam_posterior"]
+        if lp and isinstance(next(iter(lp.values())), dict):   # per aspect: average the λ weights over aspects
+            lams = next(iter(lp.values())).keys()
+            lp = {l: sum(v[l] for v in lp.values()) / len(lp) for l in lams}
         m["GraphLamTop"] = max(lp, key=lp.get).rstrip("0").rstrip(".")
         m["GraphLamTopW"] = f(lp[max(lp, key=lp.get)], 2)
         m["GraphRho"] = f(ev["_overall"]["EDR + graph"]["mean_spearman"], 2)
-        m["GraphVsEDR"] = f"{gp['vs_EDR']['diff']:+.2f} [{f(gp['vs_EDR']['ci95'][0], 2)}, {f(gp['vs_EDR']['ci95'][1], 2)}]".replace("+", "$+$")
+        m["GraphVsEDR"] = f"{gp['vs_EDR']['diff']:+.2f} ".replace("+", "$+$").replace("-", "$-$") + ci(*gp["vs_EDR"]["ci95"])
         m["BordaRho"] = f(ev["_overall"]["Borda"]["mean_spearman"], 2)
         nd = ev.get("_overall_extra") or {}
         for n, k in [("sentiment", "Sent"), ("pRank", "pRank"), ("EDR", "EDR"), ("EDR + graph", "Graph"), ("Borda", "Borda"),
@@ -347,6 +384,66 @@ def numbers():
     m["NExpertPhones"] = str(es.get("phones_with_expert_sentences", 0))
     nc = es.get("crawled_articles", {})
     m["NVnECrawled"], m["NGenKCrawled"] = str(nc.get("vnexpress", 0)), str(nc.get("genk", 0))
+    ov = ev.get("_overall") or {}
+    for n, k in [("sentiment", "Sent"), ("pRank", "pRank"), ("EDR", "EDR"), ("EDR + graph", "Graph"), ("EDR-MS", "MS"),
+                 ("EDR-MS, ungated", "MSUngated"), ("expert sentiment", "Expert"), ("pooled sentiment", "Pooled"),
+                 ("price only", "Price"), ("Borda", "BordaMean"), ("PageRank", "PageRank"), ("EDR, one γ", "One")]:
+        if n in ov:
+            m["Rho" + k] = f(ov[n]["mean_spearman"], 2)
+            m["Rho" + k + "Diff"] = f"{ov[n]['diff_vs_sentiment']:+.2f}".replace("+", "$+$").replace("-", "$-$")
+            m["Rho" + k + "CI"] = ci(*ov[n]["ci95"])
+    gs = ((ev.get("BATTERY") or {}).get("edr") or {}).get("gamma_selection") or {}
+    if gs:
+        m["GammaUsable"], m["GammaArticles"], m["GammaThreshold"] = str(gs["usable"]), str(gs["articles"]), str(gs["threshold"])
+        m["GammaUsableScreen"] = str(gs["by_aspect"]["SCREEN"]); m["GammaUsableCamera"] = str(gs["by_aspect"]["CAMERA"])
+        m["GammaUsablePerf"] = str(gs["by_aspect"]["PERFORMANCE"]); m["GammaUsableBattery"] = str(gs["by_aspect"]["BATTERY"])
+        gp = gs.get("one_gamma_posterior") or {}
+        if gp:
+            m["GammaPostZero"] = f(gp.get("0.0"), 2)
+        gm = {a: v for a, v in (((ev.get("BATTERY") or {}).get("edr") or {}).get("gamma") or {}).items()} if isinstance(((ev.get("BATTERY") or {}).get("edr") or {}).get("gamma"), dict) else {}
+        if gm:
+            m["GammaMeanMin"], m["GammaMeanMax"] = f(min(gm.values()), 2), f(max(gm.values()), 2)
+    st_ = load("real_pipeline_stats.json") or {}
+    ks = st_.get("edge_kinds_by_source", {})
+    m["NBuyerComps"] = str(st_.get("linked_comparisons", 0) - st_.get("expert_llm_comparisons", 0))
+    m["NEdgesCatCatPress"], m["NEdgesCatCatBuyer"] = str(ks.get("expert:cat-cat", 0)), str(ks.get("buyer:cat-cat", 0))
+    ms_g = {a: ((ev.get(a) or {}).get("edr_ms") or {}) for a in ("BATTERY", "CAMERA", "PERFORMANCE", "SCREEN")}
+    for a, k in [("BATTERY", "Bat"), ("CAMERA", "Cam"), ("PERFORMANCE", "Perf"), ("SCREEN", "Scr")]:
+        x = ms_g[a]
+        if x:
+            m["MSw" + k] = f(x["press_relevance"]["weight"], 2)
+            m["MSGamma" + k] = f(x["gamma_posterior_mean"], 2)
+            m["MSPhones" + k] = str(x["phones_with_expert"])
+    for a, k in [("BATTERY", "Bat"), ("CAMERA", "Cam"), ("PERFORMANCE", "Perf"), ("SCREEN", "Scr")]:
+        px = (ev.get(a) or {}).get("proxy") or {}
+        for n, kk in [("sentiment", "Sent"), ("EDR", "EDR"), ("EDR-MS", "MS"), ("price only", "Price"), ("expert sentiment", "Expert")]:
+            if n in px:
+                m[f"Asp{kk}{k}"] = f(px[n]["spearman"], 2)
+        if "n" in px:
+            m["NProxy" + k] = str(px["n"])
+    bcx = (load("real_eval_buyer_comps.json") or {}).get("_overall") or {}
+    if "EDR-MS" in bcx:
+        m["BuyerMSRho"], m["BuyerMSCI"] = f(bcx["EDR-MS"]["mean_spearman"], 2), ci(*bcx["EDR-MS"]["ci95"])
+        m["BuyerEDRRho"] = f(bcx["EDR"]["mean_spearman"], 2)
+    ab = load("press_ablation.json") or {}
+    if ab:
+        m["NFitted"] = str(ab["phones"])
+        rr = ab["rows"]
+        j = rr.get("joint, γ averaged by evidence")
+        if j:
+            m["AblJointDiff"] = f"{signed(j['diff'])} {ci(*j['ci95'])}"
+        fx = {k: v for k, v in rr.items() if k.startswith("joint, fixed")}
+        if fx:
+            best = max(fx, key=lambda k: fx[k]["buyer + press"])
+            m["AblBestFixedGamma"] = best.split("= ")[1]
+            m["AblBestFixedRho"] = f(fx[best]["buyer + press"], 2)
+            m["AblFixedMin"] = f(min(v["buyer + press"] for v in fx.values()), 2)
+            m["AblFixedMax"] = f(max(v["buyer + press"] for v in fx.values()), 2)
+            m["AblFixedDiffMin"] = f(min(v["diff"] for v in fx.values()), 2)
+            m["AblFixedDiffMax"] = f(max(v["diff"] for v in fx.values()), 2)
+        pa = rr.get("per-aspect, γ averaged by evidence")
+        if pa:
+            m["AblPerAspectBuyer"], m["AblPerAspectFull"] = f(pa["buyer only"], 2), f(pa["buyer + press"], 2)
     pe = load("press_label_eval.json") or {}
     if pe.get("systems"):
         for name, k in [("one-step few-shot", "Few"), ("one-step zero-shot", "Zero"), ("three-hop (THOR)", "Thor")]:
@@ -364,7 +461,12 @@ def numbers():
     et = load("real_eval_press_thor.json") or {}
     if et.get("_overall"):
         o = et["_overall"]
-        m["ThorExpertRho"] = f(o["expert sentiment"]["mean_spearman"], 2)
+        # press-only ranking: mean over the aspects where both press sources give a defined rho
+        rr = lambda e, a: ((e.get(a) or {}).get("proxy") or {}).get("expert sentiment", {}).get("spearman")
+        both = [a for a in ASPECTS if all(isinstance(rr(e, a), (int, float)) and np.isfinite(rr(e, a)) for e in (ev, et))]
+        m["ThorExpertRho"] = f(np.mean([rr(et, a) for a in both]), 2)
+        m["ExpertRhoShared"] = f(np.mean([rr(ev, a) for a in both]), 2)
+        m["ThorExpertAspects"] = {3: "three", 4: "four", 2: "two"}.get(len(both), str(len(both)))
         m["ThorMSUngatedRho"] = f(o["EDR-MS, ungated"]["mean_spearman"], 2)
         m["ThorMSRho"] = f(o["EDR-MS"]["mean_spearman"], 2)
         m["ThorCameraW"] = f(et["CAMERA"]["edr_ms"]["press_relevance"]["weight"], 2)
@@ -396,7 +498,7 @@ def numbers():
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, fn in [("absa", absa), ("absa_full", absa_full), ("synthetic", synthetic), ("multisource", multisource), ("multisource_inf", multisource_inf), ("real", real), ("findings", findings), ("extraction", extraction), ("numbers", numbers)]:
+    for name, fn in [("absa", absa), ("absa_full", absa_full), ("synthetic", synthetic), ("multisource", multisource), ("multisource_inf", multisource_inf), ("real", real), ("findings", findings), ("extraction", extraction), ("press_ablation", press_ablation), ("numbers", numbers)]:
         (OUT / f"{name}.tex").write_text(f"% generated by report/make_tables.py from results/ — do not edit\n{fn()}\n")
         print("wrote", OUT / f"{name}.tex")
 

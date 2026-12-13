@@ -10,61 +10,61 @@
   "genk": 989
  },
  "articles": {
-  "vnexpress": 145,
-  "genk": 409
+  "genk": 296,
+  "vnexpress": 128
  },
- "attributed_sentences": 5773,
+ "attributed_sentences": 4328,
  "sentences_by_source": {
-  "vnexpress": 1252,
-  "genk": 4521
+  "vnexpress": 1044,
+  "genk": 3284
  },
- "phones_with_expert_sentences": 53,
+ "phones_with_expert_sentences": 51,
  "mentions_by_aspect": {
-  "BATTERY": 302,
-  "CAMERA": 481,
-  "PERFORMANCE": 287,
-  "SCREEN": 144
+  "BATTERY": 230,
+  "CAMERA": 263,
+  "PERFORMANCE": 213,
+  "SCREEN": 99
  },
  "phones_by_aspect": {
-  "BATTERY": 34,
-  "CAMERA": 33,
-  "PERFORMANCE": 35,
-  "SCREEN": 30
+  "BATTERY": 28,
+  "CAMERA": 27,
+  "PERFORMANCE": 28,
+  "SCREEN": 24
  },
  "pos_neg_by_aspect": {
   "BATTERY": [
-   277,
-   25
+   209,
+   21
   ],
   "CAMERA": [
-   429,
-   52
+   231,
+   32
   ],
   "PERFORMANCE": [
-   233,
-   54
+   172,
+   41
   ],
   "SCREEN": [
-   135,
+   90,
    9
   ]
  },
  "absa_pos_neg_by_aspect": {
   "BATTERY": [
-   271,
-   102
+   214,
+   74
   ],
   "CAMERA": [
-   637,
-   134
+   384,
+   91
   ],
   "PERFORMANCE": [
-   455,
-   67
+   338,
+   62
   ],
   "SCREEN": [
-   120,
-   107
+   89,
+   71
   ]
  }
 }

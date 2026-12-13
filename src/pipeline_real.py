@@ -9,6 +9,7 @@ Usage: .venv/bin/python src/pipeline_real.py [--extractor rules|llm]
 import argparse
 import collections
 import json
+from collections import Counter
 import re
 import sys
 from pathlib import Path
@@ -42,10 +43,14 @@ def load_reviews():
         slug_of = {}
         for r in out:
             slug_of.setdefault(str(r["modelId"]), r["slug"])
+        # a CellphoneS page that serves two thegioididong variants (e.g. Galaxy A17 and A17 5G) cannot say which variant a
+        # review is about: its reviews are left out rather than credited to whichever variant was crawled first
+        tg = ROOT / "data" / "cps_targets.json"
+        url_n = Counter(json.loads(tg.read_text())["targets"].values()) if tg.exists() else Counter()
         for l in open(cps):
             c = json.loads(l)
             cid = f"cps-{c['id']}"
-            if cid in seen or not (c.get("content") or "").strip() or str(c["modelId"]) not in slug_of:
+            if cid in seen or not (c.get("content") or "").strip() or str(c["modelId"]) not in slug_of or url_n[c.get("url")] > 1:
                 continue
             seen.add(cid)
             out.append({"commentId": cid, "content": c["content"], "score": c.get("rating"), "modelId": c["modelId"],
@@ -80,6 +85,10 @@ def build_products(reviews, prices):
     return products
 
 
+ABSA_CKPT = ROOT / "results" / "absa_phobert-base-v2"   # the checkpoint whose predictions fill data/real_absa_cache.jsonl
+TUPLES_7B = ROOT / "results" / "llm_expert_tuples_7b.jsonl"
+
+
 def absa_counts(reviews, cache_path):
     cache = {}
     if cache_path.exists():
@@ -87,7 +96,7 @@ def absa_counts(reviews, cache_path):
     todo = [r for r in reviews if r["commentId"] not in cache]
     if todo:
         from absa_infer import ABSAPredictor
-        pred = ABSAPredictor(ROOT / "results" / "absa_phobert-base-v2", device="cpu")
+        pred = ABSAPredictor(ABSA_CKPT, device="cpu")
         outs = pred.predict([r["content"] for r in todo])
         with open(cache_path, "a") as f:
             for r, o in zip(todo, outs):
@@ -165,12 +174,14 @@ def edge_posteriors(path=ROOT / "results" / "extractor_ds_edges.jsonl"):
     return out
 
 
-def edge_noise(post, sid, subj_text, obj_text):
-    """(eps, conf) of one extracted edge 'subject better than object': eps = P(direction reversed | votes),
+def edge_noise(post, sid, subj_text, obj_text, aspect=None):
+    """(eps, conf) of one extracted edge 'subject better than object' on an aspect: eps = P(direction reversed | votes),
     conf = 1 − P(no comparison | votes). None if the unit is not in the Dawid–Skene output."""
     from extractor_agreement import norm, same
     s, o = norm(subj_text), norm(obj_text)
     for u in post.get(sid, []):
+        if aspect and u.get("aspect") and u["aspect"] != aspect:
+            continue
         if same(s, u["e1"]) and same(o, u["e2"]):
             fwd, rev = u["p_fwd"], u["p_rev"]
         elif same(s, u["e2"]) and same(o, u["e1"]):
@@ -185,9 +196,7 @@ def comparisons_expert_llm(cat, path=None, default_eps=0.0):
     """Expert comparisons from LLM quintuples on press sentences (src/expert_candidates.py → src/llm_extract.py).
     THIS = the article's title phone; COM+/COM-/EQL become graph edges with source='expert'. Each edge carries its own
     flip probability eps and weight conf from the Dawid–Skene posteriors when available, else default_eps."""
-    if path is None:   # Qwen2.5-7B on VnExpress + GenK candidates if available, else the earlier 3B run on VnExpress only
-        path = next((p for p in (ROOT / "results" / "llm_expert_tuples_7b.jsonl", ROOT / "results" / "llm_expert_tuples.jsonl")
-                     if p.exists()), ROOT / "results" / "llm_expert_tuples.jsonl")
+    path = path or TUPLES_7B   # Qwen2.5-7B on VnExpress + GenK candidates; no silent fallback to another model's run
     if not path.exists():
         return []
     post = edge_posteriors()
@@ -210,7 +219,7 @@ def comparisons_expert_llm(cat, path=None, default_eps=0.0):
             seen.add(key)
             subj_text = "THIS" if str(t.get("subject", "")).upper() == "THIS" else t.get("subject")
             wt, lt = (subj_text, t["object"]) if lab in ("COM+", "EQL") else (t["object"], subj_text)
-            nz = edge_noise(post, r["id"], wt, lt)
+            nz = edge_noise(post, r["id"], wt, lt, str(t.get("aspect") or "GENERAL").upper())
             eps, conf = nz if nz else (default_eps, 1.0)
             comps.append({"winner": w, "loser": l, "aspect": aspect, "conf": round(conf, 3), "eps": round(eps if lab != "EQL" else 0.0, 3),
                           "source": "expert", "type": "equal" if lab == "EQL" else "better", "evidence": r["comment"][:200],
@@ -223,8 +232,12 @@ def main():
     ap.add_argument("--extractor", default="rules")
     ap.add_argument("--exclude", help="json list of review ids to drop (e.g. results/spam_flags.json from src/opinion_spam.py)")
     ap.add_argument("--tag", default="", help="suffix for the outputs: data/real_graph_<tag>.json, results/real_pipeline_stats_<tag>.json")
+    ap.add_argument("--allow_incomplete", action="store_true", help="write outputs even if crawled reviews or the 7B press tuples are missing")
     args = ap.parse_args()
     reviews = load_reviews()
+    missing = [x for x, ok in (("crawled reviews (data/tgdd_reviews*.jsonl)", bool(reviews)), (str(TUPLES_7B.relative_to(ROOT)), TUPLES_7B.exists())) if not ok]
+    if missing and not args.allow_incomplete:
+        sys.exit("missing inputs: " + ", ".join(missing) + " — nothing written (use --allow_incomplete for a partial run)")
     if args.exclude:
         drop = set(json.loads(Path(args.exclude).read_text()))
         reviews = [r for r in reviews if str(r["commentId"]) not in drop]
@@ -249,11 +262,15 @@ def main():
 
     kinds = collections.Counter(("cat" if c["winner"] in products else c["winner"].split(":")[0]) + "-" +
                                 ("cat" if c["loser"] in products else c["loser"].split(":")[0]) for c in comps)
-    stats = {"reviews": len(reviews), "reviews_by_source": dict(collections.Counter(r["source"] for r in reviews)),
+    kinds_src = collections.Counter((c.get("source") or "buyer") + ":" + ("cat" if c["winner"] in products else c["winner"].split(":")[0]) + "-" +
+                                    ("cat" if c["loser"] in products else c["loser"].split(":")[0]) for c in comps)
+    cand = ROOT / "data" / "expert_candidates.jsonl"
+    stats = {"complete": not missing, "expert_candidates": sum(1 for _ in open(cand)) if cand.exists() else None, "absa_checkpoint": str(ABSA_CKPT.relative_to(ROOT)), "press_tuples": str(TUPLES_7B.relative_to(ROOT)),
+             "reviews": len(reviews), "reviews_by_source": dict(collections.Counter(r["source"] for r in reviews)),
              "products": len(products),
              "products_with_price": sum(p["price"] is not None for p in products.values()),
              "products_>=20_reviews": sum(p["n_reviews"] >= 20 for p in products.values()),
-             "rule_tuples_with_object": raw, "linked_comparisons": len(comps), "expert_llm_comparisons": len(expert), "edge_kinds": dict(kinds),
+             "rule_tuples_with_object": raw, "linked_comparisons": len(comps), "expert_llm_comparisons": len(expert), "edge_kinds": dict(kinds), "edge_kinds_by_source": dict(kinds_src),
              "by_aspect": dict(collections.Counter(c["aspect"] for c in comps)),
              "top_unresolved_objects": unresolved.most_common(10),
              "absa_aspect_mentions": {a: sum(v["pos"] + v["neg"] for (p, aa), v in senti.items() if aa == a) for a in RANKED}}

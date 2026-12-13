@@ -4,34 +4,34 @@
   "3B",
   "7B"
  ],
- "n_units": 348,
+ "n_units": 499,
  "class_prior": {
-  "fwd": 0.292,
-  "rev": 0.271,
-  "eq": 0.047,
-  "none": 0.39
+  "fwd": 0.257,
+  "rev": 0.23,
+  "eq": 0.043,
+  "none": 0.469
  },
  "per_extractor": {
   "rules": {
-   "recall": 0.117,
-   "false_comparison_rate": 0.029,
-   "epsilon": 0.241,
+   "recall": 0.098,
+   "false_comparison_rate": 0.02,
+   "epsilon": 0.232,
    "eq_for_directional": 0.173,
-   "eq_correct": 0.45
+   "eq_correct": 0.42
   },
   "3B": {
-   "recall": 0.512,
-   "false_comparison_rate": 0.99,
-   "epsilon": 0.131,
-   "eq_for_directional": 0.044,
-   "eq_correct": 0.787
+   "recall": 0.428,
+   "false_comparison_rate": 0.995,
+   "epsilon": 0.132,
+   "eq_for_directional": 0.051,
+   "eq_correct": 0.765
   },
   "7B": {
-   "recall": 0.946,
-   "false_comparison_rate": 0.037,
-   "epsilon": 0.118,
-   "eq_for_directional": 0.016,
-   "eq_correct": 0.674
+   "recall": 0.93,
+   "false_comparison_rate": 0.033,
+   "epsilon": 0.119,
+   "eq_for_directional": 0.017,
+   "eq_correct": 0.58
   }
  }
 }

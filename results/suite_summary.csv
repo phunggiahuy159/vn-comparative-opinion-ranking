@@ -1,5 +1,6 @@
-model,det_microF1_mean,det_macroF1_mean,pair_microF1_mean,BATTERY_pair_mean,CAMERA_pair_mean,PERFORMANCE_pair_mean,SCREEN_pair_mean,det_microF1_std,det_macroF1_std,pair_microF1_std,BATTERY_pair_std,CAMERA_pair_std,PERFORMANCE_pair_std,SCREEN_pair_std,n_seeds
-FacebookAI/xlm-roberta-base,0.8811,0.8602,0.8003,0.8612,0.8604,0.8221,0.7629,,,,,,,,1
-FacebookAI/xlm-roberta-large,0.8922,0.8652,0.8221,0.8759,0.8798,0.829,0.7972,,,,,,,,1
-vinai/phobert-base-v2,0.889,0.8639,0.8133,0.8589,0.8652,0.8274,0.7771,0.0012,0.0018,0.0022,0.0059,0.0053,0.0049,0.0235,4
-vinai/phobert-large,0.8891,0.8659,0.8199,0.8733,0.8874,0.8394,0.7976,0.0001,0.0023,0.0007,0.0074,0.008,0.0104,0.0085,3
+model,segment,det_microF1_mean,det_macroF1_mean,pair_microF1_mean,BATTERY_pair_mean,CAMERA_pair_mean,PERFORMANCE_pair_mean,SCREEN_pair_mean,det_microF1_std,det_macroF1_std,pair_microF1_std,BATTERY_pair_std,CAMERA_pair_std,PERFORMANCE_pair_std,SCREEN_pair_std,n_seeds
+FacebookAI/xlm-roberta-base,0,0.8811,0.8602,0.8003,0.8612,0.8604,0.8221,0.7629,,,,,,,,1
+FacebookAI/xlm-roberta-large,0,0.8922,0.8652,0.8221,0.8759,0.8798,0.829,0.7972,,,,,,,,1
+vinai/phobert-base-v2,0,0.8874,0.8632,0.8104,0.8571,0.8616,0.823,0.7475,,,,,,,,1
+vinai/phobert-base-v2,1,0.8895,0.8641,0.8143,0.8595,0.8664,0.8288,0.7869,0.0006,0.0022,0.0012,0.007,0.0058,0.0048,0.0157,3
+vinai/phobert-large,1,0.8891,0.8659,0.8199,0.8733,0.8874,0.8394,0.7976,0.0001,0.0023,0.0007,0.0074,0.008,0.0104,0.0085,3

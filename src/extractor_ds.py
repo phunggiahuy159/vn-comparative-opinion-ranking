@@ -1,7 +1,8 @@
 """Reference-free noise estimation for comparative extraction (Dawid & Skene, 1979), feeding per-edge ε into EDR.
 
-Several extractors (rules, Qwen2.5-3B/7B/14B) label the same sentences. A unit is one (sentence, unordered entity pair)
-mentioned by at least one extractor, oriented by its first mention. Each extractor's vote on a unit is
+Several extractors (rules, Qwen2.5-3B/7B/14B) label the same sentences. A unit is one (sentence, unordered entity pair,
+aspect) mentioned by at least one extractor, oriented by its first mention: two comparisons of one pair on different
+aspects are two units, as they are two edges of the aspect graphs. Each extractor's vote on a unit is
     fwd (first entity better) | rev (second better) | eq | none (no comparison between these two)
 The latent true class is one of the same four. EM estimates class priors and one confusion matrix per extractor without
 any gold label. A free 4×4 confusion matrix per extractor is weakly identified with 3–4 extractors, so each matrix is
@@ -27,9 +28,11 @@ ROOT = Path(__file__).resolve().parent.parent
 K = ["fwd", "rev", "eq", "none"]
 
 
-def vote(tuples_pairs, e1, e2):
-    """An extractor's vote on the unit (e1, e2) given its pairwise tuples [(subj, obj, label)]."""
-    for s, o, lab in tuples_pairs:
+def vote(tuples_pairs, e1, e2, aspect):
+    """An extractor's vote on the unit (e1, e2, aspect) given its pairwise tuples [(subj, obj, label, aspect)]."""
+    for s, o, lab, asp in tuples_pairs:
+        if asp != aspect:
+            continue
         if same(s, e1) and same(o, e2):
             return {"COM+": "fwd", "COM-": "rev", "EQL": "eq"}[lab]
         if same(s, e2) and same(o, e1):
@@ -38,7 +41,7 @@ def vote(tuples_pairs, e1, e2):
 
 
 def build_units(systems):
-    """systems: {name: {sentence id: [tuples]}} → units [(sid, e1, e2)] and votes [units × systems] (class index)."""
+    """systems: {name: {sentence id: [tuples]}} → units [(sid, e1, e2, aspect)] and votes [units × systems] (class index)."""
     names = list(systems)
     ids = sorted(set.intersection(*[set(v) for v in systems.values()]))
     units, V = [], []
@@ -46,12 +49,12 @@ def build_units(systems):
         P = {n: pairs(systems[n][sid]) for n in names}
         seen = []
         for n in names:
-            for s, o, _ in P[n]:
-                if any((same(s, a) and same(o, b)) or (same(s, b) and same(o, a)) for a, b in seen):
+            for s, o, _, asp in P[n]:
+                if any(asp == x and ((same(s, a) and same(o, b)) or (same(s, b) and same(o, a))) for a, b, x in seen):
                     continue
-                seen.append((s, o))
-                units.append((sid, s, o))
-                V.append([K.index(vote(P[m], s, o)) for m in names])
+                seen.append((s, o, asp))
+                units.append((sid, s, o, asp))
+                V.append([K.index(vote(P[m], s, o, asp)) for m in names])
     return names, units, np.array(V, dtype=int).reshape(-1, len(names))
 
 
@@ -149,8 +152,8 @@ def main():
     (ROOT / args.out).write_text(json.dumps(res, indent=1, ensure_ascii=False))
     if args.edges_out:
         with open(ROOT / args.edges_out, "w") as f:
-            for (sid, e1, e2), t in zip(units, T):
-                f.write(json.dumps({"id": sid, "e1": e1, "e2": e2, **{f"p_{k}": round(float(x), 4) for k, x in zip(K, t)}},
+            for (sid, e1, e2, asp), t in zip(units, T):
+                f.write(json.dumps({"id": sid, "e1": e1, "e2": e2, "aspect": asp, **{f"p_{k}": round(float(x), 4) for k, x in zip(K, t)}},
                                    ensure_ascii=False) + "\n")
 
 

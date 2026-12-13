@@ -17,8 +17,6 @@ import json
 import re
 from pathlib import Path
 
-from datasets import load_dataset
-
 ROOT = Path(__file__).resolve().parent.parent
 
 ASPECT_LEX = {
@@ -39,6 +37,8 @@ MODEL = rf"(?:(?:{BRANDS})(?:\s+[a-z]*\s?\d+[a-z]*(?:\s(?:pro|plus|ultra|max|lit
 CUES = [  # (regex, mode): mode "pred" = sign from predicate polarity, "win"/"lose" fixed, "equal", "sup"
     (rf"(?P<pred>(?:{NEG_PRED}|{POS_PRED})[\w\s]{{0,12}}?)\s+hơn\s+(?:cả\s+|hẳn\s+|nhiều\s+)?(?:con\s+|máy\s+|em\s+)?(?P<obj>{MODEL})", "pred"),
     (rf"(?P<pred>không bằng|ko bằng|k bằng|chẳng bằng|thua(?: xa)?(?: cả)?|kém(?: hơn)?(?: cả)?)\s+(?:con\s+|máy\s+|em\s+)?(?P<obj>{MODEL})", "lose"),
+    (rf"(?P<pred>(?:không|ko|chẳng|chưa)\s+(?:{POS_PRED})[\w\s]{{0,8}}?\s+bằng)\s+(?:con\s+|máy\s+|em\s+)?(?P<obj>{MODEL})", "lose"),
+    (rf"(?P<pred>(?:không|ko|chẳng|chưa)\s+(?:{NEG_PRED})[\w\s]{{0,8}}?\s+bằng)\s+(?:con\s+|máy\s+|em\s+)?(?P<obj>{MODEL})", "win"),
     (rf"(?P<pred>ăn đứt|vượt trội|vượt mặt|đè bẹp|hơn hẳn|hơn)\s+(?:con\s+|máy\s+)?(?P<obj>{MODEL})", "win"),
     (rf"(?P<pred>bằng(?: với)?|ngang(?: ngửa| với| bằng)?|tương đương(?: với)?|y như|giống)\s+(?:con\s+|máy\s+)?(?P<obj>{MODEL})", "equal"),
     (rf"(?P<pred>(?:{POS_PRED}|{NEG_PRED})[\w\s]{{0,8}}?)\s+nhất(?:\s+(?:trong\s+)?(?:tầm giá|phân khúc))?", "sup"),
@@ -53,20 +53,34 @@ def aspect_of(clause: str):
     return "GENERAL"
 
 
+def aspects_listed(pre: str):
+    """Aspects joined before a shared comparative ("màn hình và pin đều hơn …"), in order of appearance; [] if not a list."""
+    if not re.search(r"\b(đều|lẫn)\b", pre):
+        return []
+    hits = sorted((m.start(), a) for a, pat in ASPECT_LEX.items() for m in [re.search(pat, pre)] if m)
+    return [a for _, a in hits] if len(hits) > 1 else []
+
+
 def polarity(pred: str) -> int:
-    neg = re.search(rf"\b(?:{NEG_PRED})", pred) is not None
-    pos = re.search(rf"\b(?:{POS_PRED})", pred) is not None
+    """+1 subject better, −1 worse. With both a negative and a positive word ("tụt nhanh"), the first one is the head and
+    the second an intensifier."""
+    neg = re.search(rf"\b(?:{NEG_PRED})", pred)
+    pos = re.search(rf"\b(?:{POS_PRED})", pred)
     flip = re.search(r"\b(không|ko|k|chẳng|chưa)\b", pred) is not None
-    s = -1 if neg and not pos else (1 if pos and not neg else 1)
+    s = -1 if neg and (not pos or neg.start() <= pos.start()) else 1
     return -s if flip else s
+
+
+QUESTION = re.compile(r"(^|\s)(có|liệu)\s.*\s(không|ko|k|chưa)\s*$")
 
 
 def extract(text: str):
     t = re.sub(r"\s+", " ", text.lower())
     out = []
-    for clause in re.split(r"[.!?;\n]|,(?=\s*(?:nhưng|còn|mà|tuy))| nhưng | còn ", t):
+    parts = re.split(r"([.!?;\n]|,(?=\s*(?:nhưng|còn|mà|tuy))| nhưng | còn )", t)
+    for clause, delim in zip(parts[::2], parts[1::2] + [""]):
         clause = clause.strip()
-        if not ANY_CUE.search(clause):
+        if not ANY_CUE.search(clause) or delim == "?" or QUESTION.search(clause):   # questions are not opinions
             continue
         for pat, mode in CUES:
             m = re.search(pat, clause)
@@ -84,13 +98,15 @@ def extract(text: str):
             else:
                 sign = {"win": 1, "lose": -1}.get(mode) or polarity(pred)
                 label, typ = ("COM+" if sign > 0 else "COM-"), "better"
-            out.append({"clause": clause, "subject": subj, "object": obj.strip() if obj else None,
-                        "aspect": aspect_of(clause), "predicate": pred, "label": label, "rule_type": typ})
+            for asp in aspects_listed(pre) or [aspect_of(clause)]:
+                out.append({"clause": clause, "subject": subj, "object": obj.strip() if obj else None,
+                            "aspect": asp, "predicate": pred, "label": label, "rule_type": typ})
             break
     return out
 
 
 def main():
+    from datasets import load_dataset
     df = load_dataset("visolex/ViSFD")["train"].to_pandas()
     out_path = ROOT / "data" / "comparative_candidates.jsonl"
     out_path.parent.mkdir(exist_ok=True)

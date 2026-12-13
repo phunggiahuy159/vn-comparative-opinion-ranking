@@ -34,7 +34,7 @@ def _norm(slug):
     return s.replace("-", " ").strip()
 
 
-def build_targets(delay=2.0):
+def build_targets(delay=5.0):
     """Fetch the public product sitemaps and map each of our thegioididong models to its CellphoneS product page."""
     import collections
     import sys

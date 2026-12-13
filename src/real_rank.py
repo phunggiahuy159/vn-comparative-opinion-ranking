@@ -14,7 +14,8 @@ import numpy as np
 from scipy.stats import kendalltau, spearmanr
 
 sys.path.insert(0, str(Path(__file__).parent))
-from edr import EDR, edr_bma_per_aspect, edr_graph, edr_graph_bma_per_aspect, edr_ms_gated_per_aspect, select_gamma  # noqa: E402
+from edr import (EDR, edr_bma_per_aspect, edr_graph, edr_graph_bma_per_aspect, edr_joint_bma,  # noqa: E402
+                 edr_ms_gated_per_aspect, select_gamma, usable_comparisons)
 import phone_graph as PG  # noqa: E402
 from baselines import bootstrap_ci, bradley_terry, build_matrix, hits, pagerank, prank, sentiment_prior  # noqa: E402
 import spec_proxies as SP  # noqa: E402
@@ -22,11 +23,44 @@ import spec_proxies as SP  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 BENCH_COL = {"BATTERY": "battery_gsmarena_h", "CAMERA": "camera_dxomark", "PERFORMANCE": "perf_antutu", "SCREEN": "screen_dxomark"}
 ASPECTS = ["BATTERY", "CAMERA", "PERFORMANCE", "SCREEN"]
+MIN_USABLE = 15                 # usable comparisons needed to choose γ on held-out data
+LAM_GRID = (0.0, 1.0, 3.0, 10.0)
+
+
+def jclean(x):
+    """JSON-safe copy: NaN/inf → null (json.dumps would write the non-standard NaN)."""
+    if isinstance(x, dict):
+        return {k: jclean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [jclean(v) for v in x]
+    if isinstance(x, (float, np.floating)):
+        return float(x) if np.isfinite(x) else None
+    if isinstance(x, np.integer):
+        return int(x)
+    return x
+
+
+def dump(path, obj, **kw):
+    path.write_text(json.dumps(jclean(obj), allow_nan=False, **kw))
+
+
+SNAPSHOT = False   # --snapshot: read the text-free snapshot/ (src/make_snapshot.py) instead of data/
+
+
+def proxies_of(allp):
+    """Parsed spec proxies: from the crawled spec sheets, or stored in the snapshot."""
+    if SNAPSHOT:
+        return {k: v["proxies"] for k, v in allp.items() if v.get("proxies")}
+    return SP.load(allp)
 
 
 def load(min_reviews, tag=""):
-    g = json.loads((ROOT / "data" / (f"real_graph_{tag}.json" if tag else "real_graph.json")).read_text())
-    prods = {k: v for k, v in g["products"].items() if v["n_reviews"] >= min_reviews}
+    base = ROOT / ("snapshot" if SNAPSHOT else "data")
+    g = json.loads((base / (f"real_graph_{tag}.json" if tag else "real_graph.json")).read_text())
+    # ranked cohort: smartphones (Android/iOS spec sheet) with at least min_reviews reviews; feature phones would bend the
+    # hedonic price curve and have no proxy
+    px = proxies_of(g["products"])
+    prods = {k: v for k, v in g["products"].items() if v["n_reviews"] >= min_reviews and (px.get(k) or {}).get("smartphone")}
     senti = {}
     for k, v in g["senti"].items():
         p, a = k.split("|")
@@ -53,8 +87,10 @@ def bench():
 
 
 def overall(scores, T, keys, B=2000, seed=0, ref="sentiment"):
-    """Mean Spearman ρ over the proxy-evaluated aspects, and each ranker's difference to sentiment ranking with a paired
-    bootstrap CI (phones resampled within each aspect, the same resample for every ranker)."""
+    """Mean Spearman ρ over the proxy-evaluated aspects, and each ranker's difference to a reference ranker with a paired
+    bootstrap CI. Each draw resamples phone ids once and carries every aspect a drawn phone has a proxy for, so aspects
+    stay correlated as in the data; the same draw is used for every ranker. The interval conditions on the fitted scores
+    (extraction and model-selection uncertainty are not included)."""
     rng = np.random.default_rng(seed)
     asp = [a for a in scores if len([k for k in keys if k in T.get(a, {})]) >= 8]
     names = [n for n in scores[asp[0]] if all(n in scores[a] for a in asp)] if asp else []
@@ -69,9 +105,11 @@ def overall(scores, T, keys, B=2000, seed=0, ref="sentiment"):
 
     common = {a: [k for k in keys if k in T[a]] for a in asp}
     point = {n: np.mean([rho(a, n, common[a]) for a in asp]) for n in names}
+    union = [k for k in keys if any(k in T[a] for a in asp)]
     draws = {n: [] for n in names}
     for _ in range(B):
-        idx = {a: list(rng.choice(common[a], len(common[a]), replace=True)) for a in asp}
+        draw = rng.choice(union, len(union), replace=True)
+        idx = {a: [k for k in draw if k in T[a]] for a in asp}
         r = {n: np.nanmean([rho(a, n, idx[a]) for a in asp]) for n in names}
         for n in names:
             draws[n].append(r[n] - r[ref])
@@ -87,37 +125,43 @@ def overall(scores, T, keys, B=2000, seed=0, ref="sentiment"):
 
 
 def borda(rankers, keys):
-    """Borda count over partial rankings (the meta-search combination by rank positions): in each ranking of the m phones
-    it covers, a phone at position i gets m − i points (ties share the average); phones the ranking does not cover share
-    the points left over, so a missing source neither helps nor hurts."""
+    """Borda count over partial rankings (the meta-search combination by rank positions). Each ranking scores the phones it
+    covers by normalised position, (m − i)/(m − 1) for position i of m (ties share the average), and gives every phone it does
+    not cover the neutral midpoint 0.5, so coverage by a source neither helps nor hurts a phone."""
     from scipy.stats import rankdata
     tot = {k: 0.0 for k in keys}
-    n = len(keys)
     for sc in rankers:
         cov = [k for k in keys if k in sc and np.isfinite(sc[k])]
-        if not cov:
+        if len(cov) < 2:
             continue
-        pts = len(cov) - rankdata([-sc[k] for k in cov])            # 0 … m−1, higher is better
-        for k, v in zip(cov, pts):
-            tot[k] += v + (n - len(cov))                             # shift so covered phones sit above the uncovered average
-        rest = (n - len(cov) - 1) / 2 if n > len(cov) else 0.0
+        pts = (rankdata([sc[k] for k in cov]) - 1) / (len(cov) - 1)          # 0 (worst) … 1 (best)
+        got = dict(zip(cov, pts))
         for k in keys:
-            if k not in cov:
-                tot[k] += rest
+            tot[k] += got.get(k, 0.5)
     return tot
 
 
 def ndcg_at(score, truth, keys, k=5):
-    """NDCG@k with graded relevance = percentile rank of the true value (0 … 1): rewards getting the top phones right."""
+    """NDCG@k with graded relevance = percentile rank of the true value (0 … 1): rewards getting the top phones right.
+    Tie-aware (McSherry and Najork 2008): phones with equal scores share the mean relevance of their tie group over the
+    positions the group occupies, so the result does not depend on input order. All scores equal gives the chance level."""
     from scipy.stats import rankdata
     ks = [p for p in keys if p in truth and np.isfinite(score.get(p, np.nan))]
     if len(ks) < 2 * k:
         return np.nan
     rel = dict(zip(ks, (rankdata([truth[p] for p in ks]) - 1) / (len(ks) - 1)))
-    order = sorted(ks, key=lambda p: -score[p])[:k]
-    ideal = sorted(rel.values(), reverse=True)[:k]
-    disc = 1 / np.log2(np.arange(2, k + 2))
-    return float(np.dot([rel[p] for p in order], disc) / np.dot(ideal, disc))
+    disc = 1 / np.log2(np.arange(2, len(ks) + 2))
+    groups = {}
+    for p in ks:
+        groups.setdefault(round(float(score[p]), 12), []).append(rel[p])
+    dcg, pos = 0.0, 0
+    for sc in sorted(groups, reverse=True):
+        g = groups[sc]
+        if pos < k:
+            dcg += np.mean(g) * disc[pos:min(pos + len(g), k)].sum()
+        pos += len(g)
+    ideal = np.dot(sorted(rel.values(), reverse=True)[:k], disc[:k])
+    return float(dcg / ideal)
 
 
 def overall_extra(scores, T, keys):
@@ -145,27 +189,38 @@ def main(min_reviews=10, buyer_comps_only=False, tag="", press=""):
            and (c["loser"] in prods or c["loser"].startswith("group:")) and c not in ent]
     print(f"products(>= {min_reviews} reviews)={len(keys)}  entity comps={len(ent)}  brand comps={len(grp)}  with price={len(price)}")
     B = bench()
-    proxies = SP.load(allp)
+    proxies = proxies_of(allp)
     T = SP.targets(proxies, SP.chip_scores())
-    tpl_chip, n_chip = SP.write_chip_template(proxies)
+    tpl_chip, n_chip = SP.write_chip_template(proxies) if not SNAPSHOT else (None, 0)
     print(f"spec proxies: {len(proxies)} models; targets per aspect: { {a: len(v) for a, v in T.items()} }; chip template: {n_chip} chips")
     brand = {k: prods[k]["brand"] for k in keys}
     gmap = {b: [k for k in ks if k in prods] for b, ks in groups.items()}
     fitkw = dict(price=price or None, brand=brand, groups=gmap)
-    if len(ent) >= 15:   # enough head-to-head evidence to referee γ
+    # γ: chosen on held-out comparisons only when there are enough usable ones (ranked aspect, two catalogue phones, not a
+    # tie); otherwise averaged per aspect by Laplace evidence (Section 3.3 of the report; EDR-MS uses the same averaging).
+    # "EDR, one γ" is the joint fit (shared phone effect μ) averaged over one γ for all aspects, reported alongside.
+    use = usable_comparisons(ent + grp, keys, ASPECTS)
+    gsel = {"usable": len(use), "by_aspect": {a: sum(1 for i in use if (ent + grp)[i]["aspect"] == a) for a in ASPECTS},
+            "articles": len({(ent + grp)[i].get("url") for i in use}), "threshold": MIN_USABLE}
+    if len(use) >= MIN_USABLE:
         edr_model, edr_gamma, _ = select_gamma(keys, ASPECTS, ent + grp, senti, **fitkw); edr_mode = "chosen by held-out comparisons"
-    else:                # too few entity comparisons to referee γ → Bayesian model average over γ (Laplace evidence)
+        gsel.update(edr_model.gamma_selection)
+    else:
         edr_model = edr_bma_per_aspect(keys, ASPECTS, ent + grp, senti, **fitkw)
         edr_gamma = edr_model.gamma_mean()
-        edr_mode = "averaged over γ (BMA; <15 entity comparisons)"
+        edr_mode = f"averaged per aspect (Laplace evidence; {len(use)} usable comparisons < {MIN_USABLE})"
+        gsel["gamma_posterior"] = edr_model.gamma_posterior()
+    one_model = edr_joint_bma(keys, ASPECTS, ent + grp, senti, **fitkw)
+    gsel["one_gamma_posterior"] = {str(k): round(v, 3) for k, v in one_model.post.items()}
+    print("γ:", edr_mode, gsel)
     # EDR with the phone-line graph prior (src/phone_graph.py), λ averaged by Laplace evidence; γ as for EDR
     g_edges, g_line = PG.edges(prods)
-    if len(ent) >= 15:
+    if len(use) >= MIN_USABLE:
         graph_model = edr_graph(keys, ASPECTS, ent + grp, senti, g_edges, **fitkw)
         graph_info = {"lam_posterior": {str(k): round(v, 3) for k, v in graph_model.lam_posterior.items()},
                       "gamma_by_lam": {str(k): v for k, v in graph_model.gamma.items()}}
     else:
-        graph_model = edr_graph_bma_per_aspect(keys, ASPECTS, ent + grp, senti, g_edges, **fitkw)
+        graph_model = edr_graph_bma_per_aspect(keys, ASPECTS, ent + grp, senti, g_edges, lam_grid=LAM_GRID, **fitkw)
         graph_info = {"lam_posterior": {a: {str(k): round(v, 3) for k, v in lp.items()} for a, lp in graph_model.lam_posterior.items()},
                       "gamma_mean": graph_model.gamma_mean()}
     graph_info["graph"] = PG.stats(prods, g_edges, g_line)
@@ -194,6 +249,7 @@ def main(min_reviews=10, buyer_comps_only=False, tag="", press=""):
                "Bradley-Terry": bradley_terry(nodes, W),
                "pRank": prank(nodes, W, a, senti)}
         res["EDR"] = edr_model.quality(a)
+        res["EDR, one γ"] = one_model.quality(a)
         res["EDR + graph"] = graph_model.quality(a)
         # Borda over the three evidence types, each ranking only the phones it has evidence on
         cov_b = {k: v for k, v in res["sentiment"].items() if (k, a) in senti}
@@ -209,7 +265,7 @@ def main(min_reviews=10, buyer_comps_only=False, tag="", press=""):
         if price:
             res["price only"] = {k: price.get(k, np.nan) for k in keys}
         rankings[a] = {name: sorted(keys, key=lambda k: -np.nan_to_num(r[k], nan=-1e9)) for name, r in res.items()}
-        evals[a] = {"edr": {"gamma": edr_gamma, "gamma_mode": edr_mode, "hedonic": {k: float(v) for k, v in edr_model.summary()["hedonic_coef"][a].items()}}}
+        evals[a] = {"edr": {"gamma": edr_gamma, "gamma_mode": edr_mode, "gamma_selection": gsel, "hedonic": {k: float(v) for k, v in edr_model.summary()["hedonic_coef"][a].items()}}}
         if ms_summary:
             evals[a]["edr_ms"] = {"gamma_posterior_mean_ungated": ms_raw.gamma_mean()[a], "gamma_posterior_ungated": ms_raw.gamma_posterior()[a],
                                   "press_relevance": ms_model.relevance()[a], "gamma_posterior_mean": ms_model.gamma_mean()[a],
@@ -254,6 +310,12 @@ def main(min_reviews=10, buyer_comps_only=False, tag="", press=""):
             print(f"   {n:18s} {v['mean_spearman']:+.3f}  Δ={v['diff_vs_sentiment']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}]")
     # demo data (src/make_demo.py): scores, EDR rank intervals, proxies and comparison evidence. Quotes review/article text,
     # so it is written to data/ (git-ignored), not results/.
+    def ev_row(c, status=None):
+        kind = "brand" if str(c["winner"]).startswith("group:") or str(c["loser"]).startswith("group:") else "model"
+        return {"winner": allp.get(c["winner"], {}).get("name", c["winner"]), "loser": allp.get(c["loser"], {}).get("name", c["loser"]),
+                "type": c.get("type"), "kind": kind, "source": c.get("source") or "buyer",
+                "status": status or ("used: tie (no direction)" if c.get("type") == "equal" else "used"),
+                "text": c.get("evidence", "")[:240], "url": c.get("url")}
     demo = {"aspects": {}, "products": {k: {"name": allp[k]["name"], "brand": allp[k].get("brand"), "price": allp[k].get("price"),
                                             "n_reviews": allp[k]["n_reviews"]} for k in keys}}
     for a in ASPECTS:
@@ -263,17 +325,20 @@ def main(min_reviews=10, buyer_comps_only=False, tag="", press=""):
             "rows": [{"key": k, "edr": float(scores[a]["EDR"][k]), "rank90": ri[k], "pos": senti.get((k, a), {}).get("pos", 0),
                       "neg": senti.get((k, a), {}).get("neg", 0), "proxy_value": T.get(a, {}).get(k),
                       "rank": {n: rankings[a][n].index(k) + 1 for n in rankings[a]}} for k in rankings[a]["EDR"]],
-            "evidence": [{"winner": allp.get(c["winner"], {}).get("name", c["winner"]), "loser": allp.get(c["loser"], {}).get("name", c["loser"]),
-                          "type": c.get("type"), "source": c.get("source", "buyer"), "text": c.get("evidence", "")[:240], "url": c.get("url")}
-                         for c in comps if c["aspect"] == a and (c["winner"] in prods or c["loser"] in prods)]}
+            "evidence": [dict(ev_row(c), aspect_used=a) for c in ent + grp if c["aspect"] == a]
+                        + [dict(ev_row(c, "excluded: a side is not a fitted phone"), aspect_used=a) for c in comps
+                           if c["aspect"] == a and c not in ent and c not in grp and (c["winner"] in prods or c["loser"] in prods)]}
+    if SNAPSHOT:   # reproduction from the snapshot: evaluation only, written next to the original for comparison
+        dump(ROOT / "results" / f"real_eval_snapshot{'_' + tag if tag else ''}.json", evals, indent=2)
+        return
     if buyer_comps_only or tag or press:   # ablations / robustness runs: evaluation only, demo and rankings untouched
         name = "_".join(x for x in (tag, "buyer_comps" if buyer_comps_only else "", f"press_{press}" if press else "") if x)
-        (ROOT / "results" / f"real_eval_{name}.json").write_text(json.dumps(evals, indent=2))
+        dump(ROOT / "results" / f"real_eval_{name}.json", evals, indent=2)
         return
-    (ROOT / "data" / "demo_data.json").write_text(json.dumps(demo, ensure_ascii=False))
+    dump(ROOT / "data" / "demo_data.json", demo, ensure_ascii=False)
     (ROOT / "results" / "real_rankings.json").write_text(json.dumps(
         {a: {n: [allp[k]["name"] for k in r] for n, r in v.items()} for a, v in rankings.items()}, ensure_ascii=False, indent=1))
-    (ROOT / "results" / "real_eval.json").write_text(json.dumps(evals, indent=2))
+    dump(ROOT / "results" / "real_eval.json", evals, indent=2)
     # benchmark template for the team
     tpl = ROOT / "data" / "benchmarks_template.csv"
     with open(tpl, "w", newline="") as f:
@@ -290,4 +355,7 @@ if __name__ == "__main__":
     ap.add_argument("--buyer_comps_only", action="store_true", help="ablation without press comparisons → results/real_eval_buyer_comps.json")
     ap.add_argument("--tag", default="", help="read data/real_graph_<tag>.json (pipeline_real.py --tag), write results/real_eval_<tag>.json")
     ap.add_argument("--press", default="", help="press labels variant: read data/expert_senti_<press>.json (expert_sentiment.py --tag)")
-    a_ = ap.parse_args(); main(a_.min_reviews, a_.buyer_comps_only, a_.tag, a_.press)
+    ap.add_argument("--snapshot", action="store_true", help="read the text-free snapshot/ instead of the private crawl")
+    a_ = ap.parse_args()
+    SNAPSHOT = a_.snapshot
+    main(a_.min_reviews, a_.buyer_comps_only, a_.tag, a_.press)

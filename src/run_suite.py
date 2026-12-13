@@ -5,6 +5,7 @@ Each config: {"script": "src/absa_transformer.py", "args": "--model ... --seed 4
 Writes results/logs/<tag>.log and results/suite_summary.csv (mean ± std over seeds per model).
 """
 import json
+import re
 import os
 import queue
 import subprocess
@@ -47,19 +48,24 @@ def worker(gpu, q, status):
 
 
 def aggregate():
+    """One row per configuration (model × word segmentation): mean and sample sd over distinct seeds. Only suite runs (tag
+    '<name>_s<seed>') count, so an older untagged checkpoint directory cannot be counted as an extra seed."""
     rows = []
-    for m in sorted((ROOT / "results").glob("absa_*/metrics.json")):
+    for m in sorted((ROOT / "results").glob("absa_*_s[0-9]*/metrics.json")):
         d = json.loads(m.read_text())
-        rows.append({"tag": m.parent.name.removeprefix("absa_"), "model": d["model"], "seed": d["args"]["seed"],
+        a = d.get("args", {})
+        if not re.fullmatch(r".+_s\d+", str(a.get("tag") or "")):
+            continue
+        rows.append({"tag": a["tag"], "model": d["model"], "segment": int(a.get("segment", 1)), "seed": a["seed"],
                      "det_microF1": d["aspect_detection_microF1"], "det_macroF1": d["aspect_detection_macroF1"],
                      "pair_microF1": d["aspect_polarity_microF1"],
-                     **{f"{a}_pair": d["per_aspect"][a]["pair_microF1"] for a in ("BATTERY", "CAMERA", "PERFORMANCE", "SCREEN")}})
+                     **{f"{x}_pair": d["per_aspect"][x]["pair_microF1"] for x in ("BATTERY", "CAMERA", "PERFORMANCE", "SCREEN")}})
     if not rows:
         return
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows).drop_duplicates(["model", "segment", "seed"])
     df.to_csv(ROOT / "results" / "suite_runs.csv", index=False)
-    num = df.drop(columns=["tag", "seed"]).groupby("model")
-    summ = num.mean().round(4).add_suffix("_mean").join(num.std().round(4).add_suffix("_std")).join(num.size().rename("n_seeds"))
+    num = df.drop(columns=["tag", "seed"]).groupby(["model", "segment"])
+    summ = num.mean().round(4).add_suffix("_mean").join(num.std(ddof=1).round(4).add_suffix("_std")).join(num.size().rename("n_seeds"))
     summ.to_csv(ROOT / "results" / "suite_summary.csv")
     print(summ[["n_seeds", "det_microF1_mean", "det_microF1_std", "pair_microF1_mean", "pair_microF1_std"]].to_string())
 

@@ -1,13 +1,13 @@
 """E5: does the phone-line graph prior rank phones with few reviews? (real data, spec-sheet proxies as truth)
 
-The 43 phones with >= 10 reviews are fitted (the headline real-data set; adding the phones with fewer reviews brings in
-feature phones that distort the price curve). In each repetition a random half of them is made sparse: every aspect
-sentiment count is thinned binomially to a fraction f of its mentions, and each comparison touching a sparse phone is kept
-with probability f. We then score, on the sparse phones only, the Spearman correlation with the spec-sheet proxy, averaged
-over the four aspects. f = 0 is the inductive case (a phone with no reviews at all, ranked from its price, brand and line).
+The smartphones with >= 10 reviews are fitted (the headline real-data cohort, real_rank.load). In each repetition a random
+half of them is made sparse: every aspect sentiment count is thinned binomially to a fraction f of its mentions, and each
+comparison touching a sparse phone (phone-vs-phone and phone-vs-brand alike) is kept with probability f. We then score, on
+the sparse phones only, the Spearman correlation with the spec-sheet proxy, averaged over the four aspects. f = 0 is the
+inductive case: a phone with no reviews and no comparisons, ranked from its price, brand and line.
 
-Rankers: EDR (independent prior, λ = 0), EDR + graph (λ averaged by Laplace evidence over {0, 1, 3, 10}), sentiment
-ranking and price. γ is fixed at the value chosen on the full data by held-out comparisons (0.75).
+Rankers: EDR + graph (per aspect, averaged over (λ, γ) by Laplace evidence, λ ∈ {0, 1, 3, 10}, refitted on the retained
+data of each repetition, as in real_rank.py), EDR (the λ = 0 part of the same average, renormalised), sentiment ranking and price.
 Output: results/graph_prior.json, figures/graph_prior.pdf|png
 Usage : .venv/bin/python experiments/graph_prior.py [--reps 20]
 """
@@ -25,7 +25,7 @@ import phone_graph as PG  # noqa: E402
 import real_rank as R  # noqa: E402
 import spec_proxies as SP  # noqa: E402
 from baselines import sentiment_prior  # noqa: E402
-from edr import edr_graph  # noqa: E402
+from edr import EDRMixture, edr_graph_bma_per_aspect  # noqa: E402
 
 FRACS = (0.0, 0.1, 0.25, 0.5, 1.0)
 
@@ -41,8 +41,7 @@ def mean_rho(score, T, ids):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reps", type=int, default=20)
-    ap.add_argument("--gamma", type=float, default=0.75)
+    ap.add_argument("--reps", type=int, default=30)
     ap.add_argument("--min_reviews", type=int, default=10)
     ap.add_argument("--plot_only", action="store_true", help="redraw the figure from results/graph_prior.json")
     args = ap.parse_args()
@@ -61,7 +60,8 @@ def main():
     T = SP.targets(SP.load(allp), SP.chip_scores())
     kw = dict(price=price, brand=brand, groups=gmap)
     rng = np.random.default_rng(0)
-    rows = {f: {"EDR": [], "EDR + graph": [], "sentiment": [], "price only": [], "lam_mean": []} for f in FRACS}
+    rows = {f: {"EDR": [], "EDR + graph": [], "sentiment": [], "price only": [], "lam_mean": [], "gamma_mean": []} for f in FRACS}
+    log = []
     for rep in range(args.reps):
         sparse = set(rng.choice(dense, len(dense) // 2, replace=False).tolist())
         for f in FRACS:
@@ -71,27 +71,36 @@ def main():
                     v = {"pos": int(rng.binomial(v["pos"], f)), "neg": int(rng.binomial(v["neg"], f))}
                 if v["pos"] + v["neg"] > 0:
                     s2[(p, a)] = v
-            c2 = [c for c in ent if not ({c["winner"], c["loser"]} & sparse) or rng.random() < f] + grp
-            m = edr_graph(keys, R.ASPECTS, c2, s2, edges, gamma=args.gamma, **kw)
+            c2 = [c for c in ent + grp if not ({c["winner"], c["loser"]} & sparse) or rng.random() < f]
+            m = edr_graph_bma_per_aspect(keys, R.ASPECTS, c2, s2, edges, lam_grid=R.LAM_GRID, **kw)
+            m0 = {}
+            for a, mx in m.mix.items():   # plain EDR: the λ = 0 fits of each aspect, averaged over γ by their own evidences
+                k0 = [k for k in mx.fits if k[0] == 0.0]
+                le = np.array([mx.fits[k].log_evidence for k in k0]); w = np.exp(le - le.max()); w /= w.sum()
+                m0[a] = EDRMixture({k: mx.fits[k] for k in k0}, dict(zip(k0, w.tolist())))
             ids = sorted(sparse)
-            sc = {"EDR": {a: m.fits[0.0].quality(a) for a in R.ASPECTS},
+            touching = [c for c in c2 if {c["winner"], c["loser"]} & sparse]
+            log.append({"rep": rep, "f": f, "sparse": ids, "comparisons_kept": len(c2), "touching_sparse": len(touching)})
+            sc = {"EDR": {a: m0[a].quality(a) for a in R.ASPECTS},
                   "EDR + graph": {a: m.quality(a) for a in R.ASPECTS},
                   "sentiment": {a: dict(zip(keys, sentiment_prior(keys, a, s2))) for a in R.ASPECTS},
                   "price only": {a: {k: price.get(k, np.nan) for k in keys} for a in R.ASPECTS}}
             for n, s in sc.items():
                 rows[f][n].append(mean_rho(s, T, ids))
-            rows[f]["lam_mean"].append(m.lam_mean)
+            rows[f]["lam_mean"].append(float(np.mean([sum(l * w for l, w in lp.items()) for lp in m.lam_posterior.values()])))
+            rows[f]["gamma_mean"].append(float(np.mean(list(m.gamma_mean().values()))))
         print(f"rep {rep + 1}/{args.reps}: " + "  ".join(f"f={f}: EDR {rows[f]['EDR'][-1]:.2f} graph {rows[f]['EDR + graph'][-1]:.2f}"
                                                          for f in FRACS), flush=True)
     out = {"setup": {"phones_fitted": len(keys), "dense_phones": len(dense), "sparse_per_rep": len(dense) // 2,
-                     "reps": args.reps, "gamma": args.gamma, "graph": PG.stats(prods, edges, line)}, "by_fraction": {}}
+                     "reps": args.reps, "gamma": "averaged by evidence per repetition", "graph": PG.stats(prods, edges, line)},
+           "by_fraction": {}, "masks": log}
     for f in FRACS:
         d = np.array(rows[f]["EDR + graph"]) - np.array(rows[f]["EDR"])
         out["by_fraction"][str(f)] = {n: {"mean": round(float(np.nanmean(v)), 3), "sd": round(float(np.nanstd(v)), 3)}
                                       for n, v in rows[f].items()}
         out["by_fraction"][str(f)]["graph_minus_edr"] = {"mean": round(float(np.nanmean(d)), 3),
                                                          "share_reps_better": round(float(np.mean(d > 0)), 2)}
-    (ROOT / "results" / "graph_prior.json").write_text(json.dumps(out, indent=1))
+    R.dump(ROOT / "results" / "graph_prior.json", out, indent=1)
     print(json.dumps(out["by_fraction"], indent=1))
     plot(out)
 

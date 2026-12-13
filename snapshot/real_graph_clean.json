@@ -1,0 +1,7971 @@
+{
+"products": {
+"201233": {
+"name": "honor 400 5g",
+"brand": "honor",
+"price": 12250000.0,
+"n_reviews": 6,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 7 Gen 3 8 nhân",
+"launch": "06/2025",
+"battery_mah": 6000.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"202133": {
+"name": "honor 600",
+"brand": "honor",
+"price": 16790000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "MagicOS 10 (Android 16)",
+"chip": "Snapdragon 7 Gen 4 8 nhân",
+"launch": "06/2026",
+"battery_mah": 7000.0,
+"screen_nits": 8000.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 8.0
+}
+},
+"202132": {
+"name": "honor 600 lite",
+"brand": "honor",
+"price": 9490000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "MagicOS 10 (Android 16)",
+"chip": "MediaTek Dimensity 7100 Elite 8 nhân",
+"launch": "06/2026",
+"battery_mah": 6520.0,
+"screen_nits": 6500.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 108.0,
+"ram_gb": 8.0
+}
+},
+"202134": {
+"name": "honor 600 pro",
+"brand": "honor",
+"price": 21990000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "MagicOS 10 (Android 16)",
+"chip": "Qualcomm Snapdragon 8 Elite 8 nhân",
+"launch": "06/2026",
+"battery_mah": 7000.0,
+"screen_nits": 8000.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"233412": {
+"name": "honor play 10",
+"brand": "honor",
+"price": 3590000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 15 Go",
+"chip": "MediaTek Helio G81 8 nhân",
+"launch": "11/2025",
+"battery_mah": 5000.0,
+"screen_nits": 480.0,
+"refresh_hz": 90.0,
+"oled": 0,
+"main_camera_mp": 13.0,
+"ram_gb": 3.0
+}
+},
+"201315": {
+"name": "honor x5c plus",
+"brand": "honor",
+"price": 3990000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Helio G81 8 nhân",
+"launch": "01/2026",
+"battery_mah": 5260.0,
+"screen_nits": 450.0,
+"refresh_hz": 90.0,
+"oled": 0,
+"main_camera_mp": 13.0,
+"ram_gb": 4.0
+}
+},
+"201288": {
+"name": "honor x6c",
+"brand": "honor",
+"price": 4290000.0,
+"n_reviews": 9,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Helio G81-Ultra 8 nhân",
+"launch": "07/2025",
+"battery_mah": 5300.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 23.0,
+"ram_gb": 6.0
+}
+},
+"200348": {
+"name": "honor x7d 5g",
+"brand": "honor",
+"price": 7490000.0,
+"n_reviews": 3,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 6s Gen 3 8 nhân",
+"launch": null,
+"battery_mah": 6500.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201311": {
+"name": "honor x7d",
+"brand": "honor",
+"price": 6490000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 685 8 nhân",
+"launch": "10/2025",
+"battery_mah": null,
+"screen_nits": 850.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 13.0,
+"ram_gb": 8.0
+}
+},
+"201334": {
+"name": "honor x8d",
+"brand": "honor",
+"price": 7490000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Snapdragon 6s Gen 2 4G 8 nhân",
+"launch": "03/2026",
+"battery_mah": 7000.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 13.0,
+"ram_gb": 8.0
+}
+},
+"201314": {
+"name": "honor x9d 5g",
+"brand": "honor",
+"price": 12490000.0,
+"n_reviews": 19,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "#N/A",
+"launch": "12/2025",
+"battery_mah": 8300.0,
+"screen_nits": 6000.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 13.0,
+"ram_gb": 12.0
+}
+},
+"201258": {
+"name": "iphone 15",
+"brand": "iphone",
+"price": 24990000.0,
+"n_reviews": 151,
+"proxies": {
+"smartphone": true,
+"os": "iOS 17",
+"chip": "Apple A16 Bionic 6 nhân",
+"launch": "09/2023",
+"battery_mah": 3349.0,
+"screen_nits": 2000.0,
+"refresh_hz": 60.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": 6.0
+}
+},
+"201261": {
+"name": "iphone 16",
+"brand": "iphone",
+"price": 24990000.0,
+"n_reviews": 68,
+"proxies": {
+"smartphone": true,
+"os": "iOS 18",
+"chip": "Apple A18 6 nhân",
+"launch": "09/2024",
+"battery_mah": null,
+"screen_nits": 2000.0,
+"refresh_hz": 60.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": 8.0
+}
+},
+"201262": {
+"name": "iphone 16 plus",
+"brand": "iphone",
+"price": 27990000.0,
+"n_reviews": 31,
+"proxies": {
+"smartphone": true,
+"os": "iOS 18",
+"chip": "Apple A18 6 nhân",
+"launch": "09/2024",
+"battery_mah": null,
+"screen_nits": 2000.0,
+"refresh_hz": 60.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": 8.0
+}
+},
+"201272": {
+"name": "iphone 16e",
+"brand": "iphone",
+"price": 15990000.0,
+"n_reviews": 37,
+"proxies": {
+"smartphone": true,
+"os": "iOS 18",
+"chip": "Apple A18 6 nhân",
+"launch": "02/2025",
+"battery_mah": null,
+"screen_nits": 1200.0,
+"refresh_hz": 60.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": 8.0
+}
+},
+"201297": {
+"name": "iphone 17",
+"brand": "iphone",
+"price": 28990000.0,
+"n_reviews": 48,
+"proxies": {
+"smartphone": true,
+"os": "iOS 26",
+"chip": "Apple A19 6 nhân",
+"launch": "09/2025",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": null
+}
+},
+"201299": {
+"name": "iphone 17 pro",
+"brand": "iphone",
+"price": 31990000.0,
+"n_reviews": 45,
+"proxies": {
+"smartphone": true,
+"os": "iOS 26",
+"chip": "Apple A19 Pro 6 nhân",
+"launch": "09/2025",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": null
+}
+},
+"201300": {
+"name": "iphone 17 pro max",
+"brand": "iphone",
+"price": 34990000.0,
+"n_reviews": 116,
+"proxies": {
+"smartphone": true,
+"os": "iOS 26",
+"chip": "Apple A19 Pro 6 nhân",
+"launch": "09/2025",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": null
+}
+},
+"201301": {
+"name": "iphone 17e",
+"brand": "iphone",
+"price": 21990000.0,
+"n_reviews": 3,
+"proxies": {
+"smartphone": true,
+"os": "iOS 26",
+"chip": "Apple A19 6 nhân",
+"launch": "03/2026",
+"battery_mah": null,
+"screen_nits": 1200.0,
+"refresh_hz": null,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": null
+}
+},
+"232461": {
+"name": "iphone 18 pro",
+"brand": "iphone",
+"price": 38990000.0,
+"n_reviews": 9,
+"proxies": {
+"smartphone": true,
+"os": "iOS 27",
+"chip": "Apple A20 Pro 6 lõi",
+"launch": "09/2026",
+"battery_mah": null,
+"screen_nits": 3000.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": null
+}
+},
+"201298": {
+"name": "iphone air",
+"brand": "iphone",
+"price": 22990000.0,
+"n_reviews": 21,
+"proxies": {
+"smartphone": true,
+"os": "iOS 26",
+"chip": "Apple A19 Pro 6 nhân",
+"launch": "09/2025",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 48.0,
+"ram_gb": null
+}
+},
+"200308": {
+"name": "masstel fami 50",
+"brand": "masstel",
+"price": 650000.0,
+"n_reviews": 10,
+"proxies": {
+"smartphone": false,
+"os": "7",
+"chip": "Unisoc T107",
+"launch": "04/2024",
+"battery_mah": 1750.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"200304": {
+"name": "masstel fami 60s",
+"brand": "masstel",
+"price": 800000.0,
+"n_reviews": 10,
+"proxies": {
+"smartphone": false,
+"os": "7",
+"chip": "Unisoc T107 8 nhân",
+"launch": "03/2024",
+"battery_mah": 2300.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"200338": {
+"name": "masstel izi 10 type c",
+"brand": "masstel",
+"price": 430000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": false,
+"os": "15",
+"chip": "Unisoc UMS9117",
+"launch": null,
+"battery_mah": 1000.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"200305": {
+"name": "masstel izi t6",
+"brand": "masstel",
+"price": 550000.0,
+"n_reviews": 28,
+"proxies": {
+"smartphone": false,
+"os": "7",
+"chip": "Unisoc T107",
+"launch": "04/2024",
+"battery_mah": 1800.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"202110": {
+"name": "masstel izi t6 t127",
+"brand": "masstel",
+"price": 550000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": false,
+"os": "7",
+"chip": "Unisoc T127",
+"launch": "04/2024",
+"battery_mah": 1800.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"200294": {
+"name": "mobell f309",
+"brand": "mobell",
+"price": 746182.0,
+"n_reviews": 48,
+"proxies": {
+"smartphone": false,
+"os": "15",
+"chip": "Unisoc T107",
+"launch": "03/2023",
+"battery_mah": 1600.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": 0.08,
+"ram_gb": null
+}
+},
+"200344": {
+"name": "mobell m179",
+"brand": "mobell",
+"price": 410000.0,
+"n_reviews": 7,
+"proxies": {
+"smartphone": false,
+"os": "Mocor (RTOS)",
+"chip": "UMS8910S",
+"launch": null,
+"battery_mah": 1000.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"200299": {
+"name": "mobell m331",
+"brand": "mobell",
+"price": 540000.0,
+"n_reviews": 29,
+"proxies": {
+"smartphone": false,
+"os": "7",
+"chip": "Unisoc T107",
+"launch": "09/2023",
+"battery_mah": 1000.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": 0.08,
+"ram_gb": null
+}
+},
+"200333": {
+"name": "mobell rock 7",
+"brand": "mobell",
+"price": 890000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": false,
+"os": "Mocor (RTOS)",
+"chip": "UMS8910S",
+"launch": null,
+"battery_mah": 5500.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": 0.08,
+"ram_gb": null
+}
+},
+"200351": {
+"name": "motorola edge 60 fusion",
+"brand": "motorola",
+"price": 7490000.0,
+"n_reviews": 15,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Mediatek Dimensity 7400 8 nhân",
+"launch": null,
+"battery_mah": 5500.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"200362": {
+"name": "motorola edge 70",
+"brand": "motorola",
+"price": 12990000.0,
+"n_reviews": 9,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Snapdragon 7 Gen 4 8 nhân",
+"launch": "03/2026",
+"battery_mah": 5000.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"202148": {
+"name": "motorola edge 70 fusion",
+"brand": "motorola",
+"price": 10990000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Snapdragon 7s Gen 4 8 nhân",
+"launch": "06/2026",
+"battery_mah": 7000.0,
+"screen_nits": null,
+"refresh_hz": 144.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"209961": {
+"name": "motorola g06 power",
+"brand": "motorola",
+"price": 4090000.0,
+"n_reviews": 29,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Helio G81 Extreme 8 nhân",
+"launch": "11/2025",
+"battery_mah": 7000.0,
+"screen_nits": 600.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"200361": {
+"name": "motorola g57 power 5g",
+"brand": "motorola",
+"price": 6790000.0,
+"n_reviews": 6,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Snapdragon 6s Gen 4 8 nhân",
+"launch": "03/2026",
+"battery_mah": 7000.0,
+"screen_nits": 1050.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 19.0,
+"ram_gb": 8.0
+}
+},
+"200349": {
+"name": "motorola moto g35 5g",
+"brand": "motorola",
+"price": 4390000.0,
+"n_reviews": 28,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Unisoc T760 8 nhân",
+"launch": null,
+"battery_mah": 5000.0,
+"screen_nits": 1000.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"200352": {
+"name": "motorola moto g86 5g",
+"brand": "motorola",
+"price": 6590000.0,
+"n_reviews": 65,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Mediatek Dimensity 7400 8 nhân",
+"launch": null,
+"battery_mah": 6720.0,
+"screen_nits": 4500.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"200350": {
+"name": "motorola razr 60",
+"brand": "motorola",
+"price": 17990000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Mediatek Dimensity 7400X 8 nhân",
+"launch": null,
+"battery_mah": 4500.0,
+"screen_nits": 3000.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"200363": {
+"name": "motorola signature",
+"brand": "motorola",
+"price": 20990000.0,
+"n_reviews": 7,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Snapdragon 8 Gen 5 8 nhân",
+"launch": "03/2026",
+"battery_mah": 5200.0,
+"screen_nits": null,
+"refresh_hz": 165.0,
+"oled": 1,
+"main_camera_mp": 13.0,
+"ram_gb": 12.0
+}
+},
+"200297": {
+"name": "nokia 105 4g pro",
+"brand": "nokia",
+"price": 780000.0,
+"n_reviews": 82,
+"proxies": {
+"smartphone": false,
+"os": "Series 30+",
+"chip": "Unisoc T107 8 nhân",
+"launch": "07/2023",
+"battery_mah": 1450.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"200298": {
+"name": "nokia 110 4g pro",
+"brand": "nokia",
+"price": 850000.0,
+"n_reviews": 37,
+"proxies": {
+"smartphone": false,
+"os": "Series 30+",
+"chip": "Unisoc T107 8 nhân",
+"launch": "07/2023",
+"battery_mah": 1450.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"200314": {
+"name": "nokia hmd 105 4g",
+"brand": "nokia",
+"price": 750000.0,
+"n_reviews": 45,
+"proxies": {
+"smartphone": false,
+"os": "7",
+"chip": "427",
+"launch": "09/2024",
+"battery_mah": 1450.0,
+"screen_nits": null,
+"refresh_hz": null,
+"oled": 0,
+"main_camera_mp": null,
+"ram_gb": null
+}
+},
+"233414": {
+"name": "nubia v80 max",
+"brand": "nubia",
+"price": 3690000.0,
+"n_reviews": 5,
+"proxies": null
+},
+"223740": {
+"name": "oppo a6",
+"brand": "oppo",
+"price": 8990000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 685 8 nhân",
+"launch": "03/2026",
+"battery_mah": 7000.0,
+"screen_nits": 1125.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 6.0
+}
+},
+"201304": {
+"name": "oppo a6 pro 5g",
+"brand": "oppo",
+"price": 11490000.0,
+"n_reviews": 8,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Dimensity 6300 5G 8 nhân",
+"launch": "10/2025",
+"battery_mah": null,
+"screen_nits": 1400.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201305": {
+"name": "oppo a6 pro",
+"brand": "oppo",
+"price": 9490000.0,
+"n_reviews": 18,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Helio G100 8 nhân",
+"launch": "10/2025",
+"battery_mah": 7000.0,
+"screen_nits": 1400.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"202149": {
+"name": "oppo a6c",
+"brand": "oppo",
+"price": 5690000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Unisoc T7250 8 nhân",
+"launch": "06/2026",
+"battery_mah": 7000.0,
+"screen_nits": 900.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 13.0,
+"ram_gb": 4.0
+}
+},
+"201320": {
+"name": "oppo a6x",
+"brand": "oppo",
+"price": 6690000.0,
+"n_reviews": 16,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 685 8 nhân",
+"launch": "01/2026",
+"battery_mah": 6100.0,
+"screen_nits": 1125.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 13.0,
+"ram_gb": 4.0
+}
+},
+"201259": {
+"name": "oppo find n3 flip",
+"brand": "oppo",
+"price": 17580000.0,
+"n_reviews": 18,
+"proxies": {
+"smartphone": true,
+"os": "Android 13",
+"chip": "MediaTek Dimensity 9200 5G 8 nhân",
+"launch": "10/2023",
+"battery_mah": 4300.0,
+"screen_nits": 1600.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"200371": {
+"name": "oppo find x9 ultra",
+"brand": "oppo",
+"price": 49990000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "ColorOS 16 (Android 16)",
+"chip": "Qualcomm Snapdragon 8 Elite Gen 5 8 nhân",
+"launch": "05/2026",
+"battery_mah": 7050.0,
+"screen_nits": null,
+"refresh_hz": 144.0,
+"oled": 1,
+"main_camera_mp": 13.0,
+"ram_gb": 12.0
+}
+},
+"201266": {
+"name": "oppo reno13 5g",
+"brand": "oppo",
+"price": 12700000.0,
+"n_reviews": 37,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Dimensity 8350 5G 8 nhân",
+"launch": "01/2025",
+"battery_mah": 5600.0,
+"screen_nits": 1200.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201286": {
+"name": "oppo reno14 f 5g",
+"brand": "oppo",
+"price": 12760000.0,
+"n_reviews": 44,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 6 Gen 1 5G 8 nhân",
+"launch": "07/2025",
+"battery_mah": 6000.0,
+"screen_nits": 1400.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201318": {
+"name": "oppo reno15 5g",
+"brand": "oppo",
+"price": 15190000.0,
+"n_reviews": 6,
+"proxies": {
+"smartphone": true,
+"os": "ColorOS 16 (Android 16)",
+"chip": "Snapdragon 7 Gen 4 8 nhân",
+"launch": "01/2026",
+"battery_mah": null,
+"screen_nits": 1200.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201317": {
+"name": "oppo reno15 pro",
+"brand": "oppo",
+"price": 18990000.0,
+"n_reviews": 7,
+"proxies": {
+"smartphone": true,
+"os": "ColorOS 16 (Android 16)",
+"chip": "MediaTek Dimensity 8450 5G 8 nhân",
+"launch": "01/2026",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"201319": {
+"name": "oppo reno15f 5g",
+"brand": "oppo",
+"price": 12340000.0,
+"n_reviews": 35,
+"proxies": {
+"smartphone": true,
+"os": "ColorOS 16 (Android 16)",
+"chip": "Snapdragon 6 Gen 1 5G 8 nhân",
+"launch": "01/2026",
+"battery_mah": 7000.0,
+"screen_nits": 1400.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"203030": {
+"name": "oppo reno16 pro",
+"brand": "oppo",
+"price": 23390000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "ColorOS 16 (Android 16)",
+"chip": "MediaTek Dimensity 8550 Super 5G 8 nhân",
+"launch": "07/2026",
+"battery_mah": 6700.0,
+"screen_nits": null,
+"refresh_hz": 144.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"193355": {
+"name": "realme 15 pro 5g",
+"brand": "realme",
+"price": 13490000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 7 Gen 4 8 nhân",
+"launch": "09/2025",
+"battery_mah": 7000.0,
+"screen_nits": 6500.0,
+"refresh_hz": 144.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201302": {
+"name": "realme 15t 5g",
+"brand": "realme",
+"price": 9490000.0,
+"n_reviews": 13,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Dimensity 6400 Max 8 nhân",
+"launch": "09/2025",
+"battery_mah": 7000.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201329": {
+"name": "realme 16 5g",
+"brand": "realme",
+"price": 12780000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "MediaTek Dimensity 6400 Turbo 8 nhân",
+"launch": "02/2026",
+"battery_mah": 7000.0,
+"screen_nits": 4200.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"200358": {
+"name": "realme 16 pro 5g",
+"brand": "realme",
+"price": 13080000.0,
+"n_reviews": 4,
+"proxies": null
+},
+"233415": {
+"name": "realme 16t 5g",
+"brand": "realme",
+"price": 10280000.0,
+"n_reviews": 1,
+"proxies": null
+},
+"201341": {
+"name": "realme c100 4g",
+"brand": "realme",
+"price": 7780000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "MediaTek Helio G92 Max 8 nhân",
+"launch": "04/2026",
+"battery_mah": 8000.0,
+"screen_nits": 1200.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 6.0
+}
+},
+"203058": {
+"name": "realme c100x",
+"brand": "realme",
+"price": 6430000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Unisoc T7250 8 nhân",
+"launch": "07/2026",
+"battery_mah": 8000.0,
+"screen_nits": 900.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"201309": {
+"name": "realme c85 5g",
+"brand": "realme",
+"price": 6780000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Dimensity 6300 5G 8 nhân",
+"launch": "11/2025",
+"battery_mah": 7000.0,
+"screen_nits": 1200.0,
+"refresh_hz": 144.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201310": {
+"name": "realme c85 pro",
+"brand": "realme",
+"price": 6880000.0,
+"n_reviews": 10,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 685 8 nhân",
+"launch": "11/2025",
+"battery_mah": 7000.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"200369": {
+"name": "realme note 80",
+"brand": "realme",
+"price": 4380000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Unisoc T7250 8 nhân",
+"launch": "03/2026",
+"battery_mah": 6300.0,
+"screen_nits": null,
+"refresh_hz": 90.0,
+"oled": 0,
+"main_camera_mp": 8.0,
+"ram_gb": 4.0
+}
+},
+"200370": {
+"name": "realme p4 power 5g",
+"brand": "realme",
+"price": 12280000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "MediaTek Dimensity 7400-Ultra 8 nhân",
+"launch": null,
+"battery_mah": 10001.0,
+"screen_nits": null,
+"refresh_hz": 144.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201295": {
+"name": "samsung galaxy a07",
+"brand": "samsung",
+"price": 3690000.0,
+"n_reviews": 42,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Helio G99 8 nhân",
+"launch": "08/2025",
+"battery_mah": 5000.0,
+"screen_nits": 480.0,
+"refresh_hz": 90.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"201912": {
+"name": "samsung galaxy a07 5g",
+"brand": "samsung",
+"price": 5890000.0,
+"n_reviews": 8,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "MediaTek Dimensity 6300 5G 8 nhân",
+"launch": "01/2026",
+"battery_mah": 6000.0,
+"screen_nits": 800.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"233851": {
+"name": "samsung galaxy a07s",
+"brand": "samsung",
+"price": 3770000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 17",
+"chip": "MediaTek Helio G99+ 8 nhân",
+"launch": "09/2026",
+"battery_mah": 5000.0,
+"screen_nits": 800.0,
+"refresh_hz": 90.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"201294": {
+"name": "samsung galaxy a17",
+"brand": "samsung",
+"price": 5090000.0,
+"n_reviews": 27,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "MediaTek Helio G99 8 nhân",
+"launch": "09/2025",
+"battery_mah": 5000.0,
+"screen_nits": 800.0,
+"refresh_hz": 90.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"201293": {
+"name": "samsung galaxy a17 5g",
+"brand": "samsung",
+"price": 8490000.0,
+"n_reviews": 33,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Exynos 1330",
+"launch": "08/2025",
+"battery_mah": 5000.0,
+"screen_nits": 800.0,
+"refresh_hz": 90.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201296": {
+"name": "samsung galaxy s25 fe 5g",
+"brand": "samsung",
+"price": 15690000.0,
+"n_reviews": 71,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Exynos 2400 10 nhân",
+"launch": "09/2025",
+"battery_mah": 4900.0,
+"screen_nits": 1900.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201268": {
+"name": "samsung galaxy s25 ultra",
+"brand": "samsung",
+"price": 30040000.0,
+"n_reviews": 73,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Qualcomm Snapdragon 8 Elite For Galaxy 8 nhân",
+"launch": "01/2025",
+"battery_mah": 5000.0,
+"screen_nits": 2600.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"201330": {
+"name": "samsung galaxy s26",
+"brand": "samsung",
+"price": 26990000.0,
+"n_reviews": 3,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Exynos 2600",
+"launch": "02/2026",
+"battery_mah": 4300.0,
+"screen_nits": 2600.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"223751": {
+"name": "samsung galaxy s26 fe",
+"brand": "samsung",
+"price": 17090000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "One UI 9.0 (Android 17)",
+"chip": "Exynos 2500 10 nhân",
+"launch": "08/2026",
+"battery_mah": 4900.0,
+"screen_nits": 1900.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201284": {
+"name": "samsung galaxy z flip7 fe",
+"brand": "samsung",
+"price": 15990000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Exynos 2400 10 nhân",
+"launch": "07/2025",
+"battery_mah": 4000.0,
+"screen_nits": 2600.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201283": {
+"name": "samsung galaxy z fold7",
+"brand": "samsung",
+"price": 52990000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Qualcomm Snapdragon 8 Elite For Galaxy 8 nhân",
+"launch": "07/2025",
+"battery_mah": 4400.0,
+"screen_nits": 2600.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"210043": {
+"name": "samsung galaxy z fold8",
+"brand": "samsung",
+"price": 42490000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 17",
+"chip": "Qualcomm MSM8926 Snapdragon 400 Quad-core 1.2 GHz",
+"launch": "07/2026",
+"battery_mah": 4800.0,
+"screen_nits": 3000.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"210038": {
+"name": "samsung galaxy z fold8 ultra",
+"brand": "samsung",
+"price": 51990000.0,
+"n_reviews": 1,
+"proxies": {
+"smartphone": true,
+"os": "Android 17",
+"chip": "Snapdragon 8 Elite Gen 5 for Galaxy (3nm)",
+"launch": "07/2026",
+"battery_mah": 5000.0,
+"screen_nits": 3000.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"201338": {
+"name": "vivo v70 fe",
+"brand": "vivo",
+"price": 13490000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": false,
+"os": "OriginOS 6",
+"chip": "MediaTek Dimensity 7360-Turbo 8 nhân",
+"launch": "03/3026",
+"battery_mah": 7000.0,
+"screen_nits": 1900.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 8.0
+}
+},
+"200347": {
+"name": "vivo x300 pro",
+"brand": "vivo",
+"price": 29990000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "MediaTek Dimensity 9500 8 nhân",
+"launch": null,
+"battery_mah": 6510.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 16.0
+}
+},
+"203049": {
+"name": "vivo y31d",
+"brand": "vivo",
+"price": 7190000.0,
+"n_reviews": 7,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Snapdragon 6s Gen 2 4G 8 nhân",
+"launch": "01/2026",
+"battery_mah": 7200.0,
+"screen_nits": 1250.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"201287": {
+"name": "vivo y39 5g",
+"brand": "vivo",
+"price": 6860000.0,
+"n_reviews": 17,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 4 Gen 2 8 nhân",
+"launch": "06/2025",
+"battery_mah": null,
+"screen_nits": 1000.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201327": {
+"name": "xiaomi 17",
+"brand": "xiaomi",
+"price": 19490000.0,
+"n_reviews": 14,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Qualcomm Snapdragon 8 Elite Gen 5 8 nhân",
+"launch": "02/2026",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201328": {
+"name": "xiaomi 17 ultra",
+"brand": "xiaomi",
+"price": 33690000.0,
+"n_reviews": 12,
+"proxies": {
+"smartphone": true,
+"os": "Android 16",
+"chip": "Qualcomm Snapdragon 8 Elite Gen 5 8 nhân",
+"launch": "02/2026",
+"battery_mah": 6000.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 16.0
+}
+},
+"202186": {
+"name": "xiaomi 17t 5g",
+"brand": "xiaomi",
+"price": 17490000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 3",
+"chip": "MediaTek Dimensity 8500-Ultra 8 nhân",
+"launch": "05/2026",
+"battery_mah": 6500.0,
+"screen_nits": 3500.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"202185": {
+"name": "xiaomi 17t pro 5g",
+"brand": "xiaomi",
+"price": 26290000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 3",
+"chip": "MediaTek Dimensity 9500 8 nhân",
+"launch": "05/2026",
+"battery_mah": 7000.0,
+"screen_nits": 3500.0,
+"refresh_hz": 144.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201339": {
+"name": "xiaomi poco m8",
+"brand": "xiaomi",
+"price": 7190000.0,
+"n_reviews": 6,
+"proxies": {
+"smartphone": true,
+"os": "Android 15",
+"chip": "Snapdragon 6 Gen 3 8 nhân",
+"launch": "03/2026",
+"battery_mah": 5520.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 8.0
+}
+},
+"201333": {
+"name": "xiaomi poco x7 pro 12",
+"brand": "xiaomi",
+"price": 11490000.0,
+"n_reviews": 6,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 2",
+"chip": "MediaTek Dimensity 8400-Ultra 8 nhân",
+"launch": "1/2026",
+"battery_mah": 6000.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201340": {
+"name": "xiaomi poco x8 pro",
+"brand": "xiaomi",
+"price": 13490000.0,
+"n_reviews": 5,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 3",
+"chip": "MediaTek Dimensity 8500-Ultra 8 nhân",
+"launch": "03/2026",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+},
+"201316": {
+"name": "xiaomi redmi 15 5g",
+"brand": "xiaomi",
+"price": 4690000.0,
+"n_reviews": 27,
+"proxies": {
+"smartphone": true,
+"os": "Android 15 (Trên nền tảng Xiaomi Hyper OS 2.0)",
+"chip": "Snapdragon 6s Gen 3 8 nhân",
+"launch": "12/2025",
+"battery_mah": 7000.0,
+"screen_nits": null,
+"refresh_hz": 144.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"201307": {
+"name": "xiaomi redmi 15c",
+"brand": "xiaomi",
+"price": 4690000.0,
+"n_reviews": 14,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 2",
+"chip": "MediaTek Helio G81-Ultra 8 nhân",
+"launch": "10/2025",
+"battery_mah": 6000.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"209978": {
+"name": "xiaomi redmi 17 4g",
+"brand": "xiaomi",
+"price": 4990000.0,
+"n_reviews": 2,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 3",
+"chip": "MediaTek Helio G91 Ultra 8 nhân",
+"launch": "08/2026",
+"battery_mah": 7500.0,
+"screen_nits": 825.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"209981": {
+"name": "xiaomi redmi 17 5g",
+"brand": "xiaomi",
+"price": 5790000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 3",
+"chip": "Qualcomm Snapdragon 4 Gen 5 8 nhân",
+"launch": "08/2026",
+"battery_mah": 7500.0,
+"screen_nits": 825.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"201344": {
+"name": "xiaomi redmi a7 pro",
+"brand": "xiaomi",
+"price": 3990000.0,
+"n_reviews": 4,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 3",
+"chip": "Unisoc T7250 8 nhân",
+"launch": "04/2026",
+"battery_mah": 6000.0,
+"screen_nits": 800.0,
+"refresh_hz": 120.0,
+"oled": 0,
+"main_camera_mp": 13.0,
+"ram_gb": 4.0
+}
+},
+"201323": {
+"name": "xiaomi redmi note 15 5g",
+"brand": "xiaomi",
+"price": 7090000.0,
+"n_reviews": 10,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 2",
+"chip": "Snapdragon 6 Gen 3 8 nhân",
+"launch": "01/2026",
+"battery_mah": 5520.0,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 108.0,
+"ram_gb": 8.0
+}
+},
+"201324": {
+"name": "xiaomi redmi note 15 pro 5g",
+"brand": "xiaomi",
+"price": 9390000.0,
+"n_reviews": 42,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 2.2",
+"chip": "MediaTek Dimensity 7400-Ultra 8 nhân",
+"launch": "01/2026",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"201322": {
+"name": "xiaomi redmi note 15 pro",
+"brand": "xiaomi",
+"price": 7090000.0,
+"n_reviews": 10,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 2.2",
+"chip": "MediaTek Helio G200-Ultra 8 nhân",
+"launch": "01/2026",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 8.0
+}
+},
+"200356": {
+"name": "xiaomi redmi note 15 pro plus 5g",
+"brand": "xiaomi",
+"price": 10090000.0,
+"n_reviews": 7,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 2.2",
+"chip": "Snapdragon 7s Gen 4 8 nhân",
+"launch": "01/2026",
+"battery_mah": null,
+"screen_nits": null,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 200.0,
+"ram_gb": 12.0
+}
+},
+"209965": {
+"name": "xiaomi redmi note 17 4g",
+"brand": "xiaomi",
+"price": 6390000.0,
+"n_reviews": 7,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 3",
+"chip": "Snapdragon 6s Gen 2 4G 8 nhân",
+"launch": "08/2026",
+"battery_mah": 7700.0,
+"screen_nits": 1800.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 4.0
+}
+},
+"209973": {
+"name": "xiaomi redmi note 17 pro 5g",
+"brand": "xiaomi",
+"price": 12090000.0,
+"n_reviews": 17,
+"proxies": {
+"smartphone": true,
+"os": "Xiaomi HyperOS 3",
+"chip": "Snapdragon 6s Gen 4 8 nhân",
+"launch": "08/2026",
+"battery_mah": 8340.0,
+"screen_nits": 3500.0,
+"refresh_hz": 120.0,
+"oled": 1,
+"main_camera_mp": 50.0,
+"ram_gb": 12.0
+}
+}
+},
+"senti": {
+"201233|BATTERY": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201233|GENERAL": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201233|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201233|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201233|CAMERA": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201233|PERFORMANCE": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"202133|BATTERY": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"202133|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202133|GENERAL": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"202133|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202133|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202132|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202132|GENERAL": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"202132|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202132|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202132|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202132|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202134|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202134|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202134|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"233412|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"233412|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"233412|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"233412|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"233412|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201315|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201315|GENERAL": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201315|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201315|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201315|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201288|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201288|CAMERA": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201288|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"201288|PRICE": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201288|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201288|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201288|SER&ACC": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201288|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201288|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200348|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200348|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200348|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"200348|PERFORMANCE": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200348|CAMERA": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201311|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201311|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201334|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201334|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201314|CAMERA": {
+"pos": 1,
+"neg": 3,
+"neu": 0
+},
+"201314|GENERAL": {
+"pos": 7,
+"neg": 0,
+"neu": 0
+},
+"201314|SCREEN": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201314|SER&ACC": {
+"pos": 2,
+"neg": 0,
+"neu": 2
+},
+"201314|OTHERS": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"201314|DESIGN": {
+"pos": 0,
+"neg": 5,
+"neu": 0
+},
+"201314|PERFORMANCE": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201314|BATTERY": {
+"pos": 3,
+"neg": 3,
+"neu": 0
+},
+"201314|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"201314|PRICE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201258|BATTERY": {
+"pos": 7,
+"neg": 52,
+"neu": 3
+},
+"201258|OTHERS": {
+"pos": 46,
+"neg": 0,
+"neu": 0
+},
+"201258|PERFORMANCE": {
+"pos": 8,
+"neg": 9,
+"neu": 3
+},
+"201258|PRICE": {
+"pos": 1,
+"neg": 5,
+"neu": 3
+},
+"201258|SER&ACC": {
+"pos": 16,
+"neg": 11,
+"neu": 8
+},
+"201258|DESIGN": {
+"pos": 11,
+"neg": 9,
+"neu": 0
+},
+"201258|GENERAL": {
+"pos": 40,
+"neg": 9,
+"neu": 4
+},
+"201258|FEATURES": {
+"pos": 1,
+"neg": 11,
+"neu": 0
+},
+"201258|CAMERA": {
+"pos": 2,
+"neg": 4,
+"neu": 0
+},
+"201258|SCREEN": {
+"pos": 5,
+"neg": 2,
+"neu": 0
+},
+"201261|FEATURES": {
+"pos": 0,
+"neg": 10,
+"neu": 0
+},
+"201261|GENERAL": {
+"pos": 13,
+"neg": 8,
+"neu": 0
+},
+"201261|PRICE": {
+"pos": 2,
+"neg": 4,
+"neu": 1
+},
+"201261|PERFORMANCE": {
+"pos": 1,
+"neg": 10,
+"neu": 1
+},
+"201261|STORAGE": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201261|OTHERS": {
+"pos": 20,
+"neg": 0,
+"neu": 0
+},
+"201261|BATTERY": {
+"pos": 1,
+"neg": 5,
+"neu": 0
+},
+"201261|DESIGN": {
+"pos": 4,
+"neg": 1,
+"neu": 0
+},
+"201261|SER&ACC": {
+"pos": 14,
+"neg": 13,
+"neu": 8
+},
+"201261|CAMERA": {
+"pos": 1,
+"neg": 3,
+"neu": 0
+},
+"201262|SER&ACC": {
+"pos": 11,
+"neg": 3,
+"neu": 3
+},
+"201262|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201262|DESIGN": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"201262|GENERAL": {
+"pos": 14,
+"neg": 1,
+"neu": 0
+},
+"201262|PRICE": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201262|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201262|PERFORMANCE": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201262|OTHERS": {
+"pos": 8,
+"neg": 0,
+"neu": 0
+},
+"201272|BATTERY": {
+"pos": 4,
+"neg": 1,
+"neu": 2
+},
+"201272|GENERAL": {
+"pos": 14,
+"neg": 0,
+"neu": 0
+},
+"201272|PERFORMANCE": {
+"pos": 5,
+"neg": 2,
+"neu": 2
+},
+"201272|CAMERA": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201272|PRICE": {
+"pos": 2,
+"neg": 3,
+"neu": 2
+},
+"201272|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201272|OTHERS": {
+"pos": 13,
+"neg": 0,
+"neu": 0
+},
+"201272|SER&ACC": {
+"pos": 2,
+"neg": 1,
+"neu": 7
+},
+"201272|DESIGN": {
+"pos": 3,
+"neg": 1,
+"neu": 1
+},
+"201272|FEATURES": {
+"pos": 2,
+"neg": 2,
+"neu": 0
+},
+"201297|BATTERY": {
+"pos": 3,
+"neg": 10,
+"neu": 1
+},
+"201297|PRICE": {
+"pos": 1,
+"neg": 3,
+"neu": 1
+},
+"201297|GENERAL": {
+"pos": 14,
+"neg": 2,
+"neu": 0
+},
+"201297|PERFORMANCE": {
+"pos": 5,
+"neg": 3,
+"neu": 0
+},
+"201297|SER&ACC": {
+"pos": 9,
+"neg": 4,
+"neu": 6
+},
+"201297|FEATURES": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201297|SCREEN": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201297|OTHERS": {
+"pos": 18,
+"neg": 0,
+"neu": 0
+},
+"201297|CAMERA": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201297|DESIGN": {
+"pos": 4,
+"neg": 4,
+"neu": 0
+},
+"201299|GENERAL": {
+"pos": 18,
+"neg": 2,
+"neu": 0
+},
+"201299|SER&ACC": {
+"pos": 7,
+"neg": 7,
+"neu": 3
+},
+"201299|DESIGN": {
+"pos": 4,
+"neg": 3,
+"neu": 0
+},
+"201299|BATTERY": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"201299|PERFORMANCE": {
+"pos": 6,
+"neg": 2,
+"neu": 0
+},
+"201299|OTHERS": {
+"pos": 15,
+"neg": 0,
+"neu": 0
+},
+"201299|CAMERA": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201300|DESIGN": {
+"pos": 13,
+"neg": 6,
+"neu": 0
+},
+"201300|PERFORMANCE": {
+"pos": 8,
+"neg": 3,
+"neu": 0
+},
+"201300|SER&ACC": {
+"pos": 20,
+"neg": 25,
+"neu": 13
+},
+"201300|SCREEN": {
+"pos": 2,
+"neg": 4,
+"neu": 0
+},
+"201300|OTHERS": {
+"pos": 38,
+"neg": 0,
+"neu": 0
+},
+"201300|FEATURES": {
+"pos": 1,
+"neg": 11,
+"neu": 0
+},
+"201300|BATTERY": {
+"pos": 7,
+"neg": 8,
+"neu": 1
+},
+"201300|CAMERA": {
+"pos": 5,
+"neg": 3,
+"neu": 0
+},
+"201300|PRICE": {
+"pos": 5,
+"neg": 4,
+"neu": 2
+},
+"201300|GENERAL": {
+"pos": 32,
+"neg": 3,
+"neu": 2
+},
+"201301|SER&ACC": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201301|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201301|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201301|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"232461|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"232461|FEATURES": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"232461|GENERAL": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"232461|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"232461|PRICE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"232461|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 3
+},
+"232461|OTHERS": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"201298|FEATURES": {
+"pos": 0,
+"neg": 4,
+"neu": 0
+},
+"201298|SER&ACC": {
+"pos": 2,
+"neg": 6,
+"neu": 0
+},
+"201298|BATTERY": {
+"pos": 3,
+"neg": 2,
+"neu": 0
+},
+"201298|CAMERA": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201298|DESIGN": {
+"pos": 2,
+"neg": 0,
+"neu": 1
+},
+"201298|GENERAL": {
+"pos": 2,
+"neg": 2,
+"neu": 0
+},
+"201298|PERFORMANCE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201298|OTHERS": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"201298|PRICE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"200308|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200308|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"200308|FEATURES": {
+"pos": 3,
+"neg": 3,
+"neu": 0
+},
+"200308|GENERAL": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"200308|OTHERS": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"200308|SCREEN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200304|SER&ACC": {
+"pos": 1,
+"neg": 4,
+"neu": 0
+},
+"200304|BATTERY": {
+"pos": 1,
+"neg": 2,
+"neu": 1
+},
+"200304|FEATURES": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"200304|GENERAL": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200304|DESIGN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200338|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"200338|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200338|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200305|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200305|SER&ACC": {
+"pos": 1,
+"neg": 2,
+"neu": 3
+},
+"200305|FEATURES": {
+"pos": 4,
+"neg": 10,
+"neu": 1
+},
+"200305|OTHERS": {
+"pos": 6,
+"neg": 0,
+"neu": 0
+},
+"200305|BATTERY": {
+"pos": 4,
+"neg": 2,
+"neu": 3
+},
+"200305|GENERAL": {
+"pos": 8,
+"neg": 2,
+"neu": 0
+},
+"200305|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200305|SCREEN": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"200305|PRICE": {
+"pos": 1,
+"neg": 0,
+"neu": 2
+},
+"202110|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202110|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200294|BATTERY": {
+"pos": 3,
+"neg": 3,
+"neu": 2
+},
+"200294|OTHERS": {
+"pos": 10,
+"neg": 0,
+"neu": 0
+},
+"200294|GENERAL": {
+"pos": 25,
+"neg": 2,
+"neu": 2
+},
+"200294|SER&ACC": {
+"pos": 6,
+"neg": 3,
+"neu": 2
+},
+"200294|FEATURES": {
+"pos": 6,
+"neg": 7,
+"neu": 1
+},
+"200294|PERFORMANCE": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"200294|PRICE": {
+"pos": 1,
+"neg": 0,
+"neu": 2
+},
+"200294|SCREEN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200294|DESIGN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200344|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200344|FEATURES": {
+"pos": 0,
+"neg": 4,
+"neu": 1
+},
+"200344|GENERAL": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"200344|SER&ACC": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200344|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200344|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200299|BATTERY": {
+"pos": 0,
+"neg": 8,
+"neu": 1
+},
+"200299|OTHERS": {
+"pos": 6,
+"neg": 0,
+"neu": 0
+},
+"200299|GENERAL": {
+"pos": 7,
+"neg": 2,
+"neu": 0
+},
+"200299|SER&ACC": {
+"pos": 0,
+"neg": 4,
+"neu": 2
+},
+"200299|FEATURES": {
+"pos": 3,
+"neg": 5,
+"neu": 2
+},
+"200299|PERFORMANCE": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"200299|PRICE": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200299|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200299|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200333|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200333|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200333|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200333|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200333|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200333|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200351|PERFORMANCE": {
+"pos": 3,
+"neg": 2,
+"neu": 2
+},
+"200351|SER&ACC": {
+"pos": 2,
+"neg": 2,
+"neu": 1
+},
+"200351|OTHERS": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"200351|BATTERY": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"200351|CAMERA": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"200351|DESIGN": {
+"pos": 2,
+"neg": 3,
+"neu": 0
+},
+"200351|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"200351|GENERAL": {
+"pos": 6,
+"neg": 1,
+"neu": 0
+},
+"200351|PRICE": {
+"pos": 3,
+"neg": 0,
+"neu": 1
+},
+"200351|SCREEN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200362|PERFORMANCE": {
+"pos": 2,
+"neg": 2,
+"neu": 0
+},
+"200362|OTHERS": {
+"pos": 6,
+"neg": 0,
+"neu": 0
+},
+"200362|FEATURES": {
+"pos": 1,
+"neg": 3,
+"neu": 0
+},
+"200362|CAMERA": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"200362|DESIGN": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"200362|GENERAL": {
+"pos": 3,
+"neg": 1,
+"neu": 0
+},
+"200362|SER&ACC": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"200362|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200362|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"202148|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202148|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"202148|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202148|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202148|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209961|BATTERY": {
+"pos": 6,
+"neg": 0,
+"neu": 1
+},
+"209961|PERFORMANCE": {
+"pos": 5,
+"neg": 9,
+"neu": 1
+},
+"209961|PRICE": {
+"pos": 5,
+"neg": 0,
+"neu": 5
+},
+"209961|FEATURES": {
+"pos": 2,
+"neg": 7,
+"neu": 1
+},
+"209961|GENERAL": {
+"pos": 10,
+"neg": 4,
+"neu": 1
+},
+"209961|SER&ACC": {
+"pos": 1,
+"neg": 5,
+"neu": 0
+},
+"209961|SCREEN": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"209961|OTHERS": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"209961|DESIGN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200361|FEATURES": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"200361|BATTERY": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"200361|PERFORMANCE": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"200361|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200361|PRICE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"200361|SER&ACC": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"200361|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200361|CAMERA": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200361|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200361|STORAGE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200349|BATTERY": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200349|CAMERA": {
+"pos": 2,
+"neg": 1,
+"neu": 1
+},
+"200349|DESIGN": {
+"pos": 1,
+"neg": 1,
+"neu": 1
+},
+"200349|FEATURES": {
+"pos": 4,
+"neg": 12,
+"neu": 0
+},
+"200349|PERFORMANCE": {
+"pos": 4,
+"neg": 5,
+"neu": 2
+},
+"200349|OTHERS": {
+"pos": 7,
+"neg": 0,
+"neu": 0
+},
+"200349|GENERAL": {
+"pos": 5,
+"neg": 4,
+"neu": 0
+},
+"200349|SCREEN": {
+"pos": 2,
+"neg": 6,
+"neu": 1
+},
+"200349|PRICE": {
+"pos": 3,
+"neg": 1,
+"neu": 2
+},
+"200349|SER&ACC": {
+"pos": 2,
+"neg": 1,
+"neu": 2
+},
+"200349|STORAGE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"200352|BATTERY": {
+"pos": 15,
+"neg": 3,
+"neu": 3
+},
+"200352|DESIGN": {
+"pos": 2,
+"neg": 2,
+"neu": 1
+},
+"200352|PERFORMANCE": {
+"pos": 11,
+"neg": 8,
+"neu": 2
+},
+"200352|PRICE": {
+"pos": 3,
+"neg": 4,
+"neu": 14
+},
+"200352|SCREEN": {
+"pos": 5,
+"neg": 2,
+"neu": 1
+},
+"200352|OTHERS": {
+"pos": 15,
+"neg": 0,
+"neu": 0
+},
+"200352|GENERAL": {
+"pos": 21,
+"neg": 7,
+"neu": 3
+},
+"200352|FEATURES": {
+"pos": 3,
+"neg": 12,
+"neu": 3
+},
+"200352|CAMERA": {
+"pos": 7,
+"neg": 6,
+"neu": 3
+},
+"200352|SER&ACC": {
+"pos": 2,
+"neg": 8,
+"neu": 5
+},
+"200350|CAMERA": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"200350|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200350|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200350|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200350|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200363|GENERAL": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"200363|PRICE": {
+"pos": 2,
+"neg": 2,
+"neu": 0
+},
+"200363|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200363|SER&ACC": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200363|BATTERY": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"200363|CAMERA": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"200363|DESIGN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200363|PERFORMANCE": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"200363|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200363|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200297|FEATURES": {
+"pos": 6,
+"neg": 23,
+"neu": 1
+},
+"200297|GENERAL": {
+"pos": 24,
+"neg": 13,
+"neu": 1
+},
+"200297|SER&ACC": {
+"pos": 14,
+"neg": 10,
+"neu": 4
+},
+"200297|DESIGN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200297|BATTERY": {
+"pos": 4,
+"neg": 20,
+"neu": 2
+},
+"200297|OTHERS": {
+"pos": 22,
+"neg": 0,
+"neu": 0
+},
+"200297|PERFORMANCE": {
+"pos": 1,
+"neg": 7,
+"neu": 0
+},
+"200297|PRICE": {
+"pos": 0,
+"neg": 3,
+"neu": 1
+},
+"200297|SCREEN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200297|CAMERA": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"200298|FEATURES": {
+"pos": 2,
+"neg": 11,
+"neu": 1
+},
+"200298|GENERAL": {
+"pos": 8,
+"neg": 5,
+"neu": 2
+},
+"200298|SER&ACC": {
+"pos": 6,
+"neg": 10,
+"neu": 1
+},
+"200298|BATTERY": {
+"pos": 3,
+"neg": 7,
+"neu": 0
+},
+"200298|OTHERS": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"200298|DESIGN": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"200298|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"200298|PRICE": {
+"pos": 1,
+"neg": 1,
+"neu": 1
+},
+"200298|SCREEN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200314|SCREEN": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"200314|SER&ACC": {
+"pos": 4,
+"neg": 7,
+"neu": 6
+},
+"200314|BATTERY": {
+"pos": 6,
+"neg": 9,
+"neu": 2
+},
+"200314|DESIGN": {
+"pos": 2,
+"neg": 3,
+"neu": 0
+},
+"200314|FEATURES": {
+"pos": 5,
+"neg": 12,
+"neu": 2
+},
+"200314|GENERAL": {
+"pos": 11,
+"neg": 6,
+"neu": 2
+},
+"200314|OTHERS": {
+"pos": 10,
+"neg": 0,
+"neu": 0
+},
+"200314|PERFORMANCE": {
+"pos": 0,
+"neg": 3,
+"neu": 1
+},
+"200314|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"233414|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"233414|GENERAL": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"233414|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"223740|PRICE": {
+"pos": 0,
+"neg": 2,
+"neu": 1
+},
+"223740|GENERAL": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"223740|PERFORMANCE": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"223740|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201304|GENERAL": {
+"pos": 3,
+"neg": 2,
+"neu": 0
+},
+"201304|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"201304|OTHERS": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+},
+"201304|BATTERY": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201304|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201304|CAMERA": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201304|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201304|SER&ACC": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201304|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201305|SER&ACC": {
+"pos": 0,
+"neg": 2,
+"neu": 2
+},
+"201305|OTHERS": {
+"pos": 9,
+"neg": 0,
+"neu": 0
+},
+"201305|CAMERA": {
+"pos": 1,
+"neg": 3,
+"neu": 0
+},
+"201305|GENERAL": {
+"pos": 4,
+"neg": 3,
+"neu": 1
+},
+"201305|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201305|BATTERY": {
+"pos": 2,
+"neg": 4,
+"neu": 0
+},
+"201305|PERFORMANCE": {
+"pos": 2,
+"neg": 6,
+"neu": 0
+},
+"201305|FEATURES": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201305|SCREEN": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"202149|GENERAL": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"202149|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202149|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202149|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202149|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202149|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201320|PRICE": {
+"pos": 0,
+"neg": 2,
+"neu": 2
+},
+"201320|BATTERY": {
+"pos": 3,
+"neg": 3,
+"neu": 0
+},
+"201320|GENERAL": {
+"pos": 6,
+"neg": 3,
+"neu": 0
+},
+"201320|PERFORMANCE": {
+"pos": 3,
+"neg": 7,
+"neu": 1
+},
+"201320|CAMERA": {
+"pos": 1,
+"neg": 4,
+"neu": 1
+},
+"201320|FEATURES": {
+"pos": 0,
+"neg": 5,
+"neu": 0
+},
+"201320|DESIGN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201320|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201259|SCREEN": {
+"pos": 2,
+"neg": 2,
+"neu": 0
+},
+"201259|BATTERY": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201259|PERFORMANCE": {
+"pos": 3,
+"neg": 3,
+"neu": 0
+},
+"201259|OTHERS": {
+"pos": 6,
+"neg": 0,
+"neu": 0
+},
+"201259|SER&ACC": {
+"pos": 2,
+"neg": 1,
+"neu": 4
+},
+"201259|CAMERA": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201259|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201259|DESIGN": {
+"pos": 6,
+"neg": 0,
+"neu": 0
+},
+"200371|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200371|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200371|GENERAL": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"201266|PERFORMANCE": {
+"pos": 0,
+"neg": 13,
+"neu": 1
+},
+"201266|SER&ACC": {
+"pos": 2,
+"neg": 6,
+"neu": 2
+},
+"201266|FEATURES": {
+"pos": 0,
+"neg": 10,
+"neu": 0
+},
+"201266|PRICE": {
+"pos": 1,
+"neg": 2,
+"neu": 2
+},
+"201266|BATTERY": {
+"pos": 2,
+"neg": 6,
+"neu": 0
+},
+"201266|GENERAL": {
+"pos": 12,
+"neg": 4,
+"neu": 2
+},
+"201266|OTHERS": {
+"pos": 11,
+"neg": 0,
+"neu": 0
+},
+"201266|CAMERA": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201286|BATTERY": {
+"pos": 3,
+"neg": 9,
+"neu": 0
+},
+"201286|OTHERS": {
+"pos": 12,
+"neg": 0,
+"neu": 0
+},
+"201286|CAMERA": {
+"pos": 2,
+"neg": 6,
+"neu": 1
+},
+"201286|PERFORMANCE": {
+"pos": 3,
+"neg": 15,
+"neu": 1
+},
+"201286|DESIGN": {
+"pos": 4,
+"neg": 2,
+"neu": 0
+},
+"201286|GENERAL": {
+"pos": 5,
+"neg": 11,
+"neu": 1
+},
+"201286|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201286|SER&ACC": {
+"pos": 3,
+"neg": 5,
+"neu": 3
+},
+"201286|FEATURES": {
+"pos": 0,
+"neg": 9,
+"neu": 0
+},
+"201286|PRICE": {
+"pos": 1,
+"neg": 5,
+"neu": 2
+},
+"201318|GENERAL": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201318|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201318|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201318|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201318|PERFORMANCE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201318|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201318|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201318|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201317|BATTERY": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201317|CAMERA": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"201317|DESIGN": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"201317|FEATURES": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201317|GENERAL": {
+"pos": 6,
+"neg": 1,
+"neu": 0
+},
+"201317|PERFORMANCE": {
+"pos": 4,
+"neg": 2,
+"neu": 0
+},
+"201317|SER&ACC": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201317|PRICE": {
+"pos": 1,
+"neg": 0,
+"neu": 4
+},
+"201319|BATTERY": {
+"pos": 2,
+"neg": 11,
+"neu": 1
+},
+"201319|PERFORMANCE": {
+"pos": 2,
+"neg": 17,
+"neu": 0
+},
+"201319|OTHERS": {
+"pos": 11,
+"neg": 0,
+"neu": 0
+},
+"201319|PRICE": {
+"pos": 0,
+"neg": 8,
+"neu": 2
+},
+"201319|FEATURES": {
+"pos": 1,
+"neg": 7,
+"neu": 0
+},
+"201319|GENERAL": {
+"pos": 2,
+"neg": 13,
+"neu": 1
+},
+"201319|SER&ACC": {
+"pos": 0,
+"neg": 4,
+"neu": 1
+},
+"201319|CAMERA": {
+"pos": 0,
+"neg": 3,
+"neu": 2
+},
+"201319|DESIGN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201319|SCREEN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"203030|BATTERY": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"203030|CAMERA": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"203030|GENERAL": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"203030|PERFORMANCE": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"203030|PRICE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"203030|DESIGN": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"193355|PERFORMANCE": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"193355|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"193355|CAMERA": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"193355|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"193355|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201302|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 2
+},
+"201302|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201302|BATTERY": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"201302|GENERAL": {
+"pos": 4,
+"neg": 0,
+"neu": 1
+},
+"201302|PERFORMANCE": {
+"pos": 1,
+"neg": 3,
+"neu": 0
+},
+"201302|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"201302|DESIGN": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"201302|SCREEN": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201302|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 1
+},
+"201302|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 2
+},
+"201329|PERFORMANCE": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201329|GENERAL": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"200358|CAMERA": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"200358|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200358|PERFORMANCE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"200358|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200358|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"233415|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201341|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201341|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201341|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201341|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"203058|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"203058|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201309|CAMERA": {
+"pos": 1,
+"neg": 3,
+"neu": 0
+},
+"201309|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201309|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"201309|PRICE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201309|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201309|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201309|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201309|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201309|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201310|BATTERY": {
+"pos": 3,
+"neg": 1,
+"neu": 1
+},
+"201310|GENERAL": {
+"pos": 3,
+"neg": 0,
+"neu": 2
+},
+"201310|PRICE": {
+"pos": 0,
+"neg": 2,
+"neu": 1
+},
+"201310|SCREEN": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201310|FEATURES": {
+"pos": 1,
+"neg": 4,
+"neu": 0
+},
+"201310|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201310|PERFORMANCE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201310|CAMERA": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200369|BATTERY": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200369|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200369|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200370|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200370|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200370|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"200370|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201295|SER&ACC": {
+"pos": 3,
+"neg": 4,
+"neu": 2
+},
+"201295|OTHERS": {
+"pos": 10,
+"neg": 0,
+"neu": 0
+},
+"201295|FEATURES": {
+"pos": 1,
+"neg": 14,
+"neu": 0
+},
+"201295|PERFORMANCE": {
+"pos": 2,
+"neg": 5,
+"neu": 0
+},
+"201295|GENERAL": {
+"pos": 12,
+"neg": 3,
+"neu": 2
+},
+"201295|PRICE": {
+"pos": 3,
+"neg": 0,
+"neu": 4
+},
+"201295|BATTERY": {
+"pos": 0,
+"neg": 5,
+"neu": 0
+},
+"201295|DESIGN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201295|SCREEN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201912|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"201912|SER&ACC": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201912|GENERAL": {
+"pos": 1,
+"neg": 2,
+"neu": 1
+},
+"201912|PERFORMANCE": {
+"pos": 1,
+"neg": 5,
+"neu": 0
+},
+"201912|BATTERY": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201912|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201912|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201912|CAMERA": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"233851|GENERAL": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"233851|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"233851|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"233851|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"233851|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201294|BATTERY": {
+"pos": 3,
+"neg": 1,
+"neu": 0
+},
+"201294|FEATURES": {
+"pos": 1,
+"neg": 8,
+"neu": 0
+},
+"201294|GENERAL": {
+"pos": 7,
+"neg": 1,
+"neu": 1
+},
+"201294|PRICE": {
+"pos": 2,
+"neg": 2,
+"neu": 1
+},
+"201294|SER&ACC": {
+"pos": 3,
+"neg": 0,
+"neu": 2
+},
+"201294|OTHERS": {
+"pos": 8,
+"neg": 0,
+"neu": 0
+},
+"201294|CAMERA": {
+"pos": 3,
+"neg": 0,
+"neu": 1
+},
+"201294|PERFORMANCE": {
+"pos": 3,
+"neg": 7,
+"neu": 0
+},
+"201294|DESIGN": {
+"pos": 2,
+"neg": 2,
+"neu": 0
+},
+"201294|SCREEN": {
+"pos": 1,
+"neg": 2,
+"neu": 2
+},
+"201293|BATTERY": {
+"pos": 2,
+"neg": 9,
+"neu": 0
+},
+"201293|PERFORMANCE": {
+"pos": 5,
+"neg": 8,
+"neu": 0
+},
+"201293|PRICE": {
+"pos": 0,
+"neg": 5,
+"neu": 1
+},
+"201293|OTHERS": {
+"pos": 6,
+"neg": 0,
+"neu": 0
+},
+"201293|FEATURES": {
+"pos": 1,
+"neg": 6,
+"neu": 1
+},
+"201293|GENERAL": {
+"pos": 4,
+"neg": 7,
+"neu": 1
+},
+"201293|SER&ACC": {
+"pos": 2,
+"neg": 6,
+"neu": 1
+},
+"201293|SCREEN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201293|DESIGN": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201293|CAMERA": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201296|FEATURES": {
+"pos": 15,
+"neg": 3,
+"neu": 0
+},
+"201296|PERFORMANCE": {
+"pos": 23,
+"neg": 5,
+"neu": 3
+},
+"201296|SER&ACC": {
+"pos": 8,
+"neg": 4,
+"neu": 5
+},
+"201296|OTHERS": {
+"pos": 11,
+"neg": 0,
+"neu": 0
+},
+"201296|GENERAL": {
+"pos": 27,
+"neg": 3,
+"neu": 2
+},
+"201296|PRICE": {
+"pos": 8,
+"neg": 3,
+"neu": 9
+},
+"201296|CAMERA": {
+"pos": 26,
+"neg": 0,
+"neu": 1
+},
+"201296|BATTERY": {
+"pos": 14,
+"neg": 5,
+"neu": 1
+},
+"201296|DESIGN": {
+"pos": 19,
+"neg": 4,
+"neu": 1
+},
+"201268|BATTERY": {
+"pos": 3,
+"neg": 7,
+"neu": 0
+},
+"201268|PERFORMANCE": {
+"pos": 6,
+"neg": 8,
+"neu": 0
+},
+"201268|SER&ACC": {
+"pos": 11,
+"neg": 10,
+"neu": 8
+},
+"201268|OTHERS": {
+"pos": 21,
+"neg": 0,
+"neu": 0
+},
+"201268|DESIGN": {
+"pos": 12,
+"neg": 2,
+"neu": 0
+},
+"201268|GENERAL": {
+"pos": 24,
+"neg": 1,
+"neu": 0
+},
+"201268|PRICE": {
+"pos": 1,
+"neg": 7,
+"neu": 4
+},
+"201268|CAMERA": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201268|SCREEN": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"201268|FEATURES": {
+"pos": 3,
+"neg": 5,
+"neu": 0
+},
+"201268|STORAGE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201330|PERFORMANCE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201330|PRICE": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"223751|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"223751|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201284|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201284|CAMERA": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201284|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201284|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201284|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201284|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201284|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201284|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201283|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201283|GENERAL": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201283|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"210043|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"210043|SER&ACC": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"210038|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"210038|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"210038|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"210038|FEATURES": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"210038|PERFORMANCE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"210038|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201338|PERFORMANCE": {
+"pos": 2,
+"neg": 2,
+"neu": 0
+},
+"201338|CAMERA": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201338|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201338|SCREEN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201338|BATTERY": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201338|GENERAL": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201338|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"201338|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"200347|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200347|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200347|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"200347|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200347|PERFORMANCE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"200347|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200347|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"203049|PRICE": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"203049|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"203049|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"203049|OTHERS": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"203049|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"203049|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"203049|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"203049|CAMERA": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"203049|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201287|PRICE": {
+"pos": 0,
+"neg": 5,
+"neu": 1
+},
+"201287|OTHERS": {
+"pos": 9,
+"neg": 0,
+"neu": 0
+},
+"201287|PERFORMANCE": {
+"pos": 0,
+"neg": 3,
+"neu": 1
+},
+"201287|CAMERA": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201287|SER&ACC": {
+"pos": 2,
+"neg": 1,
+"neu": 3
+},
+"201287|FEATURES": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"201287|GENERAL": {
+"pos": 4,
+"neg": 1,
+"neu": 0
+},
+"201287|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"201287|STORAGE": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201287|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201327|FEATURES": {
+"pos": 1,
+"neg": 3,
+"neu": 0
+},
+"201327|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201327|BATTERY": {
+"pos": 2,
+"neg": 1,
+"neu": 1
+},
+"201327|SER&ACC": {
+"pos": 3,
+"neg": 2,
+"neu": 1
+},
+"201327|GENERAL": {
+"pos": 4,
+"neg": 1,
+"neu": 0
+},
+"201327|PERFORMANCE": {
+"pos": 3,
+"neg": 2,
+"neu": 1
+},
+"201327|PRICE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201327|DESIGN": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"201327|CAMERA": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201327|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201328|DESIGN": {
+"pos": 0,
+"neg": 6,
+"neu": 0
+},
+"201328|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201328|PERFORMANCE": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201328|SER&ACC": {
+"pos": 1,
+"neg": 2,
+"neu": 1
+},
+"201328|OTHERS": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"201328|CAMERA": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201328|GENERAL": {
+"pos": 3,
+"neg": 0,
+"neu": 0
+},
+"201328|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"202186|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"202186|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"202186|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 1
+},
+"202186|BATTERY": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"202186|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202186|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202185|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202185|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202185|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"202185|PERFORMANCE": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"202185|PRICE": {
+"pos": 2,
+"neg": 0,
+"neu": 1
+},
+"202185|GENERAL": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201339|GENERAL": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"201339|CAMERA": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"201339|PERFORMANCE": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201339|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201339|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201339|DESIGN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201339|PRICE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201339|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201333|BATTERY": {
+"pos": 1,
+"neg": 3,
+"neu": 0
+},
+"201333|PERFORMANCE": {
+"pos": 4,
+"neg": 2,
+"neu": 0
+},
+"201333|GENERAL": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201333|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"201333|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201333|CAMERA": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201333|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201333|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201333|STORAGE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201340|BATTERY": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201340|GENERAL": {
+"pos": 4,
+"neg": 1,
+"neu": 0
+},
+"201340|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"201340|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201340|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201340|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201340|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201340|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201316|GENERAL": {
+"pos": 0,
+"neg": 14,
+"neu": 0
+},
+"201316|PERFORMANCE": {
+"pos": 1,
+"neg": 15,
+"neu": 0
+},
+"201316|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201316|SER&ACC": {
+"pos": 0,
+"neg": 5,
+"neu": 0
+},
+"201316|OTHERS": {
+"pos": 9,
+"neg": 0,
+"neu": 0
+},
+"201316|FEATURES": {
+"pos": 0,
+"neg": 8,
+"neu": 0
+},
+"201316|BATTERY": {
+"pos": 6,
+"neg": 5,
+"neu": 0
+},
+"201307|PERFORMANCE": {
+"pos": 0,
+"neg": 10,
+"neu": 0
+},
+"201307|GENERAL": {
+"pos": 2,
+"neg": 2,
+"neu": 1
+},
+"201307|SER&ACC": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201307|STORAGE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201307|FEATURES": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201307|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201307|CAMERA": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201307|OTHERS": {
+"pos": 6,
+"neg": 0,
+"neu": 0
+},
+"201307|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 2
+},
+"201307|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"209978|GENERAL": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209978|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209981|BATTERY": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"209981|PERFORMANCE": {
+"pos": 0,
+"neg": 4,
+"neu": 0
+},
+"209981|GENERAL": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"209981|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"209981|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209981|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201344|PERFORMANCE": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201344|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201344|PRICE": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201344|SER&ACC": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201323|SER&ACC": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201323|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201323|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201323|BATTERY": {
+"pos": 0,
+"neg": 4,
+"neu": 0
+},
+"201323|GENERAL": {
+"pos": 1,
+"neg": 1,
+"neu": 1
+},
+"201323|PERFORMANCE": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201323|DESIGN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201324|PERFORMANCE": {
+"pos": 3,
+"neg": 12,
+"neu": 0
+},
+"201324|CAMERA": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201324|FEATURES": {
+"pos": 1,
+"neg": 13,
+"neu": 0
+},
+"201324|GENERAL": {
+"pos": 5,
+"neg": 6,
+"neu": 2
+},
+"201324|BATTERY": {
+"pos": 6,
+"neg": 4,
+"neu": 0
+},
+"201324|DESIGN": {
+"pos": 2,
+"neg": 1,
+"neu": 0
+},
+"201324|PRICE": {
+"pos": 0,
+"neg": 4,
+"neu": 2
+},
+"201324|SER&ACC": {
+"pos": 1,
+"neg": 7,
+"neu": 2
+},
+"201324|OTHERS": {
+"pos": 17,
+"neg": 0,
+"neu": 0
+},
+"201324|SCREEN": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"201324|STORAGE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201322|FEATURES": {
+"pos": 0,
+"neg": 5,
+"neu": 0
+},
+"201322|BATTERY": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201322|GENERAL": {
+"pos": 1,
+"neg": 2,
+"neu": 0
+},
+"201322|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"201322|SCREEN": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"201322|SER&ACC": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"201322|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200356|SER&ACC": {
+"pos": 0,
+"neg": 0,
+"neu": 1
+},
+"200356|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200356|BATTERY": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200356|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"200356|GENERAL": {
+"pos": 0,
+"neg": 2,
+"neu": 1
+},
+"200356|PRICE": {
+"pos": 0,
+"neg": 0,
+"neu": 2
+},
+"200356|CAMERA": {
+"pos": 1,
+"neg": 1,
+"neu": 1
+},
+"200356|PERFORMANCE": {
+"pos": 0,
+"neg": 1,
+"neu": 1
+},
+"200356|SCREEN": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209965|PERFORMANCE": {
+"pos": 1,
+"neg": 5,
+"neu": 0
+},
+"209965|CAMERA": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209965|GENERAL": {
+"pos": 0,
+"neg": 3,
+"neu": 2
+},
+"209965|STORAGE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209965|PRICE": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209965|SER&ACC": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"209965|BATTERY": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209965|FEATURES": {
+"pos": 0,
+"neg": 1,
+"neu": 0
+},
+"209965|OTHERS": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"209973|GENERAL": {
+"pos": 2,
+"neg": 2,
+"neu": 0
+},
+"209973|PERFORMANCE": {
+"pos": 1,
+"neg": 6,
+"neu": 1
+},
+"209973|PRICE": {
+"pos": 1,
+"neg": 2,
+"neu": 1
+},
+"209973|SER&ACC": {
+"pos": 0,
+"neg": 3,
+"neu": 0
+},
+"209973|CAMERA": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"209973|DESIGN": {
+"pos": 1,
+"neg": 1,
+"neu": 0
+},
+"209973|FEATURES": {
+"pos": 0,
+"neg": 2,
+"neu": 0
+},
+"209973|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"209973|BATTERY": {
+"pos": 1,
+"neg": 1,
+"neu": 1
+},
+"201262|STORAGE": {
+"pos": 0,
+"neg": 0,
+"neu": 2
+},
+"201272|STORAGE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201299|PRICE": {
+"pos": 4,
+"neg": 1,
+"neu": 0
+},
+"201300|STORAGE": {
+"pos": 0,
+"neg": 0,
+"neu": 2
+},
+"232461|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"233414|SER&ACC": {
+"pos": 3,
+"neg": 0,
+"neu": 1
+},
+"233414|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"233414|PRICE": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"200371|SER&ACC": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201296|SCREEN": {
+"pos": 12,
+"neg": 0,
+"neu": 1
+},
+"201296|STORAGE": {
+"pos": 4,
+"neg": 0,
+"neu": 0
+},
+"201330|CAMERA": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201330|DESIGN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201330|SCREEN": {
+"pos": 2,
+"neg": 0,
+"neu": 0
+},
+"201330|GENERAL": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201328|FEATURES": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"201328|SCREEN": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"202185|OTHERS": {
+"pos": 1,
+"neg": 0,
+"neu": 0
+},
+"209973|OTHERS": {
+"pos": 5,
+"neg": 0,
+"neu": 0
+}
+},
+"comps": [
+{
+"winner": "201314",
+"loser": "group:samsung",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "equal",
+"article": null
+},
+{
+"winner": "group:samsung",
+"loser": "201261",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:iphone 11",
+"loser": "201272",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "group:samsung",
+"loser": "201300",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "201298",
+"loser": "201301",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "200308",
+"loser": "group:nokia",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "group:nokia",
+"loser": "200314",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:s20",
+"loser": "201305",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:oppo 56",
+"loser": "201305",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "201266",
+"loser": "ext:oppo reno 3",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "equal",
+"article": null
+},
+{
+"winner": "201286",
+"loser": "ext:reno 7",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "equal",
+"article": null
+},
+{
+"winner": "ext:reno 2",
+"loser": "201286",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:reno 8",
+"loser": "201319",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "group:realme",
+"loser": "201295",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "group:realme",
+"loser": "201295",
+"aspect": "FEATURES",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:samsung a50s",
+"loser": "201293",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:a22",
+"loser": "201293",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:m51",
+"loser": "201296",
+"aspect": "FEATURES",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:y12s",
+"loser": "201287",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:y33s",
+"loser": "201287",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "group:vivo",
+"loser": "group:xiaomi",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "group:oppo",
+"loser": "201307",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "ext:xiaomi note 13pro 5g",
+"loser": "201324",
+"aspect": "FEATURES",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "group:xiaomi",
+"loser": "209965",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.243,
+"source": null,
+"type": "better",
+"article": null
+},
+{
+"winner": "201268",
+"loser": "ext:s26 ultra",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a4d78903260"
+},
+{
+"winner": "ext:s26 ultra",
+"loser": "201268",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a4d78903260"
+},
+{
+"winner": "ext:iphone 16 pro max",
+"loser": "201297",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a33e45d98dc"
+},
+{
+"winner": "202185",
+"loser": "202186",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aeb18afec96"
+},
+{
+"winner": "200347",
+"loser": "201328",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a86f5e335d1"
+},
+{
+"winner": "ext:c m bi n m i",
+"loser": "ext:iphone 17 pro v 17 pro max",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac692e9c038"
+},
+{
+"winner": "201301",
+"loser": "ext:iphone 17 cao c p h n",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a63141653af"
+},
+{
+"winner": "ext:iphone 17 cao h n",
+"loser": "201301",
+"aspect": "FEATURES",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201340",
+"loser": "ext:x7 pro",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a387001cb55"
+},
+{
+"winner": "201297",
+"loser": "201330",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3b50d7c00a"
+},
+{
+"winner": "201301",
+"loser": "201297",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201328",
+"loser": "200347",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a86f5e335d1"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201330",
+"loser": "ext:samsung s25",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "aca440683bb"
+},
+{
+"winner": "232461",
+"loser": "201300",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a52f89db50c"
+},
+{
+"winner": "201330",
+"loser": "ext:samsung s24",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a8c40c9d92c"
+},
+{
+"winner": "200347",
+"loser": "201328",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a86f5e335d1"
+},
+{
+"winner": "201301",
+"loser": "201334",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "acf2841ecd5"
+},
+{
+"winner": "200371",
+"loser": "201299",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a112293cce7"
+},
+{
+"winner": "ext:iphone 16 ti u chu n",
+"loser": "201272",
+"aspect": "FEATURES",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ab575a8cdbe"
+},
+{
+"winner": "232461",
+"loser": "ext:iphone 18 pro max",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a06be696bed"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a06be696bed"
+},
+{
+"winner": "ext:iphone 18 pro max",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a06be696bed"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ab2c2776771"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1b63a6bdd6"
+},
+{
+"winner": "201301",
+"loser": "201334",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a8962386169"
+},
+{
+"winner": "ext:iphone 11",
+"loser": "232461",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9d88adb198"
+},
+{
+"winner": "201296",
+"loser": "202133",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6bb5ed819a"
+},
+{
+"winner": "201299",
+"loser": "ext:i th t ti n h n",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a3d39b26084"
+},
+{
+"winner": "ext:x7 pro",
+"loser": "201340",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a387001cb55"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "201268",
+"loser": "ext:s26 ultra",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a4d78903260"
+},
+{
+"winner": "201328",
+"loser": "ext:i th",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aad87f88df6"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a9d88adb198"
+},
+{
+"winner": "ext:iphone 18 pro max",
+"loser": "201300",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a5096226373"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ab09daefa6a"
+},
+{
+"winner": "201299",
+"loser": "232461",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9d88adb198"
+},
+{
+"winner": "201261",
+"loser": "201262",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ab575a8cdbe"
+},
+{
+"winner": "201262",
+"loser": "201261",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ab575a8cdbe"
+},
+{
+"winner": "203030",
+"loser": "201317",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a242d8bccf5"
+},
+{
+"winner": "201328",
+"loser": "200347",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a86f5e335d1"
+},
+{
+"winner": "ext:reno 15 pro 5g",
+"loser": "ext:reno 16 pro 5g",
+"aspect": "FEATURES",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a242d8bccf5"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3095dbec28"
+},
+{
+"winner": "ext:s26 ultra",
+"loser": "201268",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a4d78903260"
+},
+{
+"winner": "232461",
+"loser": "ext:iphone th h tr c",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a1b63a6bdd6"
+},
+{
+"winner": "209965",
+"loser": "ext:xiaomi note 15 4g n m ngo i",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a9e158e48e7"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a12b2fab4d1"
+},
+{
+"winner": "ext:iphone 18 pro th h tr c",
+"loser": "232461",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9d88adb198"
+},
+{
+"winner": "ext:mate x8",
+"loser": "ext:mate x7",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a44a9c80798"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9e270a9962"
+},
+{
+"winner": "201297",
+"loser": "201261",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1ee6a07193"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6b030f8ce5"
+},
+{
+"winner": "201328",
+"loser": "ext:s26 ultra",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aad87f88df6"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a12b2fab4d1"
+},
+{
+"winner": "232461",
+"loser": "ext:iphone 16 pro",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a12b2fab4d1"
+},
+{
+"winner": "200347",
+"loser": "group:xiaomi",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a86f5e335d1"
+},
+{
+"winner": "202185",
+"loser": "202186",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aeb18afec96"
+},
+{
+"winner": "201298",
+"loser": "201297",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "acef1d8db4b"
+},
+{
+"winner": "201297",
+"loser": "201330",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "acdc09bf1bb"
+},
+{
+"winner": "201297",
+"loser": "ext:google 11",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "acdc09bf1bb"
+},
+{
+"winner": "201328",
+"loser": "ext:i th",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aad87f88df6"
+},
+{
+"winner": "201262",
+"loser": "201297",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a00ccbafda0"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a204504e1bc"
+},
+{
+"winner": "201299",
+"loser": "201300",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a5c894eafad"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a63141653af"
+},
+{
+"winner": "201299",
+"loser": "232461",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a42caca9f02"
+},
+{
+"winner": "200371",
+"loser": "ext:oppo find x9 ultra previous generation",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a54229d6bea"
+},
+{
+"winner": "202133",
+"loser": "202134",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a33a29bed0c"
+},
+{
+"winner": "202133",
+"loser": "ext:to n c u",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a33a29bed0c"
+},
+{
+"winner": "202134",
+"loser": "ext:to n c u",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a33a29bed0c"
+},
+{
+"winner": "ext:iphone 17 pro m",
+"loser": "ext:iphone 16 pro",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a42caca9f02"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9d88adb198"
+},
+{
+"winner": "201330",
+"loser": "201300",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a8d4bb26cc3"
+},
+{
+"winner": "201268",
+"loser": "ext:s26 ultra",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a4d78903260"
+},
+{
+"winner": "202133",
+"loser": "ext:th h tr c",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ad4f0e0e77b"
+},
+{
+"winner": "201338",
+"loser": "201318",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a88891e3aec"
+},
+{
+"winner": "201338",
+"loser": "ext:samsung a57",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a88891e3aec"
+},
+{
+"winner": "201338",
+"loser": "ext:xiaomi 15t pro",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a88891e3aec"
+},
+{
+"winner": "201328",
+"loser": "ext:flagship cao c p kh c",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a86f5e335d1"
+},
+{
+"winner": "group:samsung",
+"loser": "201328",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aad87f88df6"
+},
+{
+"winner": "201328",
+"loser": "group:samsung",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aad87f88df6"
+},
+{
+"winner": "ext:iphone 17 ti u chu n",
+"loser": "201300",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aea0a9e4141"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9e270a9962"
+},
+{
+"winner": "201340",
+"loser": "200358",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a31645d387c"
+},
+{
+"winner": "ext:iqoo",
+"loser": "200358",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a31645d387c"
+},
+{
+"winner": "ext:en",
+"loser": "ext:phi n tr c",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a63141653af"
+},
+{
+"winner": "ext:tr ng",
+"loser": "ext:phi n tr c",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a63141653af"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "ext:oppo find x9s",
+"loser": "201297",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a7a91bd084d"
+},
+{
+"winner": "209965",
+"loser": "201323",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac29542b29f"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a8b3b97a5c6"
+},
+{
+"winner": "ext:iphone 17 ti u chu n",
+"loser": "201301",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "202133",
+"loser": "group:xiaomi",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1c1934229c"
+},
+{
+"winner": "202133",
+"loser": "group:oppo",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1c1934229c"
+},
+{
+"winner": "202133",
+"loser": "ext:honor h th ng c",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1c1934229c"
+},
+{
+"winner": "ext:iphone 18 pro max",
+"loser": "201300",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9d88adb198"
+},
+{
+"winner": "201301",
+"loser": "ext:iphone 17e previous generation",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201301",
+"loser": "ext:iphone 17e previous generation",
+"aspect": "FEATURES",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "ext:s26 ultra",
+"loser": "201328",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aad87f88df6"
+},
+{
+"winner": "200347",
+"loser": "201328",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a86f5e335d1"
+},
+{
+"winner": "201297",
+"loser": "201330",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3b50d7c00a"
+},
+{
+"winner": "201297",
+"loser": "201330",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3b50d7c00a"
+},
+{
+"winner": "201297",
+"loser": "201330",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3b50d7c00a"
+},
+{
+"winner": "201297",
+"loser": "201330",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3b50d7c00a"
+},
+{
+"winner": "ext:ceramic shield 2",
+"loser": "ext:ceramic shield 1",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a3095dbec28"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a2e4b6eab01"
+},
+{
+"winner": "201300",
+"loser": "ext:iphone 18 pro v pro max",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a00ccbafda0"
+},
+{
+"winner": "201300",
+"loser": "ext:iphone 18 pro v pro max",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a00ccbafda0"
+},
+{
+"winner": "201330",
+"loser": "202185",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a14e7de0fda"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aea0a9e4141"
+},
+{
+"winner": "202133",
+"loser": "201233",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1c1934229c"
+},
+{
+"winner": "ext:iphone 18 pro max",
+"loser": "201300",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1b63a6bdd6"
+},
+{
+"winner": "202133",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a1c1934229c"
+},
+{
+"winner": "201299",
+"loser": "232461",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9d88adb198"
+},
+{
+"winner": "232461",
+"loser": "ext:iphone tr c y",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a5e4d61d46c"
+},
+{
+"winner": "201297",
+"loser": "ext:iphone 18",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ab6c4f59605"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a63141653af"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a12b2fab4d1"
+},
+{
+"winner": "ext:dimensity 8500 ultra",
+"loser": "ext:dimensity 8400 ultra",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a723fbb1e6c"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a657107d77e"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "af053d5e2e5"
+},
+{
+"winner": "201272",
+"loser": "201261",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ab575a8cdbe"
+},
+{
+"winner": "201261",
+"loser": "201262",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ab575a8cdbe"
+},
+{
+"winner": "201261",
+"loser": "201262",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ab575a8cdbe"
+},
+{
+"winner": "201262",
+"loser": "201261",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ab575a8cdbe"
+},
+{
+"winner": "201314",
+"loser": "202133",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac919892bab"
+},
+{
+"winner": "201314",
+"loser": "202133",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac919892bab"
+},
+{
+"winner": "ext:honor 400 lite",
+"loser": "202133",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac919892bab"
+},
+{
+"winner": "202134",
+"loser": "202133",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a33a29bed0c"
+},
+{
+"winner": "201344",
+"loser": "ext:th h tr c",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6af6109f09"
+},
+{
+"winner": "201300",
+"loser": "201299",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1ffc1ecfe8"
+},
+{
+"winner": "ext:chip n y",
+"loser": "ext:th h tr c",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ad4f0e0e77b"
+},
+{
+"winner": "201299",
+"loser": "ext:iphone 16 pro 2024",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "acdc09bf1bb"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "afe219bd3a7"
+},
+{
+"winner": "ext:iphone 18 pro max",
+"loser": "201300",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "afe219bd3a7"
+},
+{
+"winner": "ext:qualcomm",
+"loser": "ext:exynos 2600",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6f046b23bd"
+},
+{
+"winner": "ext:v80 v v80 fe",
+"loser": "ext:xiaomi 17t 17t pro ho c oppo reno 16 pro",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3c183b59aa"
+},
+{
+"winner": "ext:oppo find x9s",
+"loser": "201297",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a7a91bd084d"
+},
+{
+"winner": "ext:oppo find x9s",
+"loser": "ext:flagship hi n nay",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a7a91bd084d"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1b63a6bdd6"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3095dbec28"
+},
+{
+"winner": "ext:modem c1x",
+"loser": "ext:modem c1",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3095dbec28"
+},
+{
+"winner": "ext:modem c1x",
+"loser": "ext:iphone modem tr n 16 pro",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3095dbec28"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a8b3b97a5c6"
+},
+{
+"winner": "209965",
+"loser": "201323",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac29542b29f"
+},
+{
+"winner": "232461",
+"loser": "201300",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a9e270a9962"
+},
+{
+"winner": "ext:iphone 18 pro max",
+"loser": "232461",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a9e270a9962"
+},
+{
+"winner": "group:samsung",
+"loser": "202133",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6bb5ed819a"
+},
+{
+"winner": "201330",
+"loser": "201297",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1384143f6e"
+},
+{
+"winner": "200370",
+"loser": "201300",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3504baa1d7"
+},
+{
+"winner": "200370",
+"loser": "ext:google 10 pro xl",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3504baa1d7"
+},
+{
+"winner": "201344",
+"loser": "201305",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6af6109f09"
+},
+{
+"winner": "ext:oppo find x9s",
+"loser": "201297",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a7a91bd084d"
+},
+{
+"winner": "ext:iphone 18 pro max",
+"loser": "201300",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6b608c9f45"
+},
+{
+"winner": "ext:iphone 18 pro max esim",
+"loser": "ext:iphone 18 pro max sim v t l",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6b608c9f45"
+},
+{
+"winner": "201272",
+"loser": "201301",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "ext:iphone 17 ti u chu n",
+"loser": "201299",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a492c19c203"
+},
+{
+"winner": "201328",
+"loser": "ext:s26 ultra",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aad87f88df6"
+},
+{
+"winner": "201330",
+"loser": "201297",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1384143f6e"
+},
+{
+"winner": "201301",
+"loser": "ext:null",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a3095dbec28"
+},
+{
+"winner": "200371",
+"loser": "ext:i th",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a2060c9efa3"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "FEATURES",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac20dea9b46"
+},
+{
+"winner": "201328",
+"loser": "201300",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac5e8f7d5db"
+},
+{
+"winner": "201328",
+"loser": "ext:samsung s26 ultra",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac5e8f7d5db"
+},
+{
+"winner": "201299",
+"loser": "201297",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1ffc1ecfe8"
+},
+{
+"winner": "201299",
+"loser": "201297",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1ffc1ecfe8"
+},
+{
+"winner": "201299",
+"loser": "201297",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1ffc1ecfe8"
+},
+{
+"winner": "ext:iphone s26 ultra 17 pro max",
+"loser": "ext:xiaomi 17 ultra oppo find x9 ultra vivo x300 ultra",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a828827655f"
+},
+{
+"winner": "202133",
+"loser": "201296",
+"aspect": "SCREEN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6bb5ed819a"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a6b608c9f45"
+},
+{
+"winner": "200371",
+"loser": "201327",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a2060c9efa3"
+},
+{
+"winner": "ext:i th android",
+"loser": "201272",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a8638da7cfd"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "201268",
+"loser": "ext:nhi u i th android kh c",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a60a311a870"
+},
+{
+"winner": "201314",
+"loser": "201288",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ae326ff1f41"
+},
+{
+"winner": "201288",
+"loser": "201311",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ae326ff1f41"
+},
+{
+"winner": "201311",
+"loser": "201314",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ae326ff1f41"
+},
+{
+"winner": "201296",
+"loser": "202133",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6bb5ed819a"
+},
+{
+"winner": "201296",
+"loser": "202133",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6bb5ed819a"
+},
+{
+"winner": "201296",
+"loser": "202133",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6bb5ed819a"
+},
+{
+"winner": "201297",
+"loser": "201301",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "201261",
+"loser": "201301",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "201261",
+"loser": "ext:iphone 13",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "aa5e31bf413"
+},
+{
+"winner": "ext:iphone 13",
+"loser": "201261",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "aa5e31bf413"
+},
+{
+"winner": "201297",
+"loser": "201261",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "aa5e31bf413"
+},
+{
+"winner": "201300",
+"loser": "201261",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "aa5e31bf413"
+},
+{
+"winner": "ext:iphone 18 pro max",
+"loser": "201300",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a2ed7c675cc"
+},
+{
+"winner": "201301",
+"loser": "201297",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "202185",
+"loser": "202186",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aeb18afec96"
+},
+{
+"winner": "201327",
+"loser": "ext:i th",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a2060c9efa3"
+},
+{
+"winner": "233412",
+"loser": "201288",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a0499a5bb99"
+},
+{
+"winner": "201288",
+"loser": "201311",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a0499a5bb99"
+},
+{
+"winner": "201311",
+"loser": "201288",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a0499a5bb99"
+},
+{
+"winner": "201311",
+"loser": "233412",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a0499a5bb99"
+},
+{
+"winner": "201288",
+"loser": "233412",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a0499a5bb99"
+},
+{
+"winner": "201340",
+"loser": "200358",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a31645d387c"
+},
+{
+"winner": "201324",
+"loser": "200358",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a31645d387c"
+},
+{
+"winner": "202134",
+"loser": "202133",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ad4f0e0e77b"
+},
+{
+"winner": "201328",
+"loser": "ext:s26 ultra",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aad87f88df6"
+},
+{
+"winner": "201298",
+"loser": "201297",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "acef1d8db4b"
+},
+{
+"winner": "201297",
+"loser": "201298",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "acef1d8db4b"
+},
+{
+"winner": "201340",
+"loser": "ext:xiaomi x7 pro",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a723fbb1e6c"
+},
+{
+"winner": "202133",
+"loser": "202134",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "ac1dd428a97"
+},
+{
+"winner": "202134",
+"loser": "202133",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac1dd428a97"
+},
+{
+"winner": "202134",
+"loser": "202133",
+"aspect": "GENERAL",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac1dd428a97"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "PRICE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a6b993c5aaf"
+},
+{
+"winner": "201314",
+"loser": "201311",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ad57a068291"
+},
+{
+"winner": "201311",
+"loser": "ext:honor x5c",
+"aspect": "BATTERY",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ad57a068291"
+},
+{
+"winner": "201328",
+"loser": "200347",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "ac5e8f7d5db"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a63141653af"
+},
+{
+"winner": "232461",
+"loser": "201299",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a1b63a6bdd6"
+},
+{
+"winner": "200371",
+"loser": "201328",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a3d39b26084"
+},
+{
+"winner": "201262",
+"loser": "201301",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "ext:iphone 15 pink pastel",
+"loser": "ext:iphone 17e m u h ng",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "DESIGN",
+"conf": 1.0,
+"eps": 0.0,
+"source": "expert",
+"type": "equal",
+"article": "a63141653af"
+},
+{
+"winner": "232461",
+"loser": "ext:iphone th h tr c",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3982fa6dcd"
+},
+{
+"winner": "232461",
+"loser": "ext:iphone th h tr c",
+"aspect": "CAMERA",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a3982fa6dcd"
+},
+{
+"winner": "201301",
+"loser": "201272",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "a63141653af"
+},
+{
+"winner": "ext:samsung s26 ultra",
+"loser": "201268",
+"aspect": "PERFORMANCE",
+"conf": 1.0,
+"eps": 0.188,
+"source": "expert",
+"type": "better",
+"article": "aeee3321e4c"
+}
+]
+}

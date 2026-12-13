@@ -25,8 +25,19 @@ def _fix(s):
 
 
 def _num(pattern, text, cast=float):
+    """Integer-like quantity (mAh, nits, Hz, GB): '.' or ',' followed by exactly three digits is a thousands separator
+    ('5.000 mAh', '1,600 nits'); anything else after a separator is a decimal part and is dropped."""
     m = re.search(pattern, text or "", re.I)
-    return cast(m.group(1).replace(".", "").replace(",", "")) if m else None
+    if not m:
+        return None
+    t = re.sub(r"[.,](?=\d{3}(?!\d))", "", m.group(1))
+    return cast(float(re.split(r"[.,]", t)[0]))
+
+
+def _dec(pattern, text):
+    """Decimal quantity (megapixels): '12.2 MP' and '12,2 MP' are 12.2, not 122."""
+    m = re.search(pattern, text or "", re.I)
+    return float(m.group(1).replace(",", ".")) if m else None
 
 
 def parse(specs):
@@ -39,8 +50,8 @@ def parse(specs):
     out["screen_nits"] = _num(r"(\d[\d.,]*)\s*nits", s.get("Độ sáng", ""))
     out["refresh_hz"] = _num(r"(\d+)\s*Hz", s.get("Tần số quét", ""))
     out["oled"] = int(bool(re.search(r"OLED", s.get("Công nghệ màn hình", ""), re.I)))
-    out["main_camera_mp"] = _num(r"Chính\s*(\d+(?:\.\d+)?)\s*MP", s.get("Độ phân giải camera sau", "")) or \
-        _num(r"(\d+(?:\.\d+)?)\s*MP", s.get("Độ phân giải camera sau", ""))
+    out["main_camera_mp"] = _dec(r"Chính\s*(\d+(?:[.,]\d+)?)\s*MP", s.get("Độ phân giải camera sau", "")) or \
+        _dec(r"(\d+(?:[.,]\d+)?)\s*MP", s.get("Độ phân giải camera sau", ""))
     out["ram_gb"] = _num(r"(\d+)\s*GB", s.get("RAM", ""))
     return out
 

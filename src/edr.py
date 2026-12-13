@@ -405,28 +405,68 @@ def edr_ms_gated_per_aspect(products, aspects, comps, senti, extra_senti, anchor
     return EDRPerAspect(mix)
 
 
+def usable_comparisons(comps, products, aspects):
+    """Comparisons that can score γ on held-out data: both sides catalogue phones in the fit, a ranked aspect, not a tie
+    (heldout_comparison_ll skips the rest)."""
+    P, A = set(products), set(aspects)
+    return [i for i, c in enumerate(comps) if c["winner"] in P and c["loser"] in P and c["aspect"] in A
+            and c.get("type", "better") != "equal"]
+
+
 def select_gamma(products, aspects, comps, senti, grid=(0.0, 0.25, 0.5, 0.75, 1.0), folds=5, seed=0, **fit_kw):
     """Choose the price-relativity γ by K-fold held-out comparison log-likelihood; refit on all data.
-    Returns (fitted EDR, chosen γ, {γ: mean held-out ll})."""
+    Only usable comparisons (usable_comparisons) are held out. Comparisons from one article stay in one fold (they share a
+    writer and often repeat a pair), and the score is the pooled log-likelihood over all held-out comparisons, so a fold
+    counts by its number of scored comparisons and an empty fold counts for nothing.
+    Returns (fitted EDR, chosen γ, {γ: mean held-out ll per comparison}); the fit carries .gamma_selection diagnostics."""
     rng = np.random.default_rng(seed)
-    ent_idx = [i for i, c in enumerate(comps) if not str(c["winner"]).startswith("group:")
-               and not str(c["loser"]).startswith("group:")]
-    rng.shuffle(ent_idx)
-    fold_of = {i: k % folds for k, i in enumerate(ent_idx)}
-    scores = {}
+    use = usable_comparisons(comps, products, aspects)
+    arts = sorted({comps[i].get("url") or f"_row{i}" for i in use})
+    rng.shuffle(arts)
+    fold_of_art = {u: k % folds for k, u in enumerate(arts)}
+    fold_of = {i: fold_of_art[comps[i].get("url") or f"_row{i}"] for i in use}
+    scores, sizes = {}, [sum(1 for i in use if fold_of[i] == f) for f in range(folds)]
     for g in grid:
-        lls = []
+        tot, n = 0.0, 0
         for f in range(folds):
+            if not sizes[f]:
+                continue
             train = [c for i, c in enumerate(comps) if fold_of.get(i, -1) != f]
-            test = [comps[i] for i in ent_idx if fold_of[i] == f]
+            test = [comps[i] for i in use if fold_of[i] == f]
             m = EDR(gamma=g, **{k: v for k, v in fit_kw.items() if k in MODEL_KW})
             m.fit(products, aspects, train, senti, **{k: v for k, v in fit_kw.items() if k in FIT_KW})
-            lls.append(heldout_comparison_ll(m, test)[0])
-        scores[g] = float(np.mean(lls))
+            ll, k = heldout_comparison_ll(m, test)
+            tot += ll * k; n += k
+        scores[g] = float(tot / max(n, 1))
     best = max(scores, key=scores.get)
     m = EDR(gamma=best, **{k: v for k, v in fit_kw.items() if k in MODEL_KW})
     m.fit(products, aspects, comps, senti, **{k: v for k, v in fit_kw.items() if k in FIT_KW})
+    pairs = {tuple(sorted((comps[i]["winner"], comps[i]["loser"]))) + (comps[i]["aspect"],) for i in use}
+    m.gamma_selection = {"usable": len(use), "articles": len(arts), "distinct_pairs": len(pairs), "fold_sizes": sizes,
+                         "heldout_ll": {str(k): round(v, 4) for k, v in scores.items()}}
     return m, best, scores
+
+
+def edr_joint_bma(products, aspects, comps, senti, grid=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0), lam_grid=None, graph=None, **fit_kw):
+    """Joint EDR (all aspects in one fit, so the phone effect μ is shared) averaged over a shared γ, and over λ when a graph
+    is given, with Laplace-evidence weights. Used when there are too few usable comparisons to choose γ on held-out data.
+    Returns an EDRMixture keyed by γ, or by (λ, γ) with a graph; .lam_posterior is set with a graph."""
+    fits = {}
+    for lam in (lam_grid if graph is not None else (None,)):
+        kw = dict(fit_kw, graph=graph, lam=float(lam)) if graph is not None else dict(fit_kw)
+        for g in grid:
+            m = EDR(gamma=float(g), **{k: v for k, v in kw.items() if k in MODEL_KW})
+            m.fit(products, aspects, comps, senti, **{k: v for k, v in kw.items() if k in FIT_KW})
+            fits[(float(lam), float(g)) if graph is not None else float(g)] = m
+    le = np.array([m.log_evidence for m in fits.values()])
+    post = np.exp(le - le.max()); post /= post.sum()
+    mix = EDRMixture(fits, dict(zip(fits, post.tolist())))
+    if graph is not None:
+        lp = {}
+        for (l, _), w in mix.post.items():
+            lp[l] = lp.get(l, 0.0) + w
+        mix.lam_posterior = lp
+    return mix
 
 
 def edr_graph(products, aspects, comps, senti, graph, lam_grid=(0.0, 1.0, 3.0, 10.0), gamma=None, **fit_kw):

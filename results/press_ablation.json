@@ -1,0 +1,80 @@
+{
+  "phones": 35,
+  "comparisons": {
+    "buyer": 7,
+    "buyer + press": 28
+  },
+  "usable_for_gamma": {
+    "buyer": 0,
+    "buyer + press": 7
+  },
+  "rows": {
+    "joint, γ averaged by evidence": {
+      "buyer only": 0.344,
+      "buyer + press": 0.343,
+      "diff": -0.001,
+      "ci95": [
+        -0.015,
+        0.011
+      ],
+      "gamma_mean": {
+        "buyer only": 0.025,
+        "buyer + press": 0.026
+      }
+    },
+    "joint, fixed γ = 0": {
+      "buyer only": 0.341,
+      "buyer + press": 0.342,
+      "diff": 0.001,
+      "ci95": [
+        -0.011,
+        0.011
+      ]
+    },
+    "joint, fixed γ = 0.25": {
+      "buyer only": 0.371,
+      "buyer + press": 0.368,
+      "diff": -0.003,
+      "ci95": [
+        -0.03,
+        0.014
+      ]
+    },
+    "joint, fixed γ = 0.5": {
+      "buyer only": 0.415,
+      "buyer + press": 0.424,
+      "diff": 0.01,
+      "ci95": [
+        -0.005,
+        0.026
+      ]
+    },
+    "joint, fixed γ = 0.75": {
+      "buyer only": 0.495,
+      "buyer + press": 0.515,
+      "diff": 0.019,
+      "ci95": [
+        0.0,
+        0.04
+      ]
+    },
+    "joint, fixed γ = 1": {
+      "buyer only": 0.385,
+      "buyer + press": 0.462,
+      "diff": 0.077,
+      "ci95": [
+        0.028,
+        0.129
+      ]
+    },
+    "per-aspect, γ averaged by evidence": {
+      "buyer only": 0.451,
+      "buyer + press": 0.446,
+      "diff": -0.005,
+      "ci95": [
+        -0.048,
+        0.021
+      ]
+    }
+  }
+}

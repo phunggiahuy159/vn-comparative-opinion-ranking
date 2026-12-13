@@ -16,7 +16,8 @@ BRAND_ALIAS = {"ss": "samsung", "sam": "samsung", "samsum": "samsung", "galaxy":
                "itel": "itel", "nubia": "nubia", "nothing": "nothing", "asus": "asus", "sony": "sony", "pixel": "google",
                "iphone": "iphone", "samsung": "samsung"}
 FILLER = r"\b(con|máy|em|chiếc|điện thoại|đt|dt|cái|bản|dòng|hàng|của|bên|thằng|mấy)\b"
-STOP = {"5g", "4g", "chính", "hãng", "điện", "thoại"}
+STOP = {"chính", "hãng", "điện", "thoại"}
+CONNECTIVITY = {"4g", "5g"}
 
 
 def norm_tokens(text):
@@ -53,8 +54,13 @@ class Catalogue:
             if brand and self.p[k]["brand"] != brand:
                 continue
             if all(t in tk for t in rest):
-                extra = len(tk - set(rest) - {self.p[k]["brand"], "galaxy"})  # prefer the base model over Pro/Max
-                cands.append((extra, -self.p[k].get("n_reviews", 0), k))
-        if cands:
-            return sorted(cands)[0][2]
+                cands.append((tk - set(rest) - {self.p[k]["brand"], "galaxy"}, k))
+        # exact name match first; a difference in 4G/5G only is accepted when it leaves one candidate; any other extra
+        # token (Pro, Max, Ultra, FE, Plus …) means the mention names a different variant: left unresolved, never guessed
+        exact = [k for extra, k in cands if not extra]
+        if len(exact) == 1:
+            return exact[0]
+        conn = [k for extra, k in cands if extra and extra <= CONNECTIVITY]
+        if not exact and len(conn) == 1:
+            return conn[0]
         return "ext:" + " ".join(([brand] if brand else []) + rest)
