@@ -40,7 +40,7 @@
 \setbeamercolor{block title}{fg=white,bg=navy}
 \setbeamercolor{block body}{fg=ink,bg=graybox}
 \setbeamercolor{footline}{fg=soft,bg=graybox}
-\setbeamercolor{item}{fg=accent}
+\setbeamercolor{item}{fg=navy}
 \setbeamerfont{frametitle}{size=\Large,family=\titlefont}
 \setbeamerfont{footline}{size=\tiny}
 \setbeamertemplate{itemize items}{\raisebox{0.15ex}{\scriptsize$\blacksquare$}}
@@ -60,8 +60,9 @@
 \newcommand{\hl}[1]{\textcolor{accent}{\textbf{#1}}}
 \newcommand{\stat}[2]{{\color{accent}\fontsize{22}{24}\selectfont\bfseries #1}\\[2pt]{\small #2}}
 \newcommand{\vn}[1]{\textit{“#1”}}
-\newcommand{\hd}[1]{{\color{accent}\bfseries #1}}     % inline heading (blue)
-\newcommand{\hdw}[1]{{\color{warm}\bfseries #1}}      % inline heading (red)
+% colour rule: navy = headings and bullets; blue = our method and its numbers; red = problems and limitations only
+\newcommand{\hd}[1]{{\color{navy}\bfseries #1}}       % inline heading
+\newcommand{\hdw}[1]{{\color{warm}\bfseries #1}}      % heading for a problem or limitation
 \newcommand{\aside}[1]{{\scriptsize\color{soft}#1}}
 \pgfplotsset{
   every axis/.append style={/pgf/number format/assume math mode=true},
@@ -73,6 +74,7 @@
   ours/.style={fill=accent, draw=none},
   other/.style={fill=base, draw=none},
   second/.style={fill=base2, draw=none},
+  press/.style={fill=navy, draw=none},
 }
 
 \title{Expectation--Disconfirmation Ranking}
@@ -170,13 +172,13 @@
 \end{axis}
 \end{tikzpicture}
 \column{0.48\textwidth}
-\hdw{Comparison extraction} \hfill\aside{F1 vs.\ 14B}\\[2pt]
+\hd{Comparison extraction} \hfill\aside{F1 vs.\ 14B}\\[2pt]
 \begin{tikzpicture}
 \begin{axis}[hbars, width=4.0cm, height=3.0cm, xmax=1, bar width=6pt, ytick={0,...,2},
   yticklabels={Rules, Qwen2.5-3B, Qwen2.5-7B},
   legend style={font=\tiny, draw=none, at={(0.98,0.98)}, anchor=north east}, legend cell align=left]
 \addplot[second] coordinates {(0.23,0) (0.34,1) (0.49,2)};
-\addplot[ours] coordinates {(0.00,0) (0.50,1) (0.59,2)};
+\addplot[press] coordinates {(0.00,0) (0.50,1) (0.59,2)};
 \legend{Buyer reviews, Press}
 \end{axis}
 \end{tikzpicture}
@@ -194,9 +196,9 @@
 \begin{columns}[T,onlytextwidth]
 \column{0.5\textwidth}
 \hd{Head-to-head evidence is scarce}\\[6pt]
-\begin{tikzpicture}[every node/.style={font=\small}, lvl/.style={fill=accent, text=white, align=center, minimum height=0.75cm, rounded corners=2pt}]
+\begin{tikzpicture}[every node/.style={font=\small}, lvl/.style={fill=navy!55, text=white, align=center, minimum height=0.75cm, rounded corners=2pt}]
 \node[lvl, minimum width=6.2cm] (a) {\textbf{\NLinkedComps} comparisons};
-\node[lvl, minimum width=4.4cm, fill=accent!70, below=0.18cm of a] (b) {\textbf{\NEdgesCatCat} between two phones};
+\node[lvl, minimum width=4.4cm, fill=navy!75, below=0.18cm of a] (b) {\textbf{\NEdgesCatCat} between two phones};
 \node[lvl, minimum width=2.6cm, fill=navy, below=0.18cm of b] (c) {\textbf{\GammaUsable} usable};
 \end{tikzpicture}\\[6pt]
 \aside{Buyers compare with their old phone, not current ones.}
@@ -263,7 +265,7 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
 \begin{columns}[T,onlytextwidth]
 \column{0.42\textwidth}
 \centering
-\begin{tikzpicture}[ph/.style={circle, fill=accent, minimum size=0.32cm, inner sep=0pt},
+\begin{tikzpicture}[ph/.style={circle, fill=navy, minimum size=0.32cm, inner sep=0pt},
   ph2/.style={circle, fill=base2, minimum size=0.32cm, inner sep=0pt}, lab/.style={font=\tiny, align=center},
   ed/.style={thick, navy!70}]
 \node[ph] (r1) at (0,1.6) {}; \node[lab, above=0.05cm of r1] {Redmi Note 15};
@@ -331,7 +333,7 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
 \item $\Rightarrow$ one $\gamma$ per aspect
 \end{itemize}
 \vspace{0.2cm}
-\hdw{Loss aversion}
+\hd{Loss aversion}
 \begin{itemize}\small
 \item A complaint costs \hl{2.7$\times$} a compliment
 \end{itemize}
@@ -342,7 +344,7 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
   yticklabels={Battery, Camera, Performance, Screen},
   legend style={font=\tiny, draw=none, at={(0.5,-0.13)}, anchor=north, legend columns=2}, legend cell align=left]
 % values: report/tables/findings.tex (results/price_relativity.json)
-\addplot[ours] coordinates {(0.90,0) (0.89,1) (0.82,2) (0.90,3)};
+\addplot[press] coordinates {(0.90,0) (0.89,1) (0.82,2) (0.90,3)};
 \addplot[second] coordinates {(0.46,0) (0.53,1) (0.48,2) (0.62,3)};
 \legend{Press, Buyers}
 \end{axis}
@@ -377,7 +379,7 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
 \end{columns}
 \vspace{0.3cm}
 \begin{itemize}\small
-\item EDR best on every aspect; gain over sentiment \RhoEDRDiff, 95\% CI \RhoEDRCI: \hdw{promising, not yet significant}
+\item EDR best on every aspect; gain over sentiment \RhoEDRDiff, 95\% CI \RhoEDRCI: \textbf{promising, not yet significant}
 \end{itemize}
 \end{frame}
 
@@ -397,7 +399,7 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
 \end{axis}
 \end{tikzpicture}
 \column{0.51\textwidth}
-\hdw{Camera: largest rank moves}\\[4pt]
+\hd{Camera: largest rank moves}\\[4pt]
 {\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -421,7 +423,20 @@ Phone & +/$-$ & Camera & Rank\\
 \begin{columns}[T,onlytextwidth]
 \column{0.55\textwidth}
 \centering
-\includegraphics[width=\linewidth]{graph_prior.pdf}
+% values: results/graph_prior.json (by_fraction, mean over 30 splits)
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm, height=5.2cm, xmin=-0.03, xmax=1.03, ymin=0.1, ymax=0.48,
+  xlabel={\scriptsize share of reviews kept for the sparse phones}, ylabel={\scriptsize mean $\rho$ on the sparse phones},
+  tick label style={font=\scriptsize}, ymajorgrids, grid style={base!60}, axis x line*=bottom, axis y line*=left,
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
+  legend style={font=\tiny, draw=none, fill=white, fill opacity=0.85, at={(0.98,0.03)}, anchor=south east}, legend cell align=left]
+\addplot[accent, line width=1.6pt, mark=*, mark size=1.8pt] coordinates {(0,0.385) (0.1,0.304) (0.25,0.389) (0.5,0.405) (1,0.445)};
+\addplot[navy, thick, mark=square*, mark size=1.5pt] coordinates {(0,0.377) (0.1,0.282) (0.25,0.375) (0.5,0.396) (1,0.442)};
+\addplot[base2, thick, dashed, mark=triangle*, mark size=1.8pt] coordinates {(0.1,0.144) (0.25,0.230) (0.5,0.324) (1,0.392)};
+\addplot[base2, thick, dotted] coordinates {(0,0.276) (1,0.276)};
+\legend{EDR + graph (ours), EDR, Sentiment, Price only}
+\end{axis}
+\end{tikzpicture}
 \column{0.42\textwidth}
 \vspace{0.5cm}
 \begin{itemize}\small
@@ -429,7 +444,7 @@ Phone & +/$-$ & Camera & Rank\\
 \item Full data: no change
 \end{itemize}
 \vspace{0.4cm}
-\hdw{Small but consistent gain}
+\hd{Small but consistent gain}
 \end{columns}
 \end{frame}
 
