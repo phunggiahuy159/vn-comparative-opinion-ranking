@@ -1,0 +1,710 @@
+{
+ "BATTERY": [
+  {
+   "phone": "iphone 17 pro",
+   "value": 0.563,
+   "quality_rank": 4
+  },
+  {
+   "phone": "xiaomi redmi 15c",
+   "value": 0.471,
+   "quality_rank": 7
+  },
+  {
+   "phone": "iphone 16 plus",
+   "value": 0.385,
+   "quality_rank": 6
+  },
+  {
+   "phone": "motorola g06 power",
+   "value": 0.316,
+   "quality_rank": 1
+  },
+  {
+   "phone": "samsung galaxy s25 fe 5g",
+   "value": 0.286,
+   "quality_rank": 11
+  },
+  {
+   "phone": "vivo y39 5g",
+   "value": 0.282,
+   "quality_rank": 5
+  },
+  {
+   "phone": "motorola edge 60 fusion",
+   "value": 0.272,
+   "quality_rank": 2
+  },
+  {
+   "phone": "xiaomi 17",
+   "value": 0.223,
+   "quality_rank": 14
+  },
+  {
+   "phone": "motorola moto g35 5g",
+   "value": 0.219,
+   "quality_rank": 3
+  },
+  {
+   "phone": "samsung galaxy a17",
+   "value": 0.209,
+   "quality_rank": 12
+  },
+  {
+   "phone": "xiaomi redmi note 15 pro 5g",
+   "value": 0.151,
+   "quality_rank": 15
+  },
+  {
+   "phone": "xiaomi redmi note 17 pro 5g",
+   "value": 0.106,
+   "quality_rank": 21
+  },
+  {
+   "phone": "iphone 16e",
+   "value": 0.105,
+   "quality_rank": 9
+  },
+  {
+   "phone": "realme c85 pro",
+   "value": 0.098,
+   "quality_rank": 10
+  },
+  {
+   "phone": "oppo find n3 flip",
+   "value": 0.092,
+   "quality_rank": 20
+  },
+  {
+   "phone": "xiaomi redmi 15 5g",
+   "value": 0.086,
+   "quality_rank": 16
+  },
+  {
+   "phone": "oppo a6x",
+   "value": 0.045,
+   "quality_rank": 18
+  },
+  {
+   "phone": "samsung galaxy s25 ultra",
+   "value": 0.036,
+   "quality_rank": 24
+  },
+  {
+   "phone": "iphone air",
+   "value": -0.009,
+   "quality_rank": 13
+  },
+  {
+   "phone": "honor x9d 5g",
+   "value": -0.011,
+   "quality_rank": 17
+  },
+  {
+   "phone": "oppo a6 pro",
+   "value": -0.031,
+   "quality_rank": 23
+  },
+  {
+   "phone": "iphone 17 pro max",
+   "value": -0.061,
+   "quality_rank": 19
+  },
+  {
+   "phone": "oppo reno14 f 5g",
+   "value": -0.072,
+   "quality_rank": 27
+  },
+  {
+   "phone": "oppo reno13 5g",
+   "value": -0.072,
+   "quality_rank": 26
+  },
+  {
+   "phone": "samsung galaxy a17 5g",
+   "value": -0.116,
+   "quality_rank": 29
+  },
+  {
+   "phone": "realme 15t 5g",
+   "value": -0.126,
+   "quality_rank": 22
+  },
+  {
+   "phone": "oppo reno15f 5g",
+   "value": -0.155,
+   "quality_rank": 30
+  },
+  {
+   "phone": "motorola moto g86 5g",
+   "value": -0.157,
+   "quality_rank": 8
+  },
+  {
+   "phone": "iphone 17",
+   "value": -0.216,
+   "quality_rank": 25
+  },
+  {
+   "phone": "iphone 16",
+   "value": -0.276,
+   "quality_rank": 28
+  },
+  {
+   "phone": "xiaomi 17 ultra",
+   "value": -0.31,
+   "quality_rank": 32
+  },
+  {
+   "phone": "iphone 15",
+   "value": -0.333,
+   "quality_rank": 31
+  },
+  {
+   "phone": "xiaomi redmi note 15 pro",
+   "value": -0.48,
+   "quality_rank": 33
+  },
+  {
+   "phone": "xiaomi redmi note 15 5g",
+   "value": -0.511,
+   "quality_rank": 34
+  },
+  {
+   "phone": "samsung galaxy a07",
+   "value": -0.624,
+   "quality_rank": 35
+  }
+ ],
+ "CAMERA": [
+  {
+   "phone": "samsung galaxy s25 fe 5g",
+   "value": 0.561,
+   "quality_rank": 1
+  },
+  {
+   "phone": "oppo find n3 flip",
+   "value": 0.497,
+   "quality_rank": 6
+  },
+  {
+   "phone": "iphone air",
+   "value": 0.486,
+   "quality_rank": 7
+  },
+  {
+   "phone": "samsung galaxy a17",
+   "value": 0.484,
+   "quality_rank": 4
+  },
+  {
+   "phone": "realme 15t 5g",
+   "value": 0.398,
+   "quality_rank": 8
+  },
+  {
+   "phone": "xiaomi redmi note 17 pro 5g",
+   "value": 0.331,
+   "quality_rank": 5
+  },
+  {
+   "phone": "xiaomi 17 ultra",
+   "value": 0.308,
+   "quality_rank": 2
+  },
+  {
+   "phone": "xiaomi 17",
+   "value": 0.277,
+   "quality_rank": 3
+  },
+  {
+   "phone": "motorola moto g35 5g",
+   "value": 0.137,
+   "quality_rank": 14
+  },
+  {
+   "phone": "iphone 16e",
+   "value": 0.088,
+   "quality_rank": 21
+  },
+  {
+   "phone": "samsung galaxy a07",
+   "value": 0.087,
+   "quality_rank": 12
+  },
+  {
+   "phone": "motorola edge 60 fusion",
+   "value": 0.053,
+   "quality_rank": 13
+  },
+  {
+   "phone": "oppo a6x",
+   "value": 0.035,
+   "quality_rank": 28
+  },
+  {
+   "phone": "iphone 17 pro max",
+   "value": 0.021,
+   "quality_rank": 18
+  },
+  {
+   "phone": "oppo a6 pro",
+   "value": 0.013,
+   "quality_rank": 26
+  },
+  {
+   "phone": "motorola moto g86 5g",
+   "value": 0.01,
+   "quality_rank": 17
+  },
+  {
+   "phone": "motorola g06 power",
+   "value": -0.0,
+   "quality_rank": 22
+  },
+  {
+   "phone": "xiaomi redmi note 15 5g",
+   "value": -0.0,
+   "quality_rank": 10
+  },
+  {
+   "phone": "xiaomi redmi note 15 pro",
+   "value": -0.0,
+   "quality_rank": 11
+  },
+  {
+   "phone": "iphone 16 plus",
+   "value": -0.0,
+   "quality_rank": 20
+  },
+  {
+   "phone": "xiaomi redmi 15 5g",
+   "value": -0.0,
+   "quality_rank": 15
+  },
+  {
+   "phone": "iphone 17 pro",
+   "value": -0.015,
+   "quality_rank": 19
+  },
+  {
+   "phone": "oppo reno14 f 5g",
+   "value": -0.034,
+   "quality_rank": 25
+  },
+  {
+   "phone": "iphone 15",
+   "value": -0.064,
+   "quality_rank": 23
+  },
+  {
+   "phone": "honor x9d 5g",
+   "value": -0.1,
+   "quality_rank": 24
+  },
+  {
+   "phone": "iphone 16",
+   "value": -0.111,
+   "quality_rank": 27
+  },
+  {
+   "phone": "xiaomi redmi note 15 pro 5g",
+   "value": -0.128,
+   "quality_rank": 16
+  },
+  {
+   "phone": "samsung galaxy s25 ultra",
+   "value": -0.242,
+   "quality_rank": 9
+  },
+  {
+   "phone": "vivo y39 5g",
+   "value": -0.304,
+   "quality_rank": 34
+  },
+  {
+   "phone": "realme c85 pro",
+   "value": -0.354,
+   "quality_rank": 31
+  },
+  {
+   "phone": "xiaomi redmi 15c",
+   "value": -0.41,
+   "quality_rank": 29
+  },
+  {
+   "phone": "oppo reno15f 5g",
+   "value": -0.42,
+   "quality_rank": 33
+  },
+  {
+   "phone": "oppo reno13 5g",
+   "value": -0.424,
+   "quality_rank": 32
+  },
+  {
+   "phone": "samsung galaxy a17 5g",
+   "value": -0.549,
+   "quality_rank": 30
+  },
+  {
+   "phone": "iphone 17",
+   "value": -0.556,
+   "quality_rank": 35
+  }
+ ],
+ "PERFORMANCE": [
+  {
+   "phone": "xiaomi 17 ultra",
+   "value": 0.531,
+   "quality_rank": 1
+  },
+  {
+   "phone": "iphone 16e",
+   "value": 0.28,
+   "quality_rank": 5
+  },
+  {
+   "phone": "oppo a6x",
+   "value": 0.244,
+   "quality_rank": 21
+  },
+  {
+   "phone": "samsung galaxy s25 fe 5g",
+   "value": 0.215,
+   "quality_rank": 2
+  },
+  {
+   "phone": "xiaomi 17",
+   "value": 0.163,
+   "quality_rank": 9
+  },
+  {
+   "phone": "realme c85 pro",
+   "value": 0.16,
+   "quality_rank": 15
+  },
+  {
+   "phone": "samsung galaxy a07",
+   "value": 0.14,
+   "quality_rank": 22
+  },
+  {
+   "phone": "iphone 17 pro",
+   "value": 0.136,
+   "quality_rank": 3
+  },
+  {
+   "phone": "oppo find n3 flip",
+   "value": 0.136,
+   "quality_rank": 14
+  },
+  {
+   "phone": "oppo a6 pro",
+   "value": 0.109,
+   "quality_rank": 23
+  },
+  {
+   "phone": "motorola moto g35 5g",
+   "value": 0.103,
+   "quality_rank": 16
+  },
+  {
+   "phone": "honor x9d 5g",
+   "value": 0.101,
+   "quality_rank": 6
+  },
+  {
+   "phone": "motorola moto g86 5g",
+   "value": 0.09,
+   "quality_rank": 10
+  },
+  {
+   "phone": "iphone 17 pro max",
+   "value": 0.087,
+   "quality_rank": 4
+  },
+  {
+   "phone": "motorola edge 60 fusion",
+   "value": 0.07,
+   "quality_rank": 8
+  },
+  {
+   "phone": "samsung galaxy a17",
+   "value": 0.068,
+   "quality_rank": 19
+  },
+  {
+   "phone": "motorola g06 power",
+   "value": 0.059,
+   "quality_rank": 18
+  },
+  {
+   "phone": "iphone 17",
+   "value": 0.051,
+   "quality_rank": 7
+  },
+  {
+   "phone": "xiaomi redmi note 15 pro 5g",
+   "value": 0.035,
+   "quality_rank": 25
+  },
+  {
+   "phone": "iphone air",
+   "value": 0.028,
+   "quality_rank": 11
+  },
+  {
+   "phone": "xiaomi redmi 15 5g",
+   "value": 0.004,
+   "quality_rank": 30
+  },
+  {
+   "phone": "samsung galaxy a17 5g",
+   "value": -0.001,
+   "quality_rank": 17
+  },
+  {
+   "phone": "iphone 15",
+   "value": -0.013,
+   "quality_rank": 13
+  },
+  {
+   "phone": "oppo reno14 f 5g",
+   "value": -0.056,
+   "quality_rank": 26
+  },
+  {
+   "phone": "xiaomi redmi note 17 pro 5g",
+   "value": -0.086,
+   "quality_rank": 27
+  },
+  {
+   "phone": "realme 15t 5g",
+   "value": -0.105,
+   "quality_rank": 20
+  },
+  {
+   "phone": "oppo reno15f 5g",
+   "value": -0.138,
+   "quality_rank": 28
+  },
+  {
+   "phone": "xiaomi redmi note 15 pro",
+   "value": -0.238,
+   "quality_rank": 31
+  },
+  {
+   "phone": "iphone 16",
+   "value": -0.27,
+   "quality_rank": 24
+  },
+  {
+   "phone": "samsung galaxy s25 ultra",
+   "value": -0.303,
+   "quality_rank": 12
+  },
+  {
+   "phone": "xiaomi redmi note 15 5g",
+   "value": -0.312,
+   "quality_rank": 32
+  },
+  {
+   "phone": "vivo y39 5g",
+   "value": -0.341,
+   "quality_rank": 33
+  },
+  {
+   "phone": "xiaomi redmi 15c",
+   "value": -0.429,
+   "quality_rank": 35
+  },
+  {
+   "phone": "iphone 16 plus",
+   "value": -0.566,
+   "quality_rank": 29
+  },
+  {
+   "phone": "oppo reno13 5g",
+   "value": -0.651,
+   "quality_rank": 34
+  }
+ ],
+ "SCREEN": [
+  {
+   "phone": "samsung galaxy s25 fe 5g",
+   "value": 0.566,
+   "quality_rank": 1
+  },
+  {
+   "phone": "motorola edge 60 fusion",
+   "value": 0.444,
+   "quality_rank": 5
+  },
+  {
+   "phone": "xiaomi redmi note 17 pro 5g",
+   "value": 0.38,
+   "quality_rank": 6
+  },
+  {
+   "phone": "oppo a6 pro",
+   "value": 0.286,
+   "quality_rank": 16
+  },
+  {
+   "phone": "xiaomi 17",
+   "value": 0.241,
+   "quality_rank": 4
+  },
+  {
+   "phone": "iphone 16 plus",
+   "value": 0.221,
+   "quality_rank": 7
+  },
+  {
+   "phone": "samsung galaxy s25 ultra",
+   "value": 0.22,
+   "quality_rank": 2
+  },
+  {
+   "phone": "realme c85 pro",
+   "value": 0.205,
+   "quality_rank": 11
+  },
+  {
+   "phone": "iphone 15",
+   "value": 0.159,
+   "quality_rank": 8
+  },
+  {
+   "phone": "samsung galaxy a17",
+   "value": 0.15,
+   "quality_rank": 19
+  },
+  {
+   "phone": "xiaomi 17 ultra",
+   "value": 0.116,
+   "quality_rank": 3
+  },
+  {
+   "phone": "motorola moto g86 5g",
+   "value": 0.093,
+   "quality_rank": 9
+  },
+  {
+   "phone": "iphone 17",
+   "value": 0.062,
+   "quality_rank": 10
+  },
+  {
+   "phone": "xiaomi redmi note 15 pro 5g",
+   "value": 0.032,
+   "quality_rank": 15
+  },
+  {
+   "phone": "oppo find n3 flip",
+   "value": 0.023,
+   "quality_rank": 14
+  },
+  {
+   "phone": "vivo y39 5g",
+   "value": 0.0,
+   "quality_rank": 25
+  },
+  {
+   "phone": "oppo reno13 5g",
+   "value": 0.0,
+   "quality_rank": 21
+  },
+  {
+   "phone": "motorola g06 power",
+   "value": -0.0,
+   "quality_rank": 23
+  },
+  {
+   "phone": "iphone air",
+   "value": -0.0,
+   "quality_rank": 18
+  },
+  {
+   "phone": "xiaomi redmi note 15 5g",
+   "value": -0.0,
+   "quality_rank": 20
+  },
+  {
+   "phone": "oppo a6x",
+   "value": -0.0,
+   "quality_rank": 29
+  },
+  {
+   "phone": "xiaomi redmi 15 5g",
+   "value": -0.0,
+   "quality_rank": 27
+  },
+  {
+   "phone": "realme 15t 5g",
+   "value": -0.0,
+   "quality_rank": 12
+  },
+  {
+   "phone": "motorola moto g35 5g",
+   "value": -0.019,
+   "quality_rank": 22
+  },
+  {
+   "phone": "honor x9d 5g",
+   "value": -0.02,
+   "quality_rank": 13
+  },
+  {
+   "phone": "xiaomi redmi 15c",
+   "value": -0.21,
+   "quality_rank": 33
+  },
+  {
+   "phone": "iphone 17 pro max",
+   "value": -0.213,
+   "quality_rank": 17
+  },
+  {
+   "phone": "iphone 16",
+   "value": -0.221,
+   "quality_rank": 24
+  },
+  {
+   "phone": "samsung galaxy a07",
+   "value": -0.239,
+   "quality_rank": 35
+  },
+  {
+   "phone": "iphone 16e",
+   "value": -0.281,
+   "quality_rank": 30
+  },
+  {
+   "phone": "oppo reno14 f 5g",
+   "value": -0.32,
+   "quality_rank": 28
+  },
+  {
+   "phone": "oppo reno15f 5g",
+   "value": -0.382,
+   "quality_rank": 32
+  },
+  {
+   "phone": "iphone 17 pro",
+   "value": -0.392,
+   "quality_rank": 26
+  },
+  {
+   "phone": "xiaomi redmi note 15 pro",
+   "value": -0.443,
+   "quality_rank": 34
+  },
+  {
+   "phone": "samsung galaxy a17 5g",
+   "value": -0.495,
+   "quality_rank": 31
+  }
+ ]
+}

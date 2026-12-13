@@ -320,11 +320,13 @@ def main(min_reviews=10, buyer_comps_only=False, tag="", press="", llm=""):
                 "text": c.get("evidence", "")[:240], "url": c.get("url")}
     demo = {"aspects": {}, "products": {k: {"name": allp[k]["name"], "brand": allp[k].get("brand"), "price": allp[k].get("price"),
                                             "n_reviews": allp[k]["n_reviews"]} for k in keys}}
+    value = {a: edr_model.value_for_money(a) for a in ASPECTS}   # θ − ê: quality above what price and brand predict
     for a in ASPECTS:
         ri = edr_model.rank_intervals(a)
+        vrank = {k: i + 1 for i, k in enumerate(sorted(keys, key=lambda k: -value[a][k]))}
         demo["aspects"][a] = {
             "gamma": edr_gamma.get(a) if isinstance(edr_gamma, dict) else edr_gamma, "proxy": (evals[a].get("proxy") or {}).get("target"),
-            "rows": [{"key": k, "edr": float(scores[a]["EDR"][k]), "rank90": ri[k], "pos": senti.get((k, a), {}).get("pos", 0),
+            "rows": [{"key": k, "edr": float(scores[a]["EDR"][k]), "value": round(value[a][k], 3), "value_rank": vrank[k], "rank90": ri[k], "pos": senti.get((k, a), {}).get("pos", 0),
                       "neg": senti.get((k, a), {}).get("neg", 0), "proxy_value": T.get(a, {}).get(k),
                       "rank": {n: rankings[a][n].index(k) + 1 for n in rankings[a]}} for k in rankings[a]["EDR"]],
             "evidence": [dict(ev_row(c), aspect_used=a) for c in ent + grp if c["aspect"] == a]
@@ -342,6 +344,10 @@ def main(min_reviews=10, buyer_comps_only=False, tag="", press="", llm=""):
     (ROOT / "results" / "real_rankings.json").write_text(json.dumps(
         {a: {n: [allp[k]["name"] for k in r] for n, r in v.items()} for a, v in rankings.items()}, ensure_ascii=False, indent=1))
     dump(ROOT / "results" / "real_eval.json", evals, indent=2)
+    # second leaderboard: worth the money (θ − ê), not validated (no ground truth for value)
+    (ROOT / "results" / "value_rankings.json").write_text(json.dumps(
+        {a: [{"phone": allp[k]["name"], "value": round(value[a][k], 3), "quality_rank": rankings[a]["EDR"].index(k) + 1}
+             for k in sorted(keys, key=lambda k: -value[a][k])] for a in ASPECTS}, ensure_ascii=False, indent=1))
     # benchmark template for the team
     tpl = ROOT / "data" / "benchmarks_template.csv"
     with open(tpl, "w", newline="") as f:

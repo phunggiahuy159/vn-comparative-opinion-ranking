@@ -257,6 +257,12 @@ class EDRMixture:
         a = self.ai[aspect]
         return {p: float(self.mean[i, a]) for p, i in self.pi.items()}
 
+    def value_for_money(self, aspect):
+        """θ − ê averaged over the γ grid with the same weights as quality."""
+        tot = sum(self.post.values())
+        vals = {g: f.value_for_money(aspect) for g, f in self.fits.items()}
+        return {p: float(sum(self.post[g] * vals[g][p] for g in self.fits) / tot) for p in self.pi}
+
     def gamma_posterior(self):
         return dict(self.post)
 
@@ -320,6 +326,9 @@ class EDRPerAspect:
 
     def quality(self, aspect):
         return self.mix[aspect].quality(aspect)
+
+    def value_for_money(self, aspect):
+        return self.mix[aspect].value_for_money(aspect)
 
     def rank_intervals(self, aspect, **kw):
         return self.mix[aspect].rank_intervals(aspect, **kw)
