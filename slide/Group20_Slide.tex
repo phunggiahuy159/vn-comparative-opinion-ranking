@@ -21,7 +21,10 @@
 % ---------------------------------------------------------------- colours (EMNLP-style palette)
 \definecolor{navy}{RGB}{43,49,70}        % title bars, structure
 \definecolor{red}{RGB}{210,35,47}        % emphasis
-\definecolor{accent}{RGB}{66,133,244}    % blue: our method, main headings
+\definecolor{accent}{HTML}{2A78D6}       % blue: our method (same as the report figures)
+\definecolor{cgreen}{HTML}{1BAF7A}       % report figure palette
+\definecolor{corange}{HTML}{EB6834}
+\definecolor{cgray}{HTML}{8A8984}
 \definecolor{warm}{RGB}{234,67,53}       % red-orange: problems, limitations
 \definecolor{gold}{RGB}{251,188,4}
 \definecolor{leaf}{RGB}{52,168,83}
@@ -72,9 +75,9 @@
     nodes near coords, nodes near coords style={font=\tiny, color=ink},
     point meta=x, every node near coord/.append style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2, assume math mode=true}},
   ours/.style={fill=accent, draw=none},
-  other/.style={fill=base, draw=none},
-  second/.style={fill=base2, draw=none},
-  press/.style={fill=navy, draw=none},
+  other/.style={fill=cgray!80, draw=none},     % baselines
+  second/.style={fill=corange, draw=none},     % the comparator in a paired chart
+  press/.style={fill=cgreen, draw=none},
 }
 
 \title{Expectation--Disconfirmation Ranking}
@@ -194,10 +197,10 @@
 \begin{columns}[T,onlytextwidth]
 \column{0.5\textwidth}
 \hd{Head-to-head evidence is scarce}\\[6pt]
-\begin{tikzpicture}[every node/.style={font=\small}, lvl/.style={fill=navy!55, text=white, align=center, minimum height=0.75cm, rounded corners=2pt}]
+\begin{tikzpicture}[every node/.style={font=\small}, lvl/.style={fill=accent!30, text=ink, align=center, minimum height=0.75cm, rounded corners=2pt}]
 \node[lvl, minimum width=6.2cm] (a) {\textbf{\NLinkedComps} comparisons};
-\node[lvl, minimum width=4.4cm, fill=navy!75, below=0.18cm of a] (b) {\textbf{\NEdgesCatCat} between two phones};
-\node[lvl, minimum width=2.6cm, fill=navy, below=0.18cm of b] (c) {\textbf{\GammaUsable} usable};
+\node[lvl, minimum width=4.4cm, fill=accent!60, below=0.18cm of a] (b) {\textbf{\NEdgesCatCat} between two phones};
+\node[lvl, minimum width=2.6cm, fill=accent, text=white, below=0.18cm of b] (c) {\textbf{\GammaUsable} usable};
 \end{tikzpicture}\\[6pt]
 \aside{Buyers compare with their old phone, not current ones.}
 \column{0.46\textwidth}
@@ -266,9 +269,9 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
 \begin{columns}[T,onlytextwidth]
 \column{0.42\textwidth}
 \centering
-\begin{tikzpicture}[ph/.style={circle, fill=navy, minimum size=0.32cm, inner sep=0pt},
-  ph2/.style={circle, fill=base2, minimum size=0.32cm, inner sep=0pt}, lab/.style={font=\tiny, align=center},
-  ed/.style={thick, navy!70}]
+\begin{tikzpicture}[ph/.style={circle, fill=corange, minimum size=0.32cm, inner sep=0pt},
+  ph2/.style={circle, fill=cgreen, minimum size=0.32cm, inner sep=0pt}, lab/.style={font=\tiny, align=center},
+  ed/.style={thick, cgray}]
 \node[ph] (r1) at (0,1.6) {}; \node[lab, above=0.05cm of r1] {Redmi Note 15};
 \node[ph] (r2) at (1.6,2.3) {}; \node[lab, above=0.05cm of r2] {Redmi Note 15 Pro};
 \node[ph] (r3) at (2.9,1.5) {}; \node[lab, right=0.05cm of r3] {Note 15 Pro 5G};
@@ -303,10 +306,10 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
   tick label style={font=\scriptsize}, ymajorgrids, grid style={base!60}, axis x line*=bottom, axis y line*=left,
   legend style={font=\tiny, draw=none, fill=white, fill opacity=0.85, at={(0.02,0.30)}, anchor=west}, legend cell align=left]
 \addplot[accent, line width=1.6pt, mark=*, mark size=1.8pt] coordinates {(0,0.855) (0.5,0.833) (0.8,0.818)};
-\addplot[soft, thick, mark=square*, mark size=1.5pt] coordinates {(0,0.841) (0.5,0.778) (0.8,0.664)};
-\addplot[base2, thick, mark=triangle*, mark size=1.8pt] coordinates {(0,0.746) (0.5,0.725) (0.8,0.677)};
-\addplot[base2, thick, dashed] coordinates {(0,0.634) (0.8,0.634)};
-\addplot[base2, thick, dotted] coordinates {(0,0.136) (0.8,0.136)};
+\addplot[corange, thick, dotted, mark=triangle*, mark size=1.8pt, mark options={solid}] coordinates {(0,0.841) (0.5,0.778) (0.8,0.664)};
+\addplot[cgreen, thick, dashed, mark=square*, mark size=1.5pt, mark options={solid}] coordinates {(0,0.746) (0.5,0.725) (0.8,0.677)};
+\addplot[cgray, thick, dashdotted] coordinates {(0,0.634) (0.8,0.634)};
+\addplot[navy!60, thick, dotted] coordinates {(0,0.136) (0.8,0.136)};
 \legend{EDR (ours), pRank, Bradley--Terry + sentiment, Price only, PageRank}
 \end{axis}
 \end{tikzpicture}
@@ -396,7 +399,7 @@ P(A\succ B) &= (1-\varepsilon)\,\sigma(\theta_A-\theta_B) + \varepsilon\,\sigma(
 % no press comparisons: results/press_ablation.json (per-aspect row); spam removed: results/real_eval_clean.json
 \addplot[ours, bar shift=0pt] coordinates {(\RhoEDR,0)};
 \addplot[other, bar shift=0pt] coordinates {(\RhoOne,1) (0.45,2) (\RhoMS,3) (0.44,4)};
-\addplot[second, bar shift=0pt] coordinates {(\LlmWith,5)};
+\addplot[other, bar shift=0pt] coordinates {(\LlmWith,5)};
 \end{axis}
 \end{tikzpicture}
 \column{0.51\textwidth}
@@ -432,9 +435,9 @@ Phone & +/$-$ & Camera & Rank\\
   yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
   legend style={font=\tiny, draw=none, fill=white, fill opacity=0.85, at={(0.98,0.03)}, anchor=south east}, legend cell align=left]
 \addplot[accent, line width=1.6pt, mark=*, mark size=1.8pt] coordinates {(0,0.385) (0.1,0.304) (0.25,0.389) (0.5,0.405) (1,0.445)};
-\addplot[navy, thick, mark=square*, mark size=1.5pt] coordinates {(0,0.377) (0.1,0.282) (0.25,0.375) (0.5,0.396) (1,0.442)};
-\addplot[base2, thick, dashed, mark=triangle*, mark size=1.8pt] coordinates {(0.1,0.144) (0.25,0.230) (0.5,0.324) (1,0.392)};
-\addplot[base2, thick, dotted] coordinates {(0,0.276) (1,0.276)};
+\addplot[cgreen, thick, dashed, mark=square*, mark size=1.5pt, mark options={solid}] coordinates {(0,0.377) (0.1,0.282) (0.25,0.375) (0.5,0.396) (1,0.442)};
+\addplot[corange, thick, dotted, mark=triangle*, mark size=1.8pt, mark options={solid}] coordinates {(0.1,0.144) (0.25,0.230) (0.5,0.324) (1,0.392)};
+\addplot[cgray, thick, dashdotted] coordinates {(0,0.276) (1,0.276)};
 \legend{EDR + graph (ours), EDR, Sentiment, Price only}
 \end{axis}
 \end{tikzpicture}
