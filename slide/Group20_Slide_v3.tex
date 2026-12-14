@@ -1,0 +1,394 @@
+% IT4868E Web Mining — Group 20 — final presentation, concise version (12 slides).
+% Style follows a plain Madrid deck: white pages, navy title bar, few colours, short bullets, one figure where the idea is hard.
+% Build: cd slide && tectonic Group20_Slide_v3.tex
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathreplacing}
+\graphicspath{{figures/}}
+
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{navy}{RGB}{43,49,70}
+\definecolor{cblue}{RGB}{66,133,244}
+\definecolor{cred}{RGB}{234,67,53}
+\definecolor{cyellow}{RGB}{251,188,4}
+\definecolor{cgreen}{RGB}{52,168,83}
+\definecolor{lightblue}{RGB}{219,234,254}
+\definecolor{lightgreen}{RGB}{220,252,231}
+\definecolor{lightyellow}{RGB}{254,249,195}
+\definecolor{lightred}{RGB}{254,226,226}
+\definecolor{lightgraybox}{RGB}{245,245,245}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{title}{bg=navy, fg=white}
+\setbeamercolor{frametitle}{bg=navy, fg=white}
+
+\tikzset{
+  box/.style={draw, thick, rounded corners, align=center, font=\small},
+  arr/.style={-{Stealth}, thick},
+}
+
+\title[EDR]{Expectation--Disconfirmation Ranking:\\Mining Vietnamese Reviews to Rank Smartphones by Aspect}
+\author[Group 20]{Phùng Gia Huy \and Vũ Hải An \and Chu Xuân Minh \and Nguyễn Bình Anh}
+\institute[HUST]{Hanoi University of Science and Technology\\[0.3em]
+  {\scriptsize IT4868E Web Mining --- Final project, Group 20}}
+\date[IT4868E]{}
+
+\begin{document}
+
+% ============================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Problem}
+% ============================================================
+\begin{frame}{Why Not Just Count Positive Reviews?}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Reviews are relative to expectation}
+      \begin{itemize}
+        \item Buyers praise a phone for beating what its price promised
+        \item \emph{``Pin ngon trong tầm giá''}
+      \end{itemize}
+
+      \vspace{0.8em}
+      \textbf{So sentiment ranking can be wrong}
+      \begin{itemize}
+        \item A budget phone gets more praise than a better flagship
+        \item Satisfaction $\neq$ quality
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \centering
+      \vspace{0.6em}
+      \begin{tabular}{lcc}
+        \toprule
+        Battery & By reviews & By quality \\
+        \midrule
+        Budget phone & \textbf{1} & 2 \\
+        Flagship & 2 & \textbf{1} \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{1.6em}
+      \colorbox{lightyellow}{\parbox{0.92\linewidth}{\centering
+        \textbf{Goal:} rank phones by \emph{latent quality}\\per aspect: battery, camera, performance, screen
+      }}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\begin{frame}{This Work}
+  \begin{itemize}
+    \setlength{\itemsep}{1em}
+    \item \textbf{Opinion mining} on 1{,}879 Vietnamese buyer reviews: aspect sentiment, comparative sentences, entity linking.
+    \item \textbf{EDR}: one latent quality per phone and aspect explains both
+      \begin{itemize}
+        \item \textcolor{cblue}{\textbf{sentiment}}, read relative to an \textcolor{cred}{\textbf{expectation}} set by price and brand
+        \item \textcolor{cgreen}{\textbf{comparisons}} \emph{``A is better than B''}
+      \end{itemize}
+    \item \textbf{Graph prior}: phones of one product line share information.
+    \item \textbf{Experiments}: simulation with known truth; 35 real phones checked against spec sheets.
+  \end{itemize}
+\end{frame}
+
+\section{Opinion mining}
+% ============================================================
+\begin{frame}{Pipeline at a Glance}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm and 0.7cm]
+    \node[box, fill=lightgraybox, minimum width=2.3cm, minimum height=2.3cm] (rev) {\textbf{Reviews}\\1{,}879\\[-1pt]{\scriptsize 102 phones}};
+    \node[box, fill=lightblue, minimum width=3.1cm, minimum height=1cm, right=0.8cm of rev, yshift=0.65cm] (absa) {\textbf{Aspect sentiment}\\{\scriptsize PhoBERT}};
+    \node[box, fill=lightgreen, minimum width=3.1cm, minimum height=1cm, right=0.8cm of rev, yshift=-0.65cm] (cmp) {\textbf{Comparisons}\\{\scriptsize rules + Qwen2.5-7B}};
+    \node[box, minimum width=2.2cm, minimum height=2.3cm, right=0.7cm of absa, yshift=-0.65cm] (link) {\textbf{Entity}\\\textbf{linking}};
+    \node[box, fill=lightred, minimum width=2.3cm, minimum height=1cm, below=0.55cm of link] (meta) {\textbf{Price, brand}};
+    \node[box, draw=navy, very thick, minimum width=1.6cm, minimum height=2.3cm, right=0.7cm of link] (edr) {\textbf{EDR}};
+    \node[box, minimum width=2.2cm, minimum height=1cm, right=0.7cm of edr] (rank) {\textbf{Ranking}\\{\scriptsize per aspect}};
+    \draw[arr] (rev.east |- absa) -- (absa);
+    \draw[arr] (rev.east |- cmp) -- (cmp);
+    \draw[arr] (absa) -- (link.west |- absa);
+    \draw[arr] (cmp) -- (link.west |- cmp);
+    \draw[arr] (link) -- (edr);
+    \draw[arr] (meta.east) -| (edr.south);
+    \draw[arr] (edr) -- (rank);
+  \end{tikzpicture}
+
+  \vspace{1.2em}
+  \colorbox{lightgraybox}{\parbox{0.8\textwidth}{\centering
+    \emph{``Pin trâu hơn con A50, camera hơi kém''}\\[3pt]
+    $\Rightarrow$\ \textcolor{cblue}{(battery, +)\ \ (camera, $-$)}
+    \quad \textcolor{cgreen}{this phone $\succ$ Galaxy A50 on battery}
+  }}
+
+  \vspace{0.9em}
+  {\small Aspect sentiment F1 \textbf{0.81} {\scriptsize(TF-IDF: 0.71)}
+  \qquad Comparison pair-F1 \textbf{0.49} {\scriptsize(vs.\ Qwen2.5-14B labels)}}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Baseline: Link Analysis on the Comparison Graph}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[old/.style={circle, draw=gray, fill=lightgraybox, minimum size=0.6cm, font=\tiny, text=gray}]
+        \node[circle, fill=cred!80, text=white, minimum size=1.7cm, font=\small\bfseries, align=center] (b) at (0,0) {Budget};
+        \node[circle, fill=cblue, text=white, minimum size=1.0cm, font=\scriptsize\bfseries, align=center] (f) at (3.3,0) {Flag.};
+        \foreach \a/\n in {100/1, 160/2, 210/3, 260/4, 40/5} {
+          \node[old] (o\n) at ($(b)+(\a:1.9)$) {old};
+          \draw[arr, gray] (o\n) -- (b);
+        }
+        \node[old] (of) at ($(f)+(90:1.6)$) {old};
+        \draw[arr, gray] (of) -- (f);
+      \end{tikzpicture}
+
+      \vspace{0.3em}
+      {\scriptsize Edge: loser $\rightarrow$ winner of one comparison}
+    \end{column}
+
+    \begin{column}{0.5\textwidth}
+      \textbf{PageRank, HITS}
+      \begin{itemize}
+        \item Many incoming edges $\Rightarrow$ high rank
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{pRank} (Zhang et al., 2010)
+      \begin{itemize}
+        \item PageRank weighted by each phone's share of praise
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{\textcolor{cred}{Problem}}
+      \begin{itemize}
+        \item Buyers compare with their \emph{old} phone $\Rightarrow$ edges count popularity
+        \item Praise is price-relative $\Rightarrow$ pRank inherits the bias
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Method}
+% ============================================================
+\begin{frame}{EDR: Expectation--Disconfirmation Ranking}
+  \centering
+  \begin{tikzpicture}[inp/.style={box, minimum width=3.1cm, minimum height=1.05cm}]
+    % inputs
+    \node[inp, fill=lightred] (x) at (0,1.7) {\textbf{Price, brand}\\{\scriptsize e.g.\ 9.4M\,₫, Xiaomi}};
+    \node[inp, fill=lightblue] (s) at (0,0) {\textbf{Praise counts}\\{\scriptsize battery: 6 pos / 4 neg}};
+    \node[inp, fill=lightgreen] (c) at (0,-1.7) {\textbf{Comparisons}\\{\scriptsize $\succ$ Galaxy A50 on battery}};
+    % model
+    \node[box, fill=lightred!50, minimum width=2.7cm, minimum height=1.05cm] (e) at (4.2,1.7) {\textbf{Expectation} $\hat e$\\{\scriptsize what the price promises}};
+    \node[box, draw=navy, very thick, minimum width=2.7cm, minimum height=1.05cm] (q) at (4.2,0) {\textbf{Quality} $\theta$\\{\scriptsize hidden, per aspect}};
+    \node[box, draw=cblue, minimum width=4.6cm, minimum height=1.05cm] (ps) at (9.2,0.85) {$P(+) = \sigma\big(\alpha(\theta - \textcolor{cred}{\gamma}\,\hat e) + b\big)$};
+    \node[box, draw=cgreen, minimum width=4.6cm, minimum height=1.05cm] (pc) at (9.2,-1.0) {$P(A \succ B) = \sigma(\theta_A - \theta_B)$};
+    % arrows
+    \draw[arr] (x) -- (e);
+    \draw[arr] (e) -- (q) node[midway, right, font=\scriptsize] {prior};
+    \draw[arr, cblue] (q.east) -- (ps.west);
+    \draw[arr, cgreen] (q.east) -- (pc.west);
+    \draw[arr, cred, dashed] (e.east) to[out=0, in=90] (ps.north);
+    \draw[arr, gray, dashed] (s.east) -- (q.west);
+    \draw[arr, gray, dashed] (c.east) -- (q.west);
+    \node[font=\scriptsize, gray] at (1.95,-0.55) {fit};
+  \end{tikzpicture}
+
+  \vspace{1.0em}
+  \colorbox{lightyellow}{\parbox{0.92\textwidth}{\centering
+    \textcolor{cred}{$\gamma \in [0,1]$}: price-relativity.\quad
+    $\gamma = 0$: judged absolutely \quad $\gamma = 1$: judged ``for the price''
+  }}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Fitting EDR: One Objective, Three Terms}
+  \centering
+  \begin{tikzpicture}[term/.style={box, minimum width=4.0cm, minimum height=2.5cm, text width=3.7cm}]
+    \node[term, fill=lightblue] (a) at (0,0) {\textbf{Sentiment fit}\\[4pt]\footnotesize Predicted share of positive mentions matches what buyers wrote, after removing the expected part};
+    \node[font=\Large] at (2.45,0) {$+$};
+    \node[term, fill=lightgreen] (b) at (4.9,0) {\textbf{Comparison fit}\\[4pt]\footnotesize The winner of each comparison should have higher quality; misread sentences are allowed};
+    \node[font=\Large] at (7.35,0) {$+$};
+    \node[term, fill=lightred] (c) at (9.8,0) {\textbf{Prior}\\[4pt]\footnotesize Without evidence, a phone stays where its price and brand put it};
+  \end{tikzpicture}
+
+  \vspace{1.2em}
+  \begin{itemize}
+    \item Maximise over all qualities at once (L-BFGS); the curvature gives rank intervals
+    \item Only 7 usable head-to-head comparisons $\Rightarrow$ $\gamma$ cannot be chosen;\\
+      we fit $\gamma \in \{0, 0.2, \dots, 1\}$ and \textbf{average}, weighted by how well each fits
+  \end{itemize}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Graph Prior over Product Lines}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[ph/.style={circle, fill=cblue, minimum size=0.45cm}, lab/.style={font=\scriptsize}]
+        \node[ph] (r1) at (0,1.8) {}; \node[lab, above=1pt of r1] {Redmi Note 15};
+        \node[ph] (r2) at (2.0,2.4) {}; \node[lab, above=1pt of r2] {Note 15 Pro};
+        \node[circle, draw=cred, very thick, dashed, fill=cblue!25, minimum size=0.45cm] (r3) at (3.6,1.6) {};
+        \node[lab, below=2pt of r3, text=cred] {few reviews};
+        \draw[very thick, gray] (r1) -- (r2); \draw[line width=2.2pt, gray] (r2) -- (r3); \draw[thin, gray] (r1) -- (r3);
+        \node[ph, fill=cgreen] (s1) at (0.2,0) {}; \node[lab, below=1pt of s1] {Galaxy A07};
+        \node[ph, fill=cgreen] (s2) at (2.0,-0.4) {}; \node[lab, below=1pt of s2] {Galaxy A17};
+        \node[ph, fill=cgreen] (s3) at (3.6,0) {}; \node[lab, below=1pt of s3] {A17 5G};
+        \draw[thick, gray] (s1) -- (s2); \draw[line width=2.2pt, gray] (s2) -- (s3);
+      \end{tikzpicture}
+
+      \vspace{0.2em}
+      {\scriptsize Edge: same brand and line; thicker = closer price}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \textbf{Idea}
+      \begin{itemize}
+        \item Phones of one line share parts and engineering
+        \item Share \emph{how far each beats its price expectation}, not the quality itself
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{Effect}
+      \begin{itemize}
+        \item Few reviews $\Rightarrow$ pulled towards its siblings
+        \item Many reviews $\Rightarrow$ keeps its own estimate
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Experiments}
+% ============================================================
+\begin{frame}{Simulation: True Quality Known}
+  \centering
+  {\small 40 phones, 6 brands; sentiment price-relative with strength $\gamma$; 10\% of comparisons flipped; 20 seeds}
+
+  \vspace{0.8em}
+  \begin{tabular}{lccc}
+    \toprule
+    Spearman $\rho$ vs.\ true quality & $\gamma=0$ & $\gamma=0.5$ & $\gamma=0.8$ \\
+    \midrule
+    Price only & 0.63 & 0.63 & 0.63 \\
+    PageRank & 0.14 & 0.14 & 0.14 \\
+    Sentiment only & 0.84 & 0.78 & 0.66 \\
+    pRank & 0.84 & 0.78 & 0.66 \\
+    \midrule
+    \textbf{EDR} & \textbf{0.86} & \textbf{0.83} & \textbf{0.82} \\
+    \quad without expectation ($\gamma$ fixed at 0) & 0.86 & 0.79 & \textcolor{cred}{0.68} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.9em}
+  \raggedright
+  \begin{itemize}
+    \item PageRank measures popularity; pRank follows sentiment and drops as praise becomes price-relative
+    \item EDR stays $\geq 0.82$; removing the expectation term loses most of the gain
+  \end{itemize}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Real Data: 35 Phones vs.\ Spec Sheets}
+  \centering
+  \begin{tabular}{llccccc}
+    \toprule
+    Aspect & Proxy ($n$) & Price & Sentiment & pRank & \textbf{EDR} & EDR + graph \\
+    \midrule
+    Battery & mAh (23) & $-$0.10 & 0.06 & 0.07 & \textbf{0.09} & 0.09 \\
+    Screen & peak nits (21) & 0.63 & 0.66 & 0.71 & \textbf{0.70} & 0.70 \\
+    Camera & megapixels (35) & $-$0.30 & 0.24 & 0.22 & \textbf{0.37} & 0.39 \\
+    Performance & chip rank (33) & 0.84 & 0.56 & 0.56 & \textbf{0.62} & 0.62 \\
+    \midrule
+    \multicolumn{2}{l}{Mean Spearman $\rho$} & 0.27 & 0.38 & 0.39 & \textbf{0.45} & 0.45 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.9em}
+  \raggedright
+  \begin{itemize}
+    \item EDR beats sentiment ranking on all four aspects (point estimates)
+    \item Gain $+0.06$, 95\% CI $[-0.01, 0.13]$: \textcolor{cred}{promising, not yet significant}
+    \item Gain comes mainly from the price-and-brand prior; megapixels are a weak camera proxy
+  \end{itemize}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Graph Prior When Reviews Are Sparse}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tabular}{lccc}
+        \toprule
+        Reviews kept & Sentiment & EDR & \textbf{+ graph} \\
+        \midrule
+        0\% & -- & 0.38 & \textbf{0.39} \\
+        10\% & 0.14 & 0.28 & \textbf{0.30} \\
+        25\% & 0.23 & 0.38 & \textbf{0.39} \\
+        50\% & 0.32 & 0.40 & \textbf{0.41} \\
+        100\% & 0.39 & 0.44 & \textbf{0.45} \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.3em}
+      {\scriptsize Mean $\rho$ on the thinned phones, 30 random splits}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \textbf{Protocol}
+      \begin{itemize}
+        \item Thin the reviews of a random half of the phones
+        \item Refit, score only those phones
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{Result}
+      \begin{itemize}
+        \item Small but consistent: $+0.01$ to $+0.02$ at 10--50\%
+        \item Better in 73--87\% of splits
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Conclusion}
+% ============================================================
+\begin{frame}{Conclusion and Limitations}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \textbf{\textcolor{cblue}{Conclusion}}
+      \begin{itemize}
+        \item Reviews mix quality with expectation
+        \item EDR separates them: robust in simulation, 0.45 vs.\ 0.38 on real phones
+        \item Product lines help phones with few reviews
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{\textcolor{cred}{Limitations}}
+      \begin{itemize}
+        \item Spec-sheet proxies, 21--35 phones per aspect
+        \item Few head-to-head comparisons
+        \item No human gold labels yet
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.53\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{demo_ranking_2x.png}
+
+      \vspace{0.2em}
+      {\scriptsize Demo: battery ranking with 90\% rank intervals\\[2pt]
+      \texttt{\tiny github.com/phunggiahuy159/vn-comparative-opinion-ranking}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
