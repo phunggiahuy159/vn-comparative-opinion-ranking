@@ -1,4 +1,4 @@
-% IT4868E Web Mining — Group 20 — final presentation, concise version (12 slides).
+% IT4868E Web Mining — Group 20 — final presentation, concise version (11 slides).
 % Style follows a plain Madrid deck: white pages, navy title bar, few colours, short bullets, one figure where the idea is hard.
 % Build: cd slide && tectonic Group20_Slide_v3.tex
 \documentclass[aspectratio=169]{beamer}
@@ -55,60 +55,26 @@
 
 \section{Problem}
 % ============================================================
-\begin{frame}{Problem: Which Phone Is Best for Each Aspect?}
-  \vspace{0.6em}
+\begin{frame}{Problem: Is the Most-Praised Phone the Best?}
   \begin{columns}[T]
-    \begin{column}{0.31\textwidth}
-      \textbf{\textcolor{navy}{Motivation}}
-      \begin{itemize}
-        \item Best battery? camera?
-        \item Too many reviews
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \textbf{\textcolor{cred}{Current practice}}
-      \begin{itemize}
-        \item Count positive reviews
-        \item PageRank, pRank
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \textbf{\textcolor{cblue}{Ours}}
-      \begin{itemize}
-        \item Adjust praise for price
-        \item Rank by hidden quality
-      \end{itemize}
-    \end{column}
-  \end{columns}
+    \begin{column}{0.42\textwidth}
+      \vspace{0.4em}
+      \textbf{Task}\\
+      {\small Rank phones per aspect from buyer reviews\par}
 
-  \vspace{2.0em}
-  \centering
-  \colorbox{lightgraybox}{\parbox{0.7\textwidth}{\centering
-    \textbf{Task:} reviews + price, brand $\rightarrow$ ranking per aspect}}
+      \vspace{0.9em}
+      \textbf{Current practice}\\
+      {\small Just count positive reviews\par}
 
-  \vspace{1.6em}
-  \textbf{But is the most-praised phone really the best?}
-\end{frame}
-
-% ============================================================
-\begin{frame}{Why Not Just Count Positive Reviews?}
-  \begin{columns}[T]
-    \begin{column}{0.4\textwidth}
-      \textbf{Reviews are relative to expectation}
-      \begin{itemize}
-        \item Buyers praise a phone for beating what its price promised
-        \item \emph{``Pin ngon trong tầm giá''}
-      \end{itemize}
-
-      \vspace{0.8em}
-      \textbf{So sentiment ranking can be wrong}
-      \begin{itemize}
-        \item The budget phone looks better than the flagship
-      \end{itemize}
+      \vspace{0.9em}
+      \textbf{\textcolor{cred}{Problem}}\\
+      {\small Praise is relative to price:\\ \emph{``Pin ngon trong tầm giá''}\\[2pt]
+      $\Rightarrow$ budget phone looks better than flagship\par}
     \end{column}
 
     \begin{column}{0.56\textwidth}
       \centering
+      \vspace{0.8em}
       \begin{tikzpicture}[x=0.62cm, y=1cm]
         % budget phone: quality 5, expectation 3
         \node[anchor=east, font=\small\bfseries] at (-0.2,1.6) {Budget};
@@ -129,14 +95,14 @@
         \node[anchor=west, font=\scriptsize] at (4.4,-0.92) {expectation (price, brand)};
       \end{tikzpicture}
 
-      \vspace{0.9em}
+      \vspace{1.0em}
       \colorbox{lightyellow}{\parbox{0.9\linewidth}{\centering\large
         \textbf{Satisfaction} $=$ \textcolor{cblue}{\textbf{Quality}} $-$ \textcolor{cred}{\textbf{Expectation}}\\[4pt]
         $\Rightarrow$ \textbf{Satisfaction $\neq$ Quality}
       }}
 
-      \vspace{0.6em}
-      {\small \textbf{Goal:} rank phones by \emph{latent quality}, per aspect}
+      \vspace{0.8em}
+      \textbf{\textcolor{cblue}{Ours:}} adjust praise for price, rank by hidden quality
     \end{column}
   \end{columns}
 \end{frame}
@@ -335,9 +301,6 @@
 % ============================================================
 \begin{frame}{Simulation: True Quality Known}
   \centering
-  {\small 40 phones, 6 brands; sentiment price-relative with strength $\gamma$; 10\% of comparisons flipped; 20 seeds}
-
-  \vspace{0.8em}
   \begin{tabular}{lccc}
     \toprule
     Spearman $\rho$ vs.\ true quality & $\gamma=0$ & $\gamma=0.5$ & $\gamma=0.8$ \\
@@ -380,7 +343,6 @@
   \raggedright
   \begin{itemize}
     \item EDR beats sentiment ranking on all four aspects (point estimates)
-    \item Gain $+0.06$, 95\% CI $[-0.01, 0.13]$: \textcolor{cred}{promising, not yet significant}
     \item Gain comes mainly from the price-and-brand prior; megapixels are a weak camera proxy
   \end{itemize}
 \end{frame}
