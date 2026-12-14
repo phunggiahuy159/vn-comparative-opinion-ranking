@@ -1,4 +1,4 @@
-% IT4868E Web Mining — Group 20 — final presentation, concise version (12 slides).
+% IT4868E Web Mining — Group 20 — final presentation, concise version (11 slides).
 % Style follows a plain Madrid deck: white pages, navy title bar, few colours, short bullets, one figure where the idea is hard.
 % Build: cd slide && tectonic Group20_Slide_v3.tex
 \documentclass[aspectratio=169]{beamer}
@@ -35,6 +35,10 @@
   box/.style={draw, thick, rounded corners, align=center, font=\small},
   arr/.style={-{Stealth}, thick},
 }
+% equation term with a coloured brace and a short description underneath: \term{colour}{label width}{math}{description}
+\newcommand{\term}[4]{\tikz[baseline=(m.base)]{\node[inner sep=0pt, outer sep=0pt] (m) {$\displaystyle #3$};
+  \draw[decorate, decoration={brace, mirror, amplitude=5pt}, thick, #1] ([yshift=-4pt, xshift=1pt]m.south west) -- ([yshift=-4pt, xshift=-1pt]m.south east)
+  node[midway, below=7pt, font=\footnotesize, text width=#2, align=center, inner sep=1pt] {#4};}}
 
 \title[EDR]{Expectation--Disconfirmation Ranking:\\Mining Vietnamese Reviews to Rank Smartphones by Aspect}
 \author[Group 20]{Phùng Gia Huy \and Vũ Hải An \and Chu Xuân Minh \and Nguyễn Bình Anh}
@@ -221,25 +225,76 @@
 \end{frame}
 
 % ============================================================
-\begin{frame}{Fitting EDR: One Objective, Three Terms}
+\begin{frame}{Fitting EDR: One Objective}
   \centering
-  \begin{tikzpicture}[term/.style={box, minimum width=4.0cm, minimum height=2.5cm, text width=3.7cm}]
-    \node[term, fill=lightblue] (a) at (0,0) {\textbf{Sentiment fit}\\[4pt]\footnotesize Predicted share of positive mentions matches what buyers wrote, after removing the expected part};
-    \node[font=\Large] at (2.45,0) {$+$};
-    \node[term, fill=lightgreen] (b) at (4.9,0) {\textbf{Comparison fit}\\[4pt]\footnotesize The winner of each comparison should have higher quality; misread sentences are allowed};
-    \node[font=\Large] at (7.35,0) {$+$};
-    \node[term, fill=lightred] (c) at (9.8,0) {\textbf{Prior}\\[4pt]\footnotesize Without evidence, a phone stays where its price and brand put it};
-  \end{tikzpicture}
+  \vspace{0.6em}
+  \[
+  \max_{\theta}\;\;
+  \term{cblue}{3.6cm}{\sum_{p,\,a}\log P(\text{sentiment}_{p,a}\mid\theta)}{\textcolor{cblue}{\textbf{Sentiment fit}}\\ predicted positive share matches the reviews, after removing the expected part}
+  \;+\;
+  \term{cgreen}{3.2cm}{\sum_{A\succ B}\log P(A\succ B\mid\theta)\vphantom{\sum_{p,\,a}}}{\textcolor{cgreen}{\textbf{Comparison fit}}\\ winners should have higher quality; misread sentences allowed}
+  \;+\;
+  \term{cred}{2.5cm}{\log p(\theta\mid\hat e)\vphantom{\sum_{p,\,a}}}{\textcolor{cred}{\textbf{Prior}}\\ without evidence, stay near what price and brand predict}
+  \]
 
-  \vspace{1.2em}
+  \vspace{1.6em}
+  \raggedright
   \begin{itemize}
     \item Maximise over all qualities at once (L-BFGS); the curvature gives rank intervals
-    \item Only 7 usable head-to-head comparisons $\Rightarrow$ $\gamma$ cannot be chosen;\\
-      we fit $\gamma \in \{0, 0.2, \dots, 1\}$ and \textbf{average}, weighted by how well each fits
+    \item We fit $\gamma \in \{0, 0.2, \dots, 1\}$ and \textbf{average}, weighted by how well each fits
   \end{itemize}
 \end{frame}
 
+% ============================================================
 \section{Experiments}
+% ============================================================
+\begin{frame}{Experimental Settings}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{\textcolor{cblue}{Simulation}} {\small(true quality known)}
+      \begin{itemize}\small
+        \item 40 phones, 6 brands
+        \item Sentiment price-relative with $\gamma \in \{0, 0.5, 0.8\}$
+        \item 300 comparisons per aspect, 10\% flipped
+        \item 20 random seeds
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{Baselines}
+      \begin{itemize}\small
+        \item Price only; sentiment (positive share)
+        \item PageRank, HITS; pRank
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \textbf{\textcolor{cgreen}{Real data}} {\small(spec sheets as proxies)}
+      \begin{itemize}\small
+        \item 35 phones with ${\geq}10$ reviews (1{,}879 reviews)
+        \item Proxy per aspect (phones with a value):\\[2pt]
+          {\footnotesize\begin{tabular}{@{}lll@{}}
+            Battery & capacity (mAh) & 23\\
+            Screen & peak brightness & 21\\
+            Camera & megapixels & 35\\
+            Performance & chip benchmark rank & 33
+          \end{tabular}}
+        \item 7 usable head-to-head comparisons
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{Metric}
+      \begin{itemize}\small
+        \item Spearman $\rho$ with true quality or proxy, mean over 4 aspects
+        \item 95\% CI by paired bootstrap over phones
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.8em}
+  \centering
+  {\small Same settings for every ranker; nothing tuned on the real proxies}
+\end{frame}
+
 % ============================================================
 \begin{frame}{Simulation: True Quality Known}
   \centering
