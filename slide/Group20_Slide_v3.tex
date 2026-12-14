@@ -200,13 +200,13 @@
     % model
     \node[box, fill=lightred!50, minimum width=2.7cm, minimum height=1.05cm] (e) at (4.2,1.7) {\textbf{Expectation} $\hat e$\\{\scriptsize what the price promises}};
     \node[box, draw=navy, very thick, minimum width=2.7cm, minimum height=1.05cm] (q) at (4.2,0) {\textbf{Quality} $\theta$\\{\scriptsize hidden, per aspect}};
-    \node[box, draw=cblue, minimum width=4.6cm, minimum height=1.05cm] (ps) at (9.2,0.85) {$P(+) = \sigma\big(\alpha(\theta - \textcolor{cred}{\gamma}\,\hat e) + b\big)$};
-    \node[box, draw=cgreen, minimum width=4.6cm, minimum height=1.05cm] (pc) at (9.2,-1.0) {$P(A \succ B) = \sigma(\theta_A - \theta_B)$};
+    \node[box, draw=cblue, minimum width=6.3cm, minimum height=1.05cm] (ps) at (9.2,0) {$P(\text{positive sentiment}) = \sigma(\theta - \textcolor{cred}{\gamma}\,\hat e)$};
+    \node[box, draw=cgreen, minimum width=6.3cm, minimum height=1.05cm] (pc) at (9.2,-1.7) {$P(A \succ B) = \sigma(\theta_A - \theta_B)$};
     % arrows
     \draw[arr] (x) -- (e);
     \draw[arr] (e) -- (q) node[midway, right, font=\scriptsize] {prior};
     \draw[arr, cblue] (q.east) -- (ps.west);
-    \draw[arr, cgreen] (q.east) -- (pc.west);
+    \draw[arr, cgreen] (q.south) |- (pc.west);
     \draw[arr, cred, dashed] (e.east) -| (ps.north);
     \draw[arr, gray, dashed] (s.east) -- (q.west);
     \draw[arr, gray, dashed] (c.east) -- (q.west);
