@@ -53,7 +53,7 @@
 % ============================================================
 \begin{frame}{Why Not Just Count Positive Reviews?}
   \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.4\textwidth}
       \textbf{Reviews are relative to expectation}
       \begin{itemize}
         \item Buyers praise a phone for beating what its price promised
@@ -63,27 +63,40 @@
       \vspace{0.8em}
       \textbf{So sentiment ranking can be wrong}
       \begin{itemize}
-        \item A budget phone gets more praise than a better flagship
-        \item Satisfaction $\neq$ quality
+        \item The budget phone looks better than the flagship
       \end{itemize}
     \end{column}
 
-    \begin{column}{0.44\textwidth}
+    \begin{column}{0.56\textwidth}
       \centering
-      \vspace{0.6em}
-      \begin{tabular}{lcc}
-        \toprule
-        Battery & By reviews & By quality \\
-        \midrule
-        Budget phone & \textbf{1} & 2 \\
-        Flagship & 2 & \textbf{1} \\
-        \bottomrule
-      \end{tabular}
+      \begin{tikzpicture}[x=0.62cm, y=1cm]
+        % budget phone: quality 5, expectation 3
+        \node[anchor=east, font=\small\bfseries] at (-0.2,1.6) {Budget};
+        \fill[cblue] (0,1.35) rectangle (5,1.85);
+        \draw[cred, very thick, dashed] (3,1.15) -- (3,2.05);
+        \draw[cgreen, very thick, -{Stealth}] (3,2.25) -- (5,2.25);
+        \node[cgreen, font=\scriptsize\bfseries, above] at (4,2.3) {satisfied};
+        % flagship: quality 8.5, expectation 10
+        \node[anchor=east, font=\small\bfseries] at (-0.2,0) {Flagship};
+        \fill[cblue] (0,-0.25) rectangle (8.5,0.25);
+        \draw[cred, very thick, dashed] (10,-0.45) -- (10,0.45);
+        \draw[cred, very thick, -{Stealth}] (10,0.65) -- (8.5,0.65);
+        \node[cred, font=\scriptsize\bfseries, above] at (9.25,0.7) {disappointed};
+        % legend
+        \fill[cblue] (0,-1.05) rectangle (0.6,-0.8);
+        \node[anchor=west, font=\scriptsize] at (0.7,-0.92) {quality};
+        \draw[cred, very thick, dashed] (4.2,-1.1) -- (4.2,-0.75);
+        \node[anchor=west, font=\scriptsize] at (4.4,-0.92) {expectation (price, brand)};
+      \end{tikzpicture}
 
-      \vspace{1.6em}
-      \colorbox{lightyellow}{\parbox{0.92\linewidth}{\centering
-        \textbf{Goal:} rank phones by \emph{latent quality}\\per aspect: battery, camera, performance, screen
+      \vspace{0.9em}
+      \colorbox{lightyellow}{\parbox{0.9\linewidth}{\centering\large
+        \textbf{Satisfaction} $=$ \textcolor{cblue}{\textbf{Quality}} $-$ \textcolor{cred}{\textbf{Expectation}}\\[4pt]
+        $\Rightarrow$ \textbf{Satisfaction $\neq$ Quality}
       }}
+
+      \vspace{0.6em}
+      {\small \textbf{Goal:} rank phones by \emph{latent quality}, per aspect}
     \end{column}
   \end{columns}
 \end{frame}
@@ -93,12 +106,12 @@
   \begin{itemize}
     \setlength{\itemsep}{1em}
     \item \textbf{Opinion mining} on 1{,}879 Vietnamese buyer reviews: aspect sentiment, comparative sentences, entity linking.
-    \item \textbf{EDR}: one latent quality per phone and aspect explains both
+    \item \textbf{EDR: Expectation--Disconfirmation Ranking}
       \begin{itemize}
-        \item \textcolor{cblue}{\textbf{sentiment}}, read relative to an \textcolor{cred}{\textbf{expectation}} set by price and brand
-        \item \textcolor{cgreen}{\textbf{comparisons}} \emph{``A is better than B''}
+        \item \emph{Expectation}: what a phone's price and brand promise
+        \item \emph{Disconfirmation}: buyers react to the gap between quality and that expectation
+        \item \emph{Ranking}: one latent quality per phone and aspect explains both \textcolor{cblue}{\textbf{sentiment}} and \textcolor{cgreen}{\textbf{comparisons}} \emph{``A is better than B''}
       \end{itemize}
-    \item \textbf{Graph prior}: phones of one product line share information.
     \item \textbf{Experiments}: simulation with known truth; 35 real phones checked against spec sheets.
   \end{itemize}
 \end{frame}
