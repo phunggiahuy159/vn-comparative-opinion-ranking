@@ -150,48 +150,6 @@
   \qquad Comparison pair-F1 \textbf{0.49} {\scriptsize(vs.\ Qwen2.5-14B labels)}}
 \end{frame}
 
-% ============================================================
-\begin{frame}{Baseline: Link Analysis on the Comparison Graph}
-  \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
-      \centering
-      \begin{tikzpicture}[old/.style={circle, draw=gray, fill=lightgraybox, minimum size=0.6cm, font=\tiny, text=gray}]
-        \node[circle, fill=cred!80, text=white, minimum size=1.7cm, font=\small\bfseries, align=center] (b) at (0,0) {Budget};
-        \node[circle, fill=cblue, text=white, minimum size=1.0cm, font=\scriptsize\bfseries, align=center] (f) at (3.3,0) {Flag.};
-        \foreach \a/\n in {100/1, 160/2, 210/3, 260/4, 40/5} {
-          \node[old] (o\n) at ($(b)+(\a:1.9)$) {old};
-          \draw[arr, gray] (o\n) -- (b);
-        }
-        \node[old] (of) at ($(f)+(90:1.6)$) {old};
-        \draw[arr, gray] (of) -- (f);
-      \end{tikzpicture}
-
-      \vspace{0.3em}
-      {\scriptsize Edge: loser $\rightarrow$ winner of one comparison}
-    \end{column}
-
-    \begin{column}{0.5\textwidth}
-      \textbf{PageRank, HITS}
-      \begin{itemize}
-        \item Many incoming edges $\Rightarrow$ high rank
-      \end{itemize}
-
-      \vspace{0.6em}
-      \textbf{pRank} (Zhang et al., 2010)
-      \begin{itemize}
-        \item PageRank weighted by each phone's share of praise
-      \end{itemize}
-
-      \vspace{0.6em}
-      \textbf{\textcolor{cred}{Problem}}
-      \begin{itemize}
-        \item Buyers compare with their \emph{old} phone $\Rightarrow$ edges count popularity
-        \item Praise is price-relative $\Rightarrow$ pRank inherits the bias
-      \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
-
 \section{Method}
 % ============================================================
 \begin{frame}{EDR: Expectation--Disconfirmation Ranking}
@@ -293,6 +251,48 @@
   \vspace{0.8em}
   \centering
   {\small Same settings for every ranker; nothing tuned on the real proxies}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Baseline: Link Analysis on the Comparison Graph}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[old/.style={circle, draw=gray, fill=lightgraybox, minimum size=0.6cm, font=\tiny, text=gray}]
+        \node[circle, fill=cred!80, text=white, minimum size=1.7cm, font=\small\bfseries, align=center] (b) at (0,0) {Budget};
+        \node[circle, fill=cblue, text=white, minimum size=1.0cm, font=\scriptsize\bfseries, align=center] (f) at (3.3,0) {Flag.};
+        \foreach \a/\n in {100/1, 160/2, 210/3, 260/4, 40/5} {
+          \node[old] (o\n) at ($(b)+(\a:1.9)$) {old};
+          \draw[arr, gray] (o\n) -- (b);
+        }
+        \node[old] (of) at ($(f)+(90:1.6)$) {old};
+        \draw[arr, gray] (of) -- (f);
+      \end{tikzpicture}
+
+      \vspace{0.3em}
+      {\scriptsize Edge: loser $\rightarrow$ winner of one comparison}
+    \end{column}
+
+    \begin{column}{0.5\textwidth}
+      \textbf{PageRank, HITS}
+      \begin{itemize}
+        \item Many incoming edges $\Rightarrow$ high rank
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{pRank} (Zhang et al., 2010)
+      \begin{itemize}
+        \item PageRank weighted by each phone's share of praise
+      \end{itemize}
+
+      \vspace{0.6em}
+      \textbf{\textcolor{cred}{Problem}}
+      \begin{itemize}
+        \item Buyers compare with their \emph{old} phone $\Rightarrow$ edges count popularity
+        \item Praise is price-relative $\Rightarrow$ pRank inherits the bias
+      \end{itemize}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % ============================================================
