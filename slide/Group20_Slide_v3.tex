@@ -106,12 +106,9 @@
   \begin{itemize}
     \setlength{\itemsep}{1em}
     \item \textbf{Opinion mining} on 1{,}879 Vietnamese buyer reviews: aspect sentiment, comparative sentences, entity linking.
-    \item \textbf{EDR: Expectation--Disconfirmation Ranking}
-      \begin{itemize}
-        \item \emph{Expectation}: what a phone's price and brand promise
-        \item \emph{Disconfirmation}: buyers react to the gap between quality and that expectation
-        \item \emph{Ranking}: one latent quality per phone and aspect explains both \textcolor{cblue}{\textbf{sentiment}} and \textcolor{cgreen}{\textbf{comparisons}} \emph{``A is better than B''}
-      \end{itemize}
+    \item \textbf{EDR: Expectation--Disconfirmation Ranking}, built on
+      \[ \text{\textbf{satisfaction}} = \text{\textbf{quality}} - \text{\textbf{expectation}} \]
+      Reviews measure satisfaction, price and brand give the expectation, so EDR solves for quality and ranks phones by it.
     \item \textbf{Experiments}: simulation with known truth; 35 real phones checked against spec sheets.
   \end{itemize}
 \end{frame}
@@ -242,44 +239,6 @@
   \end{itemize}
 \end{frame}
 
-% ============================================================
-\begin{frame}{Graph Prior over Product Lines}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \centering
-      \begin{tikzpicture}[ph/.style={circle, fill=cblue, minimum size=0.45cm}, lab/.style={font=\scriptsize}]
-        \node[ph] (r1) at (0,1.8) {}; \node[lab, above=1pt of r1] {Redmi Note 15};
-        \node[ph] (r2) at (2.0,2.4) {}; \node[lab, above=1pt of r2] {Note 15 Pro};
-        \node[circle, draw=cred, very thick, dashed, fill=cblue!25, minimum size=0.45cm] (r3) at (3.6,1.6) {};
-        \node[lab, below=2pt of r3, text=cred] {few reviews};
-        \draw[very thick, gray] (r1) -- (r2); \draw[line width=2.2pt, gray] (r2) -- (r3); \draw[thin, gray] (r1) -- (r3);
-        \node[ph, fill=cgreen] (s1) at (0.2,0) {}; \node[lab, below=1pt of s1] {Galaxy A07};
-        \node[ph, fill=cgreen] (s2) at (2.0,-0.4) {}; \node[lab, below=1pt of s2] {Galaxy A17};
-        \node[ph, fill=cgreen] (s3) at (3.6,0) {}; \node[lab, below=1pt of s3] {A17 5G};
-        \draw[thick, gray] (s1) -- (s2); \draw[line width=2.2pt, gray] (s2) -- (s3);
-      \end{tikzpicture}
-
-      \vspace{0.2em}
-      {\scriptsize Edge: same brand and line; thicker = closer price}
-    \end{column}
-
-    \begin{column}{0.48\textwidth}
-      \textbf{Idea}
-      \begin{itemize}
-        \item Phones of one line share parts and engineering
-        \item Share \emph{how far each beats its price expectation}, not the quality itself
-      \end{itemize}
-
-      \vspace{0.6em}
-      \textbf{Effect}
-      \begin{itemize}
-        \item Few reviews $\Rightarrow$ pulled towards its siblings
-        \item Many reviews $\Rightarrow$ keeps its own estimate
-      \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
-
 \section{Experiments}
 % ============================================================
 \begin{frame}{Simulation: True Quality Known}
@@ -312,16 +271,16 @@
 % ============================================================
 \begin{frame}{Real Data: 35 Phones vs.\ Spec Sheets}
   \centering
-  \begin{tabular}{llccccc}
+  \begin{tabular}{llcccc}
     \toprule
-    Aspect & Proxy ($n$) & Price & Sentiment & pRank & \textbf{EDR} & EDR + graph \\
+    Aspect & Proxy ($n$) & Price & Sentiment & pRank & \textbf{EDR} \\
     \midrule
-    Battery & mAh (23) & $-$0.10 & 0.06 & 0.07 & \textbf{0.09} & 0.09 \\
-    Screen & peak nits (21) & 0.63 & 0.66 & 0.71 & \textbf{0.70} & 0.70 \\
-    Camera & megapixels (35) & $-$0.30 & 0.24 & 0.22 & \textbf{0.37} & 0.39 \\
-    Performance & chip rank (33) & 0.84 & 0.56 & 0.56 & \textbf{0.62} & 0.62 \\
+    Battery & mAh (23) & $-$0.10 & 0.06 & 0.07 & \textbf{0.09} \\
+    Screen & peak nits (21) & 0.63 & 0.66 & 0.71 & \textbf{0.70} \\
+    Camera & megapixels (35) & $-$0.30 & 0.24 & 0.22 & \textbf{0.37} \\
+    Performance & chip rank (33) & 0.84 & 0.56 & 0.56 & \textbf{0.62} \\
     \midrule
-    \multicolumn{2}{l}{Mean Spearman $\rho$} & 0.27 & 0.38 & 0.39 & \textbf{0.45} & 0.45 \\
+    \multicolumn{2}{l}{Mean Spearman $\rho$} & 0.27 & 0.38 & 0.39 & \textbf{0.45} \\
     \bottomrule
   \end{tabular}
 
@@ -334,44 +293,6 @@
   \end{itemize}
 \end{frame}
 
-% ============================================================
-\begin{frame}{Graph Prior When Reviews Are Sparse}
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \centering
-      \begin{tabular}{lccc}
-        \toprule
-        Reviews kept & Sentiment & EDR & \textbf{+ graph} \\
-        \midrule
-        0\% & -- & 0.38 & \textbf{0.39} \\
-        10\% & 0.14 & 0.28 & \textbf{0.30} \\
-        25\% & 0.23 & 0.38 & \textbf{0.39} \\
-        50\% & 0.32 & 0.40 & \textbf{0.41} \\
-        100\% & 0.39 & 0.44 & \textbf{0.45} \\
-        \bottomrule
-      \end{tabular}
-
-      \vspace{0.3em}
-      {\scriptsize Mean $\rho$ on the thinned phones, 30 random splits}
-    \end{column}
-
-    \begin{column}{0.46\textwidth}
-      \textbf{Protocol}
-      \begin{itemize}
-        \item Thin the reviews of a random half of the phones
-        \item Refit, score only those phones
-      \end{itemize}
-
-      \vspace{0.6em}
-      \textbf{Result}
-      \begin{itemize}
-        \item Small but consistent: $+0.01$ to $+0.02$ at 10--50\%
-        \item Better in 73--87\% of splits
-      \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
-
 \section{Conclusion}
 % ============================================================
 \begin{frame}{Conclusion and Limitations}
@@ -381,7 +302,6 @@
       \begin{itemize}
         \item Reviews mix quality with expectation
         \item EDR separates them: robust in simulation, 0.45 vs.\ 0.38 on real phones
-        \item Product lines help phones with few reviews
       \end{itemize}
 
       \vspace{0.6em}
