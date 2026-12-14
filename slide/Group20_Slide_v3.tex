@@ -1,4 +1,4 @@
-% IT4868E Web Mining — Group 20 — final presentation, concise version (11 slides).
+% IT4868E Web Mining — Group 20 — final presentation, concise version (12 slides).
 % Style follows a plain Madrid deck: white pages, navy title bar, few colours, short bullets, one figure where the idea is hard.
 % Build: cd slide && tectonic Group20_Slide_v3.tex
 \documentclass[aspectratio=169]{beamer}
@@ -54,6 +54,42 @@
 \end{frame}
 
 \section{Problem}
+% ============================================================
+\begin{frame}{Problem: Which Phone Is Best for Each Aspect?}
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \textbf{\textcolor{navy}{Motivation}}
+      \begin{itemize}
+        \item Best battery? camera?
+        \item Too many reviews
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \textbf{\textcolor{cred}{Current practice}}
+      \begin{itemize}
+        \item Count positive reviews
+        \item PageRank, pRank
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \textbf{\textcolor{cblue}{Ours}}
+      \begin{itemize}
+        \item Adjust praise for price
+        \item Rank by hidden quality
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{2.0em}
+  \centering
+  \colorbox{lightgraybox}{\parbox{0.7\textwidth}{\centering
+    \textbf{Task:} reviews + price, brand $\rightarrow$ ranking per aspect}}
+
+  \vspace{1.6em}
+  \textbf{But is the most-praised phone really the best?}
+\end{frame}
+
 % ============================================================
 \begin{frame}{Why Not Just Count Positive Reviews?}
   \begin{columns}[T]
