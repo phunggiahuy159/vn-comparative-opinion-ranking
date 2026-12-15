@@ -157,11 +157,11 @@
 % ============================================================
 \begin{frame}{EDR: Expectation--Disconfirmation Ranking}
   \centering
-  \begin{tikzpicture}[inp/.style={box, minimum width=3.1cm, minimum height=1.05cm}]
+  \begin{tikzpicture}[inp/.style={box, minimum width=4.2cm, minimum height=1.05cm}]
     % inputs
-    \node[inp, fill=lightred] (x) at (0,1.7) {\textbf{Price, brand}\\{\scriptsize e.g.\ 9.4M\,₫, Xiaomi}};
-    \node[inp, fill=lightblue] (s) at (0,0) {\textbf{Aspect sentiment}\\{\scriptsize battery: 6 pos / 4 neg}};
-    \node[inp, fill=lightgreen] (c) at (0,-1.7) {\textbf{Comparisons}\\{\scriptsize $\succ$ Galaxy A50 on battery}};
+    \node[inp, fill=lightred] (x) at (-0.3,1.7) {\textbf{Price, brand}\\{\scriptsize e.g.\ 9.4M\,₫, Xiaomi}};
+    \node[inp, fill=lightblue] (s) at (-0.3,0) {\textbf{Aspect sentiment}\\{\scriptsize battery: 6 pos / 4 neg}};
+    \node[inp, fill=lightgreen] (c) at (-0.3,-1.7) {\textbf{Comparisons}\\{\scriptsize phone $A \succ$ phone $B$ on battery}};
     % model
     \node[box, fill=lightred!50, minimum width=2.7cm, minimum height=1.05cm] (e) at (4.2,1.7) {\textbf{Expectation} $\hat e$\\{\scriptsize what the price promises}};
     \node[box, draw=navy, very thick, minimum width=2.7cm, minimum height=1.05cm] (q) at (4.2,0) {\textbf{Quality} $\theta$\\{\scriptsize hidden, per aspect}};
@@ -175,7 +175,7 @@
     \draw[arr, cred, dashed] (e.east) -| (ps.north);
     \draw[arr, gray, dashed] (s.east) -- (q.west);
     \draw[arr, gray, dashed] (c.east) -- (q.west);
-    \node[font=\scriptsize, gray] at (1.95,-0.55) {fit};
+    \node[font=\scriptsize, gray] at (2.3,-0.4) {fit};
   \end{tikzpicture}
 
   \vspace{1.0em}
